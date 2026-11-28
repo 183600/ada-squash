@@ -430,6 +430,11 @@ class _FusedLinearCrossEntropy(torch.autograd.Function):
                 torch.softmax(cast, -1, dtype=acc, out=buf)
             buf.mul_(keep[start:end])
             buf.scatter_add_(-1, gold[start:end], neg_keep[start:end])
+            # Explicit zeroing for ignored positions: keep/neg_keep are
+            # already zero for invalid rows, so buf is mathematically ~0
+            # there, but this guards against any numerical drift (matching
+            # the defensive step in _ChunkedCrossEntropy.backward).
+            buf[~valid[start:end]] = 0.0
             if need_h:
                 g = buf if acc == dt else cast.copy_(buf)
                 if grad_h_tmp is None:
