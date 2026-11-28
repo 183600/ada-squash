@@ -1,0 +1,1216 @@
+# Code Review Report: ada-squash
+**Date:** 2026-11-28 23:03
+**Reviewer:** Automated Code Review Agent
+
+## Summary
+- **Total Issues:** 598
+  - Errors: 0
+  - Warnings: 0
+  - Info: 598
+- **Auto-fixes Applied:** 0
+
+## Bug Risk Issues (3)
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/train_gpt2.py:789** — File opened without 'with' statement - may leak file handles
+  - Suggestion: Use 'with open(...) as f:' for automatic cleanup
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/train_llama_depth_sweep.py:1480** — File opened without 'with' statement - may leak file handles
+  - Suggestion: Use 'with open(...) as f:' for automatic cleanup
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/train_llama_depth_sweep.py:1482** — File opened without 'with' statement - may leak file handles
+  - Suggestion: Use 'with open(...) as f:' for automatic cleanup
+
+## Methodology Issues (92)
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/attention.py:0** — Metrics reported without statistical significance testing
+  - Suggestion: Consider adding confidence intervals, p-values, or bootstrap tests
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/decision.py:363** — Hardcoded threshold without justification comment
+  - Suggestion: Add a comment explaining the threshold choice or make it configurable
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/decision.py:376** — Hardcoded threshold without justification comment
+  - Suggestion: Add a comment explaining the threshold choice or make it configurable
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/metrics_meta.py:489** — Hardcoded threshold without justification comment
+  - Suggestion: Add a comment explaining the threshold choice or make it configurable
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/metrics_meta.py:534** — Hardcoded threshold without justification comment
+  - Suggestion: Add a comment explaining the threshold choice or make it configurable
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/metrics_stats.py:982** — Hardcoded threshold without justification comment
+  - Suggestion: Add a comment explaining the threshold choice or make it configurable
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/model.py:0** — Metrics reported without statistical significance testing
+  - Suggestion: Consider adding confidence intervals, p-values, or bootstrap tests
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/repro.py:0** — Metrics reported without statistical significance testing
+  - Suggestion: Consider adding confidence intervals, p-values, or bootstrap tests
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/repro.py:1126** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/utils.py:0** — Metrics reported without statistical significance testing
+  - Suggestion: Consider adding confidence intervals, p-values, or bootstrap tests
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/check_w8a8_ppl.py:0** — Data splitting found without explicit stratification or random_state
+  - Suggestion: Use stratify parameter and fixed random_state for reproducibility
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/check_w8a8_ppl.py:286** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/run_needle.py:359** — Hardcoded threshold without justification comment
+  - Suggestion: Add a comment explaining the threshold choice or make it configurable
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/run_needle.py:623** — Hardcoded threshold without justification comment
+  - Suggestion: Add a comment explaining the threshold choice or make it configurable
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/train_config.py:0** — Metrics reported without statistical significance testing
+  - Suggestion: Consider adding confidence intervals, p-values, or bootstrap tests
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/train_gpt2.py:771** — Hardcoded threshold without justification comment
+  - Suggestion: Add a comment explaining the threshold choice or make it configurable
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_data_methodology.py:111** — Hardcoded threshold without justification comment
+  - Suggestion: Add a comment explaining the threshold choice or make it configurable
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_data_methodology.py:124** — Hardcoded threshold without justification comment
+  - Suggestion: Add a comment explaining the threshold choice or make it configurable
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_data_methodology.py:137** — Hardcoded threshold without justification comment
+  - Suggestion: Add a comment explaining the threshold choice or make it configurable
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_data_methodology.py:154** — Hardcoded threshold without justification comment
+  - Suggestion: Add a comment explaining the threshold choice or make it configurable
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_data_methodology.py:156** — Hardcoded threshold without justification comment
+  - Suggestion: Add a comment explaining the threshold choice or make it configurable
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_data_methodology.py:163** — Hardcoded threshold without justification comment
+  - Suggestion: Add a comment explaining the threshold choice or make it configurable
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_data_methodology.py:460** — Hardcoded threshold without justification comment
+  - Suggestion: Add a comment explaining the threshold choice or make it configurable
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_data_methodology.py:1104** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_data_sensitivity.py:148** — Hardcoded threshold without justification comment
+  - Suggestion: Add a comment explaining the threshold choice or make it configurable
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_data_sensitivity.py:163** — Hardcoded threshold without justification comment
+  - Suggestion: Add a comment explaining the threshold choice or make it configurable
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_data_sensitivity.py:171** — Hardcoded threshold without justification comment
+  - Suggestion: Add a comment explaining the threshold choice or make it configurable
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_design_power_planning.py:117** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_design_power_planning.py:235** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_design_power_planning.py:249** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_design_power_planning.py:291** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_design_power_planning.py:345** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_exclusion_policy.py:47** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_exclusion_policy.py:214** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_execution_identity.py:174** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_experimental_design.py:46** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_experimental_design.py:47** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_experimental_design.py:63** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_experimental_design.py:64** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_experimental_design.py:83** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_experimental_design.py:107** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_experimental_design.py:108** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_experimental_design.py:148** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_experimental_design.py:163** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_experimental_design.py:198** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_experimental_design.py:260** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_experimental_design.py:267** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_experimental_design.py:276** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_experimental_design.py:309** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_methodology.py:415** — Hardcoded threshold without justification comment
+  - Suggestion: Add a comment explaining the threshold choice or make it configurable
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_moe_init.py:88** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_moe_init.py:93** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_norms.py:124** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_norms.py:212** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_norms.py:237** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_norms.py:335** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_norms.py:349** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_norms.py:360** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_norms.py:438** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_norms.py:505** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_norms.py:594** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_norms.py:621** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_norms.py:641** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_norms.py:690** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_norms.py:706** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_norms.py:723** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_norms.py:745** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_norms.py:773** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_norms.py:806** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_norms.py:832** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_norms.py:859** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_norms.py:886** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_norms.py:937** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_norms.py:975** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_norms.py:1033** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_norms.py:1052** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_norms.py:1131** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_norms.py:1157** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_norms.py:1335** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_norms_training.py:0** — Data splitting found without explicit stratification or random_state
+  - Suggestion: Use stratify parameter and fixed random_state for reproducibility
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_norms_training.py:67** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_norms_training.py:125** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_norms_training.py:162** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_pilot_calibration.py:115** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_pilot_calibration.py:150** — Hardcoded threshold without justification comment
+  - Suggestion: Add a comment explaining the threshold choice or make it configurable
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_power_analysis.py:108** — Hardcoded threshold without justification comment
+  - Suggestion: Add a comment explaining the threshold choice or make it configurable
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_randomization_inference.py:100** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_randomization_inference.py:102** — Hardcoded random seed found
+  - Suggestion: Ensure seed is configurable and documented for reproducibility
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_sequential_monitoring.py:73** — Hardcoded threshold without justification comment
+  - Suggestion: Add a comment explaining the threshold choice or make it configurable
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_sequential_monitoring.py:110** — Hardcoded threshold without justification comment
+  - Suggestion: Add a comment explaining the threshold choice or make it configurable
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_sequential_monitoring.py:142** — Hardcoded threshold without justification comment
+  - Suggestion: Add a comment explaining the threshold choice or make it configurable
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_study_budget.py:127** — Hardcoded threshold without justification comment
+  - Suggestion: Add a comment explaining the threshold choice or make it configurable
+
+## Performance Issues (2)
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/ablation/baselines.py:476** — String concatenation in loop (O(n²) complexity)
+  - Suggestion: Use list.append() and ''.join() instead
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/ablation/contrasts.py:964** — String concatenation in loop (O(n²) complexity)
+  - Suggestion: Use list.append() and ''.join() instead
+
+## Quality Issues (8)
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/__init__.py:0** — Multiple potentially unused imports: ActivationStats, AssumptionCheck, AssumptionReport, BayesDecisionRule, BlindedAnalysis...
+  - Suggestion: Review and remove unused imports
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/ablation/__init__.py:0** — Multiple potentially unused imports: ABLATIONS, ABLATION_HYPOTHESES, DEFAULT_SEEDS, DOSE_RESPONSE_SPEC, FACTORIAL_SPEC...
+  - Suggestion: Review and remove unused imports
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/calibration.py:0** — Multiple potentially unused imports: Any, Callable, Mapping, annotations, leave_one_out_jackknife...
+  - Suggestion: Review and remove unused imports
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/metrics.py:0** — Multiple potentially unused imports: MIN_SEEDS_FOR_SIGNIFICANCE, Optional, Sequence, _EXTREME_IMBALANCE, _META_EFFECT_KEYS...
+  - Suggestion: Review and remove unused imports
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/results_analysis.py:0** — Multiple potentially unused imports: MIN_SEEDS_FOR_SIGNIFICANCE, _as_real, annotations, hashlib, lru_cache...
+  - Suggestion: Review and remove unused imports
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/sensitivity.py:0** — Multiple potentially unused imports: Callable, MIN_SEEDS_FOR_SIGNIFICANCE, annotations, itertools, math...
+  - Suggestion: Review and remove unused imports
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_norms.py:0** — Multiple potentially unused imports: DyTCDI, DyTDI, KurtosisMeter, LossSpikeCounter, json...
+  - Suggestion: Review and remove unused imports
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_norms_training.py:0** — Multiple potentially unused imports: DyTC, DyTCD, DyTCDI, DyTDI, DyTP...
+  - Suggestion: Review and remove unused imports
+
+## Style Issues (493)
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/ablation/analysis.py:424** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/ablation/analysis.py:773** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/ablation/analysis.py:827** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/ablation/baselines.py:622** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/ablation/baselines.py:980** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/ablation/cli.py:327** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/ablation/common.py:81** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/ablation/common.py:124** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/ablation/common.py:317** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/ablation/common.py:357** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/ablation/common.py:367** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/ablation/common.py:435** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/ablation/contrasts.py:362** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/ablation/contrasts.py:1020** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/ablation/contrasts.py:1254** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/ablation/contrasts.py:1346** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/ablation/contrasts.py:1619** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/ablation/matrix.py:695** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/ablation/matrix.py:777** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/ablation/runner.py:71** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/ablation/runner.py:91** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/ablation/runner.py:126** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/ablation/runner.py:128** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/ablation/runner.py:676** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/ablation/runner.py:685** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/assumptions.py:130** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/assumptions.py:130** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/assumptions.py:181** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/assumptions.py:329** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/assumptions.py:343** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/assumptions.py:353** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/assumptions.py:381** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/assumptions.py:437** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/assumptions.py:456** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/attention.py:60** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/attention.py:195** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/attention.py:359** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/calibration.py:126** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/calibration.py:130** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/calibration.py:204** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/calibration.py:224** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/calibration.py:276** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/calibration.py:413** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/calibration.py:440** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/calibration.py:440** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/calibration.py:509** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/calibration.py:532** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/calibration.py:576** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/calibration.py:578** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/costing.py:315** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/data_shift_fine.py:46** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/data_shift_fine.py:177** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/decontamination.py:505** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/decontamination.py:698** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/decontamination.py:703** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/decontamination.py:829** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/decontamination.py:860** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/decontamination.py:898** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/decontamination.py:911** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/design.py:346** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/design.py:600** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/design.py:674** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/design.py:730** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/design.py:790** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/design.py:790** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/design.py:802** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/design.py:802** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/design.py:815** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/design.py:815** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/design.py:938** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/design.py:997** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/design.py:1479** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/design.py:1618** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/design.py:2034** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/design.py:2050** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/design.py:2100** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/design.py:2756** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/design.py:2848** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/design.py:2969** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/design.py:2997** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/design.py:3015** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/design.py:3111** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/design.py:3133** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/diagnostics.py:619** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/diagnostics.py:627** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/diagnostics.py:627** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/diagnostics.py:828** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/diagnostics.py:844** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/diagnostics.py:875** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/efficiency.py:252** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/filedrawer.py:302** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/filedrawer.py:302** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/filedrawer.py:331** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/filedrawer.py:342** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/filedrawer.py:425** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/metaliving.py:374** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/metrics_classification.py:309** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/metrics_classification.py:309** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/metrics_classification.py:332** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/metrics_classification.py:398** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/metrics_classification.py:398** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/metrics_classification.py:403** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/metrics_meta.py:110** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/metrics_meta.py:125** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/metrics_meta.py:244** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/metrics_meta.py:252** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/metrics_meta.py:262** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/metrics_meta.py:263** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/metrics_meta.py:284** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/metrics_meta.py:296** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/metrics_meta.py:297** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/metrics_meta.py:474** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/metrics_meta.py:585** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/metrics_meta.py:642** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/metrics_meta.py:714** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/metrics_meta.py:823** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/metrics_meta.py:851** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/metrics_meta.py:894** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/metrics_meta.py:946** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/metrics_meta.py:1094** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/metrics_meta.py:1096** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/metrics_meta.py:1132** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/metrics_meta.py:1257** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/metrics_meta.py:1263** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/metrics_meta.py:1269** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/metrics_meta.py:1440** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/metrics_meta.py:1458** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/metrics_meta.py:1480** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/metrics_stats.py:228** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/metrics_stats.py:272** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/metrics_stats.py:294** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/metrics_stats.py:326** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/metrics_stats.py:364** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/metrics_stats.py:463** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/metrics_stats.py:467** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/metrics_stats.py:602** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/metrics_stats.py:734** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/metrics_stats.py:743** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/metrics_stats.py:1107** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/metrics_stats.py:1118** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/metrics_stats.py:1166** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/metrics_stats.py:1178** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/metrics_stats.py:1368** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/metrics_stats.py:1370** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/metrics_stats.py:1370** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/metrics_stats.py:1370** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/metrics_stats.py:1377** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/metrics_stats.py:1445** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/metrics_stats.py:1602** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/metrics_stats.py:1685** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/metrics_stats.py:1764** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/metrics_stats.py:1892** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/metrics_stats.py:2044** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/metrics_stats.py:2046** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/metrics_stats.py:2048** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/model.py:266** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/model.py:269** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/model.py:277** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/model.py:508** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/norms.py:52** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/norms.py:89** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/norms.py:212** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/norms.py:212** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/repro.py:371** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/repro.py:533** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/repro.py:1147** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/results_analysis.py:120** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/results_analysis.py:129** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/results_analysis.py:131** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/results_analysis.py:160** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/results_analysis.py:171** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/results_analysis.py:172** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/results_analysis.py:207** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/results_analysis.py:260** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/results_analysis.py:310** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/results_analysis.py:392** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/results_analysis.py:414** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/results_analysis.py:460** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/results_analysis.py:466** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/results_analysis.py:526** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/results_analysis.py:601** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/results_analysis.py:985** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/results_analysis.py:1059** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/results_analysis.py:1060** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/results_analysis.py:1179** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/results_analysis.py:1311** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/results_analysis.py:1338** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/results_analysis.py:1345** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/results_analysis.py:1418** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/results_analysis.py:1449** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/sensitivity.py:372** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/sequential.py:102** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/sequential.py:118** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/sequential.py:180** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/utils.py:125** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/utils.py:148** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/utils.py:171** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/utils.py:191** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/utils.py:208** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/utils.py:275** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/adasquash/utils.py:366** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/ci_gate.py:145** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/analyze_errors.py:223** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/analyze_errors.py:437** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/analyze_errors.py:511** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/analyze_errors.py:838** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/audit_benchmark_contamination.py:156** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/audit_benchmark_contamination.py:602** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/audit_benchmark_contamination.py:610** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/audit_data.py:177** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/audit_data.py:232** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/audit_data.py:487** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/audit_data.py:565** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/audit_data.py:569** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/audit_data.py:628** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/audit_data.py:881** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/audit_data.py:893** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/audit_near_duplicate.py:91** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/audit_near_duplicate.py:750** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/audit_near_duplicate.py:751** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/audit_near_duplicate.py:764** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/audit_near_duplicate.py:786** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/baseline_simple.py:257** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/baseline_simple.py:330** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/baseline_simple.py:353** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/baseline_simple.py:722** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/benchmark_efficiency.py:530** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/benchmark_efficiency.py:534** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/benchmark_efficiency.py:669** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/check_fp8_stability.py:315** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/check_fp8_stability.py:315** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/check_scale_replication.py:159** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/check_scale_replication.py:159** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/check_w8a8_ppl.py:80** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/check_w8a8_ppl.py:251** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/check_w8a8_ppl.py:874** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/check_w8a8_ppl.py:947** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/compare_arms.py:278** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/compare_arms.py:306** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/compare_arms.py:337** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/compare_arms.py:372** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/compare_arms.py:624** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/compare_arms.py:626** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/compare_arms.py:628** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/compare_arms.py:630** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/compare_arms.py:634** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/compare_arms.py:865** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/compare_arms.py:1037** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/compare_sealed_tests.py:247** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/compare_sealed_tests.py:493** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/compare_sealed_tests.py:688** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/compare_sealed_tests.py:694** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/compare_sealed_tests.py:694** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/data_pipeline.py:483** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/data_pipeline.py:483** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/data_pipeline.py:1000** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/eval_downstream.py:431** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/eval_downstream.py:454** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/eval_downstream.py:506** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/eval_downstream.py:576** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/metrics_selfcheck.py:80** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/moe_scale_sweep.py:174** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/run_needle.py:253** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/run_needle.py:524** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/sanity_overfit.py:185** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/sanity_overfit.py:265** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/sanity_overfit.py:297** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/sanity_overfit.py:400** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/sanity_overfit.py:405** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/sanity_overfit.py:405** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/train_config.py:107** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/train_config.py:211** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/train_config.py:364** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/train_config.py:375** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/train_gpt2.py:585** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/train_gpt2.py:881** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/train_gpt2.py:1045** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/train_gpt2.py:1140** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/train_gpt2.py:1173** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/train_gpt2.py:1278** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/train_gpt2.py:1306** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/train_gpt2.py:1313** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/train_llama_depth_sweep.py:607** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/train_llama_depth_sweep.py:607** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/train_llama_depth_sweep.py:624** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/train_llama_depth_sweep.py:757** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/train_llama_depth_sweep.py:1693** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/train_llama_depth_sweep.py:1713** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/train_llama_depth_sweep.py:1722** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/train_moe_tiny.py:96** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/train_moe_tiny.py:105** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/train_moe_tiny.py:474** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/train_moe_tiny.py:542** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/train_moe_tiny.py:563** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/train_moe_tiny.py:592** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/train_moe_tiny.py:656** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/train_moe_tiny.py:940** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/train_moe_tiny.py:1381** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/train_runtime.py:156** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/train_runtime.py:160** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/train_runtime.py:162** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/train_runtime.py:357** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/train_runtime.py:944** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/tune.py:199** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/tune.py:208** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/tune.py:428** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/tune.py:626** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/scripts/tune.py:822** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_benchmark_decontamination.py:125** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_benchmark_decontamination.py:130** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_benchmark_decontamination.py:135** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_benchmark_decontamination.py:201** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_benchmark_decontamination.py:202** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_benchmark_decontamination.py:204** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_benchmark_decontamination.py:213** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_benchmark_decontamination.py:214** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_benchmark_decontamination.py:267** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_benchmark_decontamination.py:268** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_benchmark_decontamination.py:278** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_benchmark_decontamination.py:323** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_benchmark_decontamination.py:327** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_benchmark_decontamination.py:348** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_benchmark_decontamination.py:428** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_benchmark_decontamination.py:439** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_benchmark_decontamination.py:443** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_benchmark_decontamination.py:452** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_benchmark_decontamination.py:550** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_benchmark_decontamination.py:617** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_benchmark_decontamination.py:620** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_benchmark_decontamination.py:621** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_benchmark_decontamination.py:624** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_benchmark_decontamination.py:630** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_config_contracts.py:183** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_data_audit_log.py:85** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_data_audit_log.py:108** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_data_methodology.py:87** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_data_methodology.py:113** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_data_methodology.py:114** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_data_methodology.py:126** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_data_methodology.py:127** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_data_methodology.py:140** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_data_methodology.py:226** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_data_methodology.py:294** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_data_methodology.py:295** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_data_methodology.py:296** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_data_methodology.py:297** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_data_methodology.py:405** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_data_methodology.py:409** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_data_methodology.py:416** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_data_methodology.py:462** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_data_methodology.py:463** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_data_methodology.py:467** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_data_methodology.py:468** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_data_methodology.py:482** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_data_methodology.py:775** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_data_methodology.py:776** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_data_methodology.py:783** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_data_methodology.py:784** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_data_methodology.py:798** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_data_methodology.py:799** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_data_methodology.py:800** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_data_methodology.py:801** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_data_methodology.py:820** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_data_methodology.py:821** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_data_methodology.py:890** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_data_methodology.py:924** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_data_methodology.py:925** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_data_methodology.py:926** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_data_methodology.py:987** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_data_methodology.py:1032** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_data_sensitivity.py:48** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_data_sensitivity.py:66** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_data_sensitivity.py:68** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_data_sensitivity.py:71** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_data_sensitivity.py:97** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_data_sensitivity.py:100** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_data_sensitivity.py:164** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_data_shift_fine.py:33** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_data_shift_fine.py:48** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_data_shift_fine.py:50** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_data_shift_fine.py:57** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_data_shift_fine.py:89** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_data_shift_fine.py:91** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_data_shift_fine.py:98** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_data_shift_fine.py:122** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_data_shift_fine.py:123** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_design_power_planning.py:158** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_design_power_planning.py:185** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_design_power_planning.py:214** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_design_power_planning.py:296** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_design_power_planning.py:302** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_dose_response.py:159** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_dose_response.py:218** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_exclusion_policy.py:120** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_exclusion_policy.py:140** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_exclusion_policy.py:204** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_exclusion_policy.py:224** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_exclusion_policy.py:254** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_experimental_design.py:191** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_experimental_design.py:211** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_experimental_design.py:212** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_experimental_design.py:264** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_experimental_design.py:345** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_experimental_design.py:367** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_meta_analysis.py:69** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_meta_analysis.py:70** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_meta_analysis.py:162** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_meta_analysis.py:162** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_meta_analysis.py:181** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_meta_analysis.py:211** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_meta_analysis.py:243** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_meta_analysis.py:263** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_meta_analysis.py:274** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_meta_analysis.py:317** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_methodology.py:108** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_methodology.py:111** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_methodology.py:149** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_methodology.py:150** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_methodology.py:330** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_methodology.py:349** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_methodology.py:432** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_methodology.py:433** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_methodology.py:557** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_methodology.py:652** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_methodology.py:674** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_norms.py:161** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_norms.py:162** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_norms.py:458** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_norms.py:459** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_norms.py:519** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_norms.py:547** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_norms.py:601** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_norms.py:679** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_norms.py:842** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_norms.py:1081** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_norms.py:1082** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_norms.py:1303** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_norms.py:1321** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_norms.py:1322** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_norms_training.py:91** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_norms_training.py:180** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_norms_training.py:250** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_norms_training.py:277** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_norms_training.py:278** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_norms_training.py:279** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_norms_training.py:280** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_norms_training.py:290** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_norms_training.py:309** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_norms_training.py:310** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_norms_training.py:313** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_norms_training.py:338** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_norms_training.py:531** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_norms_training.py:535** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_norms_training.py:541** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_norms_training.py:607** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_norms_training.py:661** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_norms_training.py:667** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_norms_training.py:744** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_norms_training.py:756** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_norms_training.py:894** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_pilot_calibration.py:65** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_pilot_calibration.py:187** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_pilot_calibration.py:203** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_power_analysis.py:77** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_provenance.py:213** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_provenance.py:273** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_provenance.py:275** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_randomization_inference.py:66** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_randomization_inference.py:68** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_randomization_inference.py:124** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_reproducibility.py:37** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_results_analysis.py:126** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_results_analysis.py:136** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_results_analysis.py:188** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_results_analysis.py:262** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_results_analysis.py:278** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_results_analysis.py:279** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_results_analysis.py:280** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_results_analysis.py:334** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_results_analysis.py:355** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_results_analysis_advanced.py:43** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_results_analysis_advanced.py:110** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_results_analysis_advanced.py:180** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_sequential_monitoring.py:115** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_sequential_monitoring.py:120** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_sequential_monitoring.py:158** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_sequential_monitoring.py:159** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_sequential_monitoring.py:177** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_sequential_monitoring.py:179** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_sequential_monitoring.py:184** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_sequential_monitoring.py:185** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_sequential_monitoring.py:222** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
+- 🔵 **/root/userdata/workspace/ada-squash/tests/test_sequential_monitoring.py:262** — Comparison with boolean literal (use 'is' or 'is not' instead of == or !=)
+  - Suggestion: Use 'is True' or 'is False', or simplify the expression
