@@ -322,10 +322,10 @@ def _write_ledger(path: Path, hashes: set, *, exhaustive: bool, n_docs: int):
         coverage = (f"the first {n_docs} scanned training documents" if n_docs
                     else "only the scanned training documents")
         print(
-            f"[decontam] WARNING: the exclusion ledger is incomplete: it covers "
+            "[decontam] WARNING: the exclusion ledger is incomplete: it covers "
             f"{coverage}; contamination outside the scanned documents is not "
-            f"removed. Re-run with --n-docs 0 and a tokenizer that accepts every "
-            f"document for a full ledger.",
+            "removed. Re-run with --n-docs 0 and a tokenizer that accepts every "
+            "document for a full ledger.",
             file=sys.stderr)
     return info
 
@@ -690,7 +690,7 @@ def main(argv=None) -> int:
             print(f"[decontam] PROBLEM: {problem}", file=sys.stderr)
         return 1
     if scan["contaminated_documents"]:
-        print(f"[decontam] audit completed with "
+        print("[decontam] audit completed with "
               f"{scan['contaminated_documents']} contaminated training document(s); "
               "no pre-registered threshold was exceeded (use "
               "--fail-on-any-contamination or --max-contamination-rate to gate)")

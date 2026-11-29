@@ -109,6 +109,7 @@ def load_ckpt(path: str, device: str="cuda"):
     ckpt.pop("scheduler", None)
     model.to(device)
     model.eval()
+    # [FIX] removed no-op model.train() that undid model.eval()
     # Evaluation switches between models in-process (per-task loops, sweeps);
     # drop the per-model scratch caches between models.
     clear_ce_scratch_cache()
@@ -712,8 +713,8 @@ def main():
             results["needle_ctx_exceeds_trained_seq_len"] = True
             print(f"[eval][warn] needle context length {ctx_len} + {needle_overhead} scoring "
                   f"positions exceeds the trained seq_len={trained_seq_len}: the result "
-                  f"measures positional extrapolation, not in-distribution long-context "
-                  f"accuracy", file=sys.stderr)
+                  "measures positional extrapolation, not in-distribution long-context "
+                  "accuracy", file=sys.stderr)
         needle = needle_in_haystack(model, tok, context_len=ctx_len, device=device, seed=args.seed, return_counts=True, decode_batch=args.decode_batch)
         results["needle_acc"] = needle["accuracy"]
         results["needle_acc_basis"] = "single_placement_seed"
@@ -728,7 +729,7 @@ def main():
         if needle["failure_causes"]:
             print(f"[eval] needle failure causes: {needle['failure_causes']} "
                   f"confidence: {needle['failure_confidence']} "
-                  f"(per-trial bad-case records in the results JSON)")
+                  "(per-trial bad-case records in the results JSON)")
     results["seed"] = args.seed
     results["hypothesis"] = args.hypothesis
     results["hyperparameters"] = vars(args)

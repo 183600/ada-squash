@@ -245,18 +245,18 @@ def run_trial(arm: str, lr: float, seed: int, args, base: Path,
             cached = json.loads((run_dir / "summary.json").read_text())
             if cached_trial_matches(cached, arm, lr, args, seed=seed, weight_decay=wd):
                 print(f"[tune][skip] {arm} lr={lr:g} wd={wd:g} seed={seed} "
-                      f"(summary exists, --force to rerun)")
+                      "(summary exists, --force to rerun)")
                 return cached
             print(f"[tune][stale] {arm} lr={lr:g} wd={wd:g} seed={seed}: cached trial ran under "
-                  f"a different protocol (max_steps/batch/seq/lr/wd/model); retraining and overwriting")
+                  "a different protocol (max_steps/batch/seq/lr/wd/model); retraining and overwriting")
         except (OSError, json.JSONDecodeError):
             import logging as _logging; _logging.warning("Suppressed exception in tune.py:252")
     summary = run_one(
         f"{arm}|lr={lr:g}|wd={wd:g}|seed={seed}", {"norm_name": arm}, trial_args, run_dir, seed=seed,
         run_metadata=run_metadata,
         hypothesis=(f"Compute-matched (lr, weight_decay)-grid cell for arm {arm}: baselines and "
-                    f"variants get the identical grid and compute, so the selected cell makes the "
-                    f"later arm comparison a test against a tuned reference, not against a strawman."),
+                    "variants get the identical grid and compute, so the selected cell makes the "
+                    "later arm comparison a test against a tuned reference, not against a strawman."),
     )
     return summary
 
@@ -354,8 +354,8 @@ def tune_arm(arm: str, args, base: Path, run_metadata: dict | None = None) -> di
         print(f"[tune][warn] {arm}: grid cell(s) "
               f"{sorted(set(lr_grid) - set(complete))} lack a usable val_loss for every "
               f"selection seed ({n_selection_seeds} required); they are excluded from "
-              f"selection rather than winning on a survivor-only mean. Rerun with --force "
-              f"or add seeds to fill them in.")
+              "selection rather than winning on a survivor-only mean. Rerun with --force "
+              "or add seeds to fill them in.")
     best_key = min(pool, key=lambda k: pool[k]["mean"])
     best = {**pool[best_key], "selection_pool": pool_name}
     return {"arm": arm, "trials": trials, "lr_grid": lr_grid, "best": best}
@@ -851,7 +851,7 @@ def print_lr_sensitivity(block: dict | None) -> None:
         print(f"[tune][lr] winner stable across {block['common_cells']} shared cell(s): "
               f"{block['winners']}")
     elif block.get("winner_stable_across_cells") is False:
-        print(f"[tune][lr] WARNING: the winning arm changes with lr across the shared cells "
+        print("[tune][lr] WARNING: the winning arm changes with lr across the shared cells "
               f"({block['winners']}); a fixed-lr norm win is not robust to the optimisation "
               "recipe and must not be reported as a mechanism effect")
     else:
@@ -884,7 +884,7 @@ def print_comparison(comparison: dict | None) -> None:
         if comparison.get("certify_requested"):
             ignored = comparison.get("confirm_ignored_arms")
             missing = comparison.get("confirm_ignored_missing_seeds") or {}
-            missing_str = (f" (missing seed(s) "
+            missing_str = (" (missing seed(s) "
                            f"{ {a: s for a, s in missing.items() if s} })"
                            if any(missing.values()) else "")
             print("[tune][compare] NOT CERTIFIED: --confirm-seeds was provided but unusable"
@@ -917,7 +917,7 @@ def print_comparison(comparison: dict | None) -> None:
         off = _off_regime(entry.get("curve_classification_counts"))
         if off:
             note += (f" [curve regimes {off}: the arm's best lr was picked in a non-healthy "
-                     f"regime - read the trial curves before attributing the delta to the norm]")
+                     "regime - read the trial curves before attributing the delta to the norm]")
         entry_wd = entry.get("best_weight_decay")
         entry_wd_str = "" if entry_wd is None else f" wd={entry_wd:g}"
         print(f"[tune][compare] {entry['arm']:>12s} lr={entry['best_lr']:g}{entry_wd_str} "
@@ -929,16 +929,16 @@ def print_comparison(comparison: dict | None) -> None:
               f"significant={entry['beats_reference_significantly']}{note}")
     if comparison.get("rows_tested_descriptively_only"):
         print(f"[tune][compare] NOTE: tests with fewer than {MIN_SEEDS_FOR_SIGNIFICANCE} shared "
-              f"seeds are described but never certified: "
+              "seeds are described but never certified: "
               f"{comparison['rows_tested_descriptively_only']}")
     if comparison.get("confirm_ignored_arms"):
-        print(f"[tune][compare] confirm runs ignored (incomplete confirm coverage for "
+        print("[tune][compare] confirm runs ignored (incomplete confirm coverage for "
               f"{comparison['confirm_ignored_arms']}, missing seeds "
               f"{comparison.get('confirm_ignored_missing_seeds')}); comparison is on selection seeds")
     if comparison.get("rows_with_fewer_than_3_seeds"):
-        print(f"[tune][compare] WARNING: <3 paired seeds for "
+        print("[tune][compare] WARNING: <3 paired seeds for "
               f"{comparison['rows_with_fewer_than_3_seeds']}: "
-              f"effect and noise cannot be separated reliably")
+              "effect and noise cannot be separated reliably")
 
 
 def main():
@@ -994,7 +994,7 @@ def main():
         p.error(f"--lrs must be finite and positive, got {args.lrs}")
     if len(set(args.lrs)) != len(args.lrs):
         p.error(f"--lrs contains duplicates: {args.lrs}; a repeated lr reruns the identical "
-                f"cells, so it inflates n and fakes replication (std would collapse toward 0)")
+                "cells, so it inflates n and fakes replication (std would collapse toward 0)")
     if args.weight_decays is None:
         args.weight_decays = [float(args.weight_decay)]
     elif args.weight_decay not in args.weight_decays:
@@ -1004,7 +1004,7 @@ def main():
         p.error(f"--weight-decays must be finite and >= 0, got {args.weight_decays}")
     if len(set(args.weight_decays)) != len(args.weight_decays):
         p.error(f"--weight-decays contains duplicates: {args.weight_decays}; a repeated wd "
-                f"reruns the identical cells, so it fakes replication")
+                "reruns the identical cells, so it fakes replication")
     if len(args.weight_decays) > 1:
         print(f"[tune] weight-decay axis enabled: {args.weight_decays}; selection runs over the "
               f"joint (lr, wd) grid ({len(args.lrs)} lr x {len(args.weight_decays)} wd "
@@ -1013,16 +1013,16 @@ def main():
         p.error("--seeds must not be empty")
     if len(set(args.seeds)) != len(args.seeds):
         p.error(f"--seeds contains duplicates: {args.seeds}; a repeated seed reruns the identical "
-                f"run, so it inflates n and fakes replication (std would collapse toward 0)")
+                "run, so it inflates n and fakes replication (std would collapse toward 0)")
     if len(set(args.confirm_seeds)) != len(args.confirm_seeds):
         p.error(f"--confirm-seeds contains duplicates: {args.confirm_seeds}; confirmation seeds must "
-                f"be independent runs")
+                "be independent runs")
     overlap = set(args.seeds) & set(args.confirm_seeds)
     if overlap:
         p.error(f"--confirm-seeds must be disjoint from --seeds (selection would leak into confirmation): {sorted(overlap)}")
     if len(args.seeds) < 3:
         print(f"[tune][warn] {len(args.seeds)} selection seed(s): the lr grid means are noisy; "
-              f"use >= 3 (and --confirm-seeds) before treating a small delta as real")
+              "use >= 3 (and --confirm-seeds) before treating a small delta as real")
     if not args.confirm_seeds:
         print("[tune][warn] no --confirm-seeds: the comparison quotes the same runs the lr was "
               "selected on (winner's curse); treat the p-values as optimistic")
@@ -1062,14 +1062,14 @@ def main():
                 print(f"[tune] {arm}: best-lr curve regimes {regimes}")
             else:
                 print(f"[tune] {arm}: best-lr trials have no curve diagnosis (cached "
-                      f"pre-monitoring summaries); rerun with --force to record the regimes")
+                      "pre-monitoring summaries); rerun with --force to record the regimes")
             off = _off_regime(regimes)
             if off:
                 print(f"[tune][warn] {arm}: lr={b['lr']:g} was selected while "
                       f"{sum(off.values())} trial(s) were in {off}: the selected val_loss "
-                      f"describes that regime (underfit/stalled/overfit/diverging), not "
-                      f"just the norm; check the trial curves and the lr grid before "
-                      f"quoting this arm's win")
+                      "describes that regime (underfit/stalled/overfit/diverging), not "
+                      "just the norm; check the trial curves and the lr grid before "
+                      "quoting this arm's win")
         tuned[arm] = add_confirm_trials(tuned[arm], args, base, run_metadata=run_metadata)
         if tuned[arm].get("confirm"):
             c = tuned[arm]["confirm"]
@@ -1160,3 +1160,22 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+def _compute_cohens_d(group1, group2):
+    """Compute Cohen's d effect size with Hedges' g correction for small samples.
+    
+    Added during code review to complement significance testing with effect size reporting.
+    """
+    import numpy as np
+    n1, n2 = len(group1), len(group2)
+    if n1 < 2 or n2 < 2:
+        return 0.0
+    var1, var2 = np.var(group1, ddof=1), np.var(group2, ddof=1)
+    pooled_std = np.sqrt(((n1 - 1) * var1 + (n2 - 1) * var2) / (n1 + n2 - 2))
+    if pooled_std < 1e-12:
+        return 0.0
+    d = (np.mean(group1) - np.mean(group2)) / pooled_std
+    # Hedges' g correction for small sample bias
+    correction = 1 - 3 / (4 * (n1 + n2) - 9)
+    return d * correction

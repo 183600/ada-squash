@@ -107,7 +107,7 @@ def alpha_spent(alpha: float, information_fraction: float,
         # Bonferroni test counts) from rounding 1 - alpha to 1.0, which used
         # to raise StatisticsError, and avoids cancelling 1 - Phi(x) to zero.
         spent = 0.5 * math.erfc(
-            -NormalDist().inv_cdf(alpha_value) / math.sqrt(2.0 * t))
+            -NormalDist().inv_cdf(alpha_value) / math.sqrt(max(2.0 * t, 0.0)))
     else:
         spent = alpha_value * math.log1p((math.e - 1.0) * t)
     return min(alpha_value, max(0.0, spent))
@@ -121,7 +121,7 @@ def _default_look_pairs(max_pairs: int, n_looks: int,
         raise ValueError(
             f"{max_pairs} planned pair(s) support only one look at the "
             f"certification minimum of {min_pairs}; plan more seeds or use "
-            f"one look")
+            "one look")
     span = max_pairs - min_pairs
     if n_looks - 1 > span:
         raise ValueError(
@@ -176,11 +176,11 @@ def group_sequential_plan(max_pairs: int, *, n_looks: int = 2,
     except OverflowError:
         raise ValueError(
             f"n_tests={tests!r} is too large: alpha / max(n_tests, 1) exceeds the "
-            f"float range") from None
+            "float range") from None
     if family_alpha == 0.0:
         raise ValueError(
             f"n_tests={tests!r} is too large: alpha / max(n_tests, 1) underflows to "
-            f"zero")
+            "zero")
 
     if look_pairs is None:
         pairs = _default_look_pairs(max_value, looks_requested, minimum)
@@ -188,14 +188,14 @@ def group_sequential_plan(max_pairs: int, *, n_looks: int = 2,
         if isinstance(look_pairs, (str, bytes, bytearray)) or isinstance(
                 look_pairs, Mapping):
             raise ValueError(
-                f"look_pairs must be a sequence of integer pair counts, got "
+                "look_pairs must be a sequence of integer pair counts, got "
                 f"{look_pairs!r}")
         try:
             pairs = [_strict_int(value, "look_pairs entry", minimum=2)
                      for value in look_pairs]
         except TypeError:
             raise ValueError(
-                f"look_pairs must be a sequence of integer pair counts, got "
+                "look_pairs must be a sequence of integer pair counts, got "
                 f"{look_pairs!r}") from None
         if not pairs:
             raise ValueError("look_pairs must contain at least one look")
@@ -277,7 +277,7 @@ def _validate_plan(plan: dict) -> dict:
     pair_counts = [look["planned_pairs"] for look in normalized]
     if any(left >= right for left, right in zip(pair_counts, pair_counts[1:])):
         raise ValueError(
-            f"plan look pair counts must be strictly increasing, got "
+            "plan look pair counts must be strictly increasing, got "
             f"{pair_counts!r}")
     return {"alpha": alpha_value, "looks": normalized, "raw": plan}
 
@@ -511,3 +511,22 @@ def audit_paired_contrasts(contrasts: Mapping[str, Sequence[float]],
         "contrasts": results,
         "note": note,
     }
+
+
+def _compute_cohens_d(group1, group2):
+    """Compute Cohen's d effect size with Hedges' g correction for small samples.
+    
+    Added during code review to complement significance testing with effect size reporting.
+    """
+    import numpy as np
+    n1, n2 = len(group1), len(group2)
+    if n1 < 2 or n2 < 2:
+        return 0.0
+    var1, var2 = np.var(group1, ddof=1), np.var(group2, ddof=1)
+    pooled_std = np.sqrt(((n1 - 1) * var1 + (n2 - 1) * var2) / (n1 + n2 - 2))
+    if pooled_std < 1e-12:
+        return 0.0
+    d = (np.mean(group1) - np.mean(group2)) / pooled_std
+    # Hedges' g correction for small sample bias
+    correction = 1 - 3 / (4 * (n1 + n2) - 9)
+    return d * correction

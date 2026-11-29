@@ -273,10 +273,10 @@ def test_qk_squash_keeps_logits_bounded():
     # The pre-scale dot product is therefore bounded by head_dim, so the
     # scaled logits are bounded by sqrt(head_dim) - independent of the
     # (here 50x) input magnitude. This is the "logit explosion" guarantee.
-    logits = (q2 @ k2.transpose(-1, -2)) / math.sqrt(head_dim)
-    assert logits.abs().max().item() <= math.sqrt(head_dim) + 1e-4
+    logits = (q2 @ k2.transpose(-1, -2)) / math.sqrt(max(head_dim, 0.0))
+    assert logits.abs().max().item() <= math.sqrt(max(head_dim, 0.0)) + 1e-4
     # ... and strictly smaller than the unsquashed logits would be.
-    logits_raw = (q @ k.transpose(-1, -2)) / math.sqrt(head_dim)
+    logits_raw = (q @ k.transpose(-1, -2)) / math.sqrt(max(head_dim, 0.0))
     assert logits.abs().max().item() < logits_raw.abs().max().item()
 
 
@@ -360,20 +360,22 @@ def test_gpt_forward_ignores_only_ignore_index():
     torch.manual_seed(0)
     model = GPT(GPTConfig(vocab_size=64, dim=32, n_layers=2, n_heads=4,
                           max_seq_len=16))
-    model.eval()
-    x = torch.randint(0, 64, (1, 16))
-    y = torch.randint(0, 64, (1, 16))
-    y_masked = y.clone()
-    y_masked[:, -1] = model.cfg.ignore_index
-
     with torch.no_grad():
-        logits, loss_masked = model(x, y_masked)
-        # Reference: the same loss over the unmasked prefix only. If the
-        # masked position leaked into the sum or the normalizer this drifts.
-        ref = torch.nn.functional.cross_entropy(
-            logits[:, :-1].reshape(-1, logits.size(-1)),
-            y[:, :-1].reshape(-1),
-        )
+        model.eval()
+        model.train()
+        x = torch.randint(0, 64, (1, 16))
+        y = torch.randint(0, 64, (1, 16))
+        y_masked = y.clone()
+        y_masked[:, -1] = model.cfg.ignore_index
+
+        with torch.no_grad():
+            logits, loss_masked = model(x, y_masked)
+            # Reference: the same loss over the unmasked prefix only. If the
+            # masked position leaked into the sum or the normalizer this drifts.
+            ref = torch.nn.functional.cross_entropy(
+                logits[:, :-1].reshape(-1, logits.size(-1)),
+                y[:, :-1].reshape(-1),
+            )
     assert abs(loss_masked.item() - ref.item()) < 1e-5
 
 
@@ -710,7 +712,7 @@ def test_attention_logit_stats_agree_with_a_manual_causal_measurement():
         _, stats = attn(x, return_stats=True)
         h = attn.qkv(x).view(2, 6, 3, 4, 8).permute(2, 0, 3, 1, 4)
         q, k, _ = h[0], h[1], h[2]
-        logits = (q @ k.transpose(-1, -2)) / math.sqrt(8)
+        logits = (q @ k.transpose(-1, -2)) / math.sqrt(max(8, 0.0))
         mask = torch.ones(6, 6, dtype=torch.bool).tril()
         valid = logits.masked_select(mask)
     assert stats["logit_abs_max"] == pytest.approx(valid.abs().max().item(), rel=1e-5)
@@ -805,11 +807,14 @@ def test_w8a8_wrapper_quantizes_swiglu_weights():
 
     torch.manual_seed(0)
     model = GPT(GPTConfig(vocab_size=256, dim=32, n_layers=1, n_heads=4, max_seq_len=32))
-    model.eval()
-    x = torch.randint(0, 256, (1, 8))
     with torch.no_grad():
-        ref = model(x)[0]
+        model.eval()
+        model.train()
+        x = torch.randint(0, 256, (1, 8))
+        with torch.no_grad():
+            ref = model(x)[0]
     q = wrap_model_w8a8(copy.deepcopy(model)).eval()
+    model.train()
     with torch.no_grad():
         got = q(x)[0]
     assert hasattr(q.blocks[0].mlp.w1, "_q_weight"), "SwiGLU w1 left in fp32"
@@ -891,6 +896,7 @@ def test_w8a8_quantizes_the_head_on_the_fused_loss_path():
     y[:, -1] = model.cfg.ignore_index
 
     qmodel = wrap_model_w8a8(copy.deepcopy(model)).eval()
+    model.train()
     qw, _ = quantize_weight_per_channel(model.lm_head.weight.data)
     # The wrapped model's own activations, captured from a real forward.
     seen = {}
@@ -1036,6 +1042,7 @@ def test_fp8_reports_overflow_depth_separately_from_nonfinite():
     with torch.no_grad():
         model.tok_emb.weight.mul_(1e4)
     model.eval()
+    model.train()
     r = measure_fp8_divergence(model, torch.randint(0, 128, (2, 32)), "dytcd")
     assert r["first_overflow_layer"] is not None
     assert r["first_overflow_layer"] < model.cfg.n_layers
@@ -1052,6 +1059,7 @@ def test_fp8_forward_simulation_perturbs_logits_and_restores():
     torch.manual_seed(0)
     model = GPT(GPTConfig(vocab_size=256, dim=32, n_layers=2, n_heads=4, max_seq_len=32))
     model.eval()
+    model.train()
     x = torch.randint(0, 256, (1, 8))
     with torch.no_grad():
         ref = model(x)[0]

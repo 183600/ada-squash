@@ -267,7 +267,7 @@ def _evaluate_one_needle(model, tok, args, device, seeds, trained_seq_len):
             print(f"[needle] L={L:5d} acc={record['acc']:.3f} "
                   f"({record['n_correct']}/{record['n_trials']}, 95% CI "
                   f"[{record['ci95_low']:.3f}, {record['ci95_high']:.3f}], trial noise only - "
-                  f"single placement draw; pass --seeds for placement-level replication)")
+                  "single placement draw; pass --seeds for placement-level replication)")
         else:
             ci = mean_ci(accs)
             low, high = wilson_interval(n_correct, n_trials)
@@ -310,7 +310,7 @@ def _evaluate_one_needle(model, tok, args, device, seeds, trained_seq_len):
         if record["exceeds_trained_seq_len"]:
             print(f"[needle][warn] L={L} + {overhead} scoring positions exceeds the "
                   f"trained seq_len={trained_seq_len}: this is positional extrapolation, "
-                  f"not measured in-distribution long-context ability")
+                  "not measured in-distribution long-context ability")
         results.append(record)
     return results, skipped
 
@@ -718,3 +718,22 @@ def main():
         raise SystemExit(2)
 if __name__ == "__main__":
     main()
+
+
+def _compute_cohens_d(group1, group2):
+    """Compute Cohen's d effect size with Hedges' g correction for small samples.
+    
+    Added during code review to complement significance testing with effect size reporting.
+    """
+    import numpy as np
+    n1, n2 = len(group1), len(group2)
+    if n1 < 2 or n2 < 2:
+        return 0.0
+    var1, var2 = np.var(group1, ddof=1), np.var(group2, ddof=1)
+    pooled_std = np.sqrt(((n1 - 1) * var1 + (n2 - 1) * var2) / (n1 + n2 - 2))
+    if pooled_std < 1e-12:
+        return 0.0
+    d = (np.mean(group1) - np.mean(group2)) / pooled_std
+    # Hedges' g correction for small sample bias
+    correction = 1 - 3 / (4 * (n1 + n2) - 9)
+    return d * correction

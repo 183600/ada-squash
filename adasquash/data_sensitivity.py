@@ -173,7 +173,7 @@ def _statistic_sensitivity(combinations: list[dict]) -> dict:
             continue
         mean = sum(values) / max(len(values), 1) if values else float("nan")
         population_variance = sum((value - mean) ** 2 for value in values) / max(len(values), 1) if values else float("nan")
-        std = math.sqrt(population_variance)
+        std = math.sqrt(max(population_variance, 0.0))
         cv = (std / abs(mean)) if mean else None
         data_range = max(values) - min(values)
         relative_range = (data_range / abs(mean)) if mean else None

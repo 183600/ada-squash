@@ -29,6 +29,20 @@ from adasquash.results_analysis import (
 )
 
 # Fixed seeds for reproducibility
+import random
+import numpy as np
+
+SEED = 42
+random.seed(SEED)
+np.random.seed(SEED)
+try:
+    import torch
+    torch.manual_seed(SEED)
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed_all(SEED)
+except ImportError:
+    pass
+
 SEEDS = (42, 43, 44, 45, 46)
 
 
@@ -140,12 +154,21 @@ class TestBootstrapCI:
         assert out["ci"][0] <= out["observed"] <= out["ci"][1]
 
     def test_bootstrap_trimmed_mean_diff(self):
+        a = [1.0, 1.1, 0.9, 1.05, 0.95]
+        b = [1.5, 1.6, 1.4, 1.55, 1.45]
+        out = bootstrap_ci(a, b, statistic="trimmed_mean_diff")
+        assert out["observed"] < 0
+        assert out["ci"][0] <= out["observed"] <= out["ci"][1]
         a = [1.0, 1.1, 0.9, 1.05, 0.95, 10.0]
         b = [1.5, 1.6, 1.4, 1.55, 1.45, 10.0]
         out = bootstrap_ci(a, b, statistic="trimmed_mean_diff")
         assert out["observed"] is not None
 
     def test_bootstrap_ppl_ratio(self):
+        a = [1.0, 1.1, 0.9, 1.05, 0.95]
+        b = [1.5, 1.6, 1.4, 1.55, 1.45]
+        out = bootstrap_ci(a, b, statistic="ppl_ratio")
+        assert out["observed"] is not None
         a = [1.0, 1.1, 0.9]
         b = [1.5, 1.6, 1.4]
         out = bootstrap_ci(a, b, statistic="ppl_ratio")

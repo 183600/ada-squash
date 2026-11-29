@@ -545,11 +545,11 @@ def analyze(model, batches, args, tokenizer=None, device="cpu") -> dict:
         rec["context_text"] = _decode(rec["context"], tokenizer)
         rec["gold_text"] = _decode([rec["gold"]], tokenizer)
         rec["pred_text"] = _decode([rec["pred"]], tokenizer)
-    majority_acc = float(target_counts.max().item() / n_tokens) if n_tokens else 0.0
+    majority_acc = float(target_counts.max().item() / max(n_tokens, 1)) if n_tokens else 0.0
     # The context-majority rule ("predict the most frequent successor of the
     # current token"): a tuned-then-scored trivial baseline, not a strawman.
     bigram_correct = sum(count for _, count, _ in prev_majority.values())
-    bigram_acc = (bigram_correct / n_tokens) if n_tokens else 0.0
+    bigram_acc = (bigram_correct / max(n_tokens, 1)) if n_tokens else 0.0
     f1 = f1_from_counts(target_counts.tolist(), pred_counts.tolist(), correct_counts.tolist())
     imbalance = imbalance_report(target_counts.tolist())
     auc_report = None
@@ -1223,13 +1223,13 @@ def main():
               f"flops/token={cost['reference']['flops_per_token_forward']:.4g} -> "
               f"{cost['candidate']['flops_per_token_forward']:.4g} "
               f"(x{cost['flops_ratio_candidate_over_reference']:.4f})")
-        print(f"[pair] reference causes (scanned reference errors): "
+        print("[pair] reference causes (scanned reference errors): "
               f"{report['reference_cause_distribution']}")
-        print(f"[pair] candidate causes (scanned candidate errors): "
+        print("[pair] candidate causes (scanned candidate errors): "
               f"{report['candidate_cause_distribution']}")
         print(f"[pair] shared blind spots: {s['both_wrong']} tokens, "
               f"{s['shared_blind_spot_confident']} with both arms confident "
-              f"(candidate label noise / inherent ambiguity)")
+              "(candidate label noise / inherent ambiguity)")
         for status, label in (("fixed", "FIXED"), ("broken", "BROKEN"),
                               ("shared_blind_spots", "SHARED-BLIND-SPOT")):
             for rec in report["examples"][status]:
@@ -1250,7 +1250,7 @@ def main():
               f"uniform_baseline={s['uniform_random_accuracy']:.2e}")
         if s["imbalance"]["prefer_pr_auc"]:
             print(f"[errors] WARNING: target imbalance {s['imbalance']['note']}; "
-                  f"accuracy/micro_f1 overstate - read macro_f1 and the PR-AUC block")
+                  "accuracy/micro_f1 overstate - read macro_f1 and the PR-AUC block")
         if s["macro_average_precision"] is not None:
             print(f"[errors] one-vs-rest over {len(s['auc_classes'])} classes "
                   f"({s['auc_tokens_scored']} tokens): "
@@ -1261,9 +1261,9 @@ def main():
                   f"prefer_pr_auc={s['prefer_pr_auc']}")
         print(f"[errors] cause distribution (over {s['errors_scanned']} scanned errors): "
               f"{report['cause_distribution']}")
-        print(f"[errors] suspected label-noise / context-ambiguity cases: "
+        print("[errors] suspected label-noise / context-ambiguity cases: "
               f"{report['flag_counts'].get('prev_context_ambiguous', 0)}; "
-              f"confident blind spots: "
+              "confident blind spots: "
               f"{report['flag_counts'].get('high_confidence_wrong', 0)}")
         for rec in report["examples"]:
             flags = ",".join(k for k, v in rec["flags"].items() if v) or "none"

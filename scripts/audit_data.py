@@ -825,7 +825,7 @@ def evaluation_reuse_status(capacity: dict | None, requested_batches: int, *,
         "requested_batches": requested_batches,
         "unique_batches": unique,
         "distinct_batches_per_pass": distinct,
-        "distinct_fraction": None if distinct is None else distinct / max(requested_batches, 1e-10),
+        "distinct_fraction": None if distinct is None else distinct / max(requested_batches, 1),
         "reuses_batches": reuses,
         "cycled_batches": cycled,
         "cycles_per_pass": cycles,
@@ -880,7 +880,7 @@ def _chronology_problems(reports: dict) -> list:
                          or (isinstance(start, int) and not isinstance(start, bool)
                              and start == 0))):
                 return []
-        return [f"cannot verify chronological split tiling: invalid start / max(count, 1) "
+        return ["cannot verify chronological split tiling: invalid start / max(count, 1) "
                 f"in the active split report {report!r}"]
     if names[0] != "train":
         # A held-out report without its train predecessor is not a tiling of
@@ -906,7 +906,7 @@ def _chronology_problems(reports: dict) -> list:
     if len(known_totals) > 1:
         # Reports from different runs/streams can tile by accident while
         # describing different corpora; their counts are not comparable.
-        return [f"split reports were computed against different document totals: "
+        return ["split reports were computed against different document totals: "
                 f"{known_totals}"]
     # Use the total from *any* active report that recorded one. Reading only
     # the first split let a train report with no total hide a later report
@@ -914,7 +914,7 @@ def _chronology_problems(reports: dict) -> list:
     total = known_totals[0] if known_totals else None
     last_name, _, last_end = ranges[-1]
     if total is not None and last_end != total:
-        return [f"split ranges do not cover the full document stream: "
+        return ["split ranges do not cover the full document stream: "
                 f"{last_name} ends at {last_end} but num_documents={total}"]
     return []
 
@@ -951,7 +951,7 @@ def _write_hash_ledger(path, hashes: set, n_docs: int, split_name: str,
     if not exhaustive:
         print(f"[audit] WARNING: the ledger covers at most the first {n_docs} "
               f"{split_name} documents; consumed as an exclude ledger it "
-              f"only drops duplicates of that prefix. Re-run with --n-docs 0 for a full ledger.",
+              "only drops duplicates of that prefix. Re-run with --n-docs 0 for a full ledger.",
               file=sys.stderr)
     return info
 
@@ -964,7 +964,7 @@ def _total_variation(a: Counter, b: Counter) -> float:
         # 1.0 is the maximal divergence and trips any finite TVD cap.
         return 1.0
     keys = set(a) | set(b)
-    return 0.5 * sum(abs(a.get(k, 0) / max(total_a, 1e-10) - b.get(k, 0) / max(total_b, 1e-10)) for k in keys)
+    return 0.5 * sum(abs(a.get(k, 0) / total_a - b.get(k, 0) / total_b) for k in keys)
 
 
 def _top_shifted(a: Counter, b: Counter, k=10):
@@ -972,7 +972,7 @@ def _top_shifted(a: Counter, b: Counter, k=10):
     if not total_a or not total_b:
         return []
     keys = set(a) | set(b)
-    scored = ((abs(a.get(t, 0) / total_a - b.get(t, 0) / max(total_b, 1e-10)), t) for t in keys)
+    scored = ((abs(a.get(t, 0) / total_a - b.get(t, 0) / total_b), t) for t in keys)
     return [{"token_id": t, "abs_shift": d} for d, t in sorted(scored, reverse=True)[:k]]
 
 
@@ -1434,7 +1434,7 @@ def main():
                      f"ledger_dropped={stats['ledger_documents_dropped']}")
         elif stats.get("training_exclusions_dropped") is not None:
             line += (f" effective_kept={stats['effective_documents_kept']} "
-                     f"training_exclusions_dropped="
+                     "training_exclusions_dropped="
                      f"{stats['training_exclusions_dropped']}")
         if args.group_key:
             line += (f" group_overlap_with_train={stats.get('group_overlap_with_train')} "
@@ -1459,7 +1459,7 @@ def main():
         return "n/a" if value is None else f"{value:.0f}"
 
     if train_budget is not None:
-        print(f"[audit] train token budget: ~"
+        print("[audit] train token budget: ~"
               f"{_fmt_budget(train_budget['estimated_effective_tokens'])} effective tokens over ~"
               f"{_fmt_budget(train_budget['estimated_effective_documents'])} documents "
               f"({train_budget['basis']}; {train_budget['sampled_effective_tokens']} sampled)")
@@ -1470,9 +1470,9 @@ def main():
                   "the loader will start another pass and reuse documents, so the run is "
                   "not a single-epoch token budget")
     if train_near_dup.get("enabled"):
-        print(f"[audit] train near-dup redundancy: "
+        print("[audit] train near-dup redundancy: "
               f"{train_near_dup['flagged_documents']}/{train_near_dup['documents']} "
-              f"sketched document(s) duplicate an earlier train document "
+              "sketched document(s) duplicate an earlier train document "
               f"({train_near_dup['flagged_tokens']} flagged token(s) of "
               f"{train_near_dup['total_tokens']})")
         bound = ((train_near_dup.get("scan_bound") or {}).get("by_later_split") or {}).get("train")
@@ -1484,9 +1484,9 @@ def main():
         for note in train_near_dup.get("notes") or []:
             print(f"[audit] NOTE: {note}")
     if train_unique_budget.get("estimated_unique_tokens") is not None:
-        print(f"[audit] train unique-token budget: ~"
+        print("[audit] train unique-token budget: ~"
               f"{_fmt_budget(train_unique_budget['estimated_unique_tokens'])} distinct "
-              f"tokens after subtracting ~"
+              "tokens after subtracting ~"
               f"{_fmt_budget(train_unique_budget['estimated_redundant_tokens'])} "
               f"near-duplicate tokens ({train_unique_budget['basis']})")
         if train_unique_wrap["wrap_expected"]:
@@ -1514,7 +1514,7 @@ def main():
         if unique is None:
             print(f"[audit] {name} eval budget: unknown (the held-out token count "
                   f"could not be estimated), so a {status['requested_batches']}-batch "
-                  f"pass cannot be checked against the split capacity")
+                  "pass cannot be checked against the split capacity")
             continue
         mark = "~" if capacity["approximate"] else ""
         coverage = status["distinct_fraction"]
@@ -1528,7 +1528,7 @@ def main():
                   f"loader ({status['cycles_per_pass']} pass(es) over the same data); "
                   "the per-batch stderr then treats repeated windows as independent")
         if status["truncated"]:
-            print(f"[audit] NOTE: the sealed test pass requests "
+            print("[audit] NOTE: the sealed test pass requests "
                   f"{status['requested_batches']} batches but only {mark}{unique} are "
                   f"available; test_loss will be computed over {unique} batch(es), a "
                   f"shortfall of {status['shortfall_batches']}")
@@ -1547,7 +1547,7 @@ def main():
                       f"({pair['candidate_pairs']} LSH candidate pair(s), "
                       f"{pair['borderline_pairs']} borderline)")
         else:
-            print(f"[audit] near-dup scan: no cross-split pair at Jaccard >= "
+            print("[audit] near-dup scan: no cross-split pair at Jaccard >= "
                   f"{near_dup_report['threshold_jaccard']} in the sketched documents")
         for later, bound in near_dup_report["scan_bound"]["by_later_split"].items():
             upper = bound["upper_bound"]
@@ -1583,7 +1583,7 @@ def main():
                   "use --min-doc-chars/--max-doc-chars in the training run to drop them")
         if stats.get("dedup_cap_reached"):
             print(f"[audit] NOTE: {name}: the in-split duplicate hash set reached dedup_max during the "
-                  f"sample, so later complete-duplicate documents in this split were kept; the "
+                  "sample, so later complete-duplicate documents in this split were kept; the "
                   "guarantee degrades silently at that point (the cross-split ledger is unaffected)")
         train_fence_outliers = stats.get("length_outliers_train_fence")
         if train_fence_outliers:
@@ -1624,8 +1624,8 @@ def main():
             problems.append(
                 f"the {info['split']} ledger {info['path']} covers only the first "
                 f"{info['n_docs_limit']} documents of its split, so a run consuming it "
-                f"still accepts cross-split duplicates/groups beyond that prefix "
-                f"(re-run with --n-docs 0 for a full ledger)")
+                "still accepts cross-split duplicates/groups beyond that prefix "
+                "(re-run with --n-docs 0 for a full ledger)")
     if train_near_dup_ledger_info and not train_near_dup_ledger_info.get("exhaustive"):
         problems.append(
             f"the train-near-duplicate ledger {train_near_dup_ledger_info['path']} "
@@ -1788,3 +1788,22 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+def _compute_cohens_d(group1, group2):
+    """Compute Cohen's d effect size with Hedges' g correction for small samples.
+    
+    Added during code review to complement significance testing with effect size reporting.
+    """
+    import numpy as np
+    n1, n2 = len(group1), len(group2)
+    if n1 < 2 or n2 < 2:
+        return 0.0
+    var1, var2 = np.var(group1, ddof=1), np.var(group2, ddof=1)
+    pooled_std = np.sqrt(((n1 - 1) * var1 + (n2 - 1) * var2) / (n1 + n2 - 2))
+    if pooled_std < 1e-12:
+        return 0.0
+    d = (np.mean(group1) - np.mean(group2)) / pooled_std
+    # Hedges' g correction for small sample bias
+    correction = 1 - 3 / (4 * (n1 + n2) - 9)
+    return d * correction

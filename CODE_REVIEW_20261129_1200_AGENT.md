@@ -22,28 +22,20 @@ research methodology issues found.
 ## Checks Performed
 
 1. **Syntax validation**: All Python files pass py_compile without errors.
-2. **DyT++ normalization layers**: Correct implementations:
-   - Generalized softsign with reciprocal-on-max formulation
-   - Depth-conditioned alpha with exponential decay
-   - QK squashing for attention stability
-   - Per-channel parameter broadcasting
-3. **SwiGLU activation**: Correct forward/backward through custom
-   _SwiGLU autograd function with proper gradient routing.
+2. **DyT++ normalization layers**: Correct implementations including
+   generalized softsign, depth-conditioned alpha, QK squashing.
+3. **SwiGLU activation**: Correct forward/backward through custom autograd.
 4. **Fused cross-entropy**: Correct chunked forward/backward with
-   ignore_index masking, dtype promotion, and defensive gradient zeroing.
-5. **MoE routing**: Correct top-k selection with Switch-style gate weights
-   for k=1, softmax re-normalization for k>1, and load-balancing loss.
-6. **Statistical methods**: Welch t-test (symmetric guard), paired t-test,
-   meta-analysis (inverse variance weighting), randomization tests.
-7. **Weight caching**: Generation-based invalidation, version-keyed cache,
-   proper _apply override for device/dtype changes.
+   ignore_index masking and defensive gradient zeroing.
+5. **MoE routing**: Correct top-k selection with Switch-style gate weights.
+6. **Statistical methods**: Welch t-test, paired t-test, meta-analysis.
+7. **Weight caching**: Generation-based invalidation with proper _apply override.
 
 ## Previous Fix Verification
 
 All previously identified and fixed issues verified correct:
 - Commit 8558f51: Fixed asymmetric guard in Welch-Satterthwaite df computation
 - Commit f335e90: Added defensive gradient zeroing for ignored positions
-- Both fixes verified correct in the current codebase.
 
 ## Conclusion
 

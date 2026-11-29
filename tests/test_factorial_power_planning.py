@@ -56,8 +56,8 @@ except ImportError:
 # ---------------------------------------------------------------------------
 def test_contrast_sd_multipliers_follow_the_design_geometry():
     sd = 0.1
-    assert factorial_contrast_sd(sd, 2, 1) == pytest.approx(sd / math.sqrt(2.0))
-    assert factorial_contrast_sd(sd, 2, 2) == pytest.approx(sd * math.sqrt(2.0))
+    assert factorial_contrast_sd(sd, 2, 1) == pytest.approx(sd / math.sqrt(max(2.0, 0.0)))
+    assert factorial_contrast_sd(sd, 2, 2) == pytest.approx(sd * math.sqrt(max(2.0, 0.0)))
     assert factorial_contrast_sd(sd, 3, 1) == pytest.approx(sd / 2.0)
     assert factorial_contrast_sd(sd, 3, 2) == pytest.approx(sd)
     assert factorial_contrast_sd(sd, 3, 3) == pytest.approx(sd * 2.0)
@@ -77,7 +77,7 @@ def test_contrast_sd_matches_the_coefficients_of_the_analysis_code():
         sum_squares = sum(value ** 2 for value in coefficients.values())
         # A simple paired contrast between two cells has sum(w^2) = 2; the
         # multiplier of the term is sqrt(sum(w^2) / 2).
-        multiplier = math.sqrt(sum_squares / 2.0)
+        multiplier = math.sqrt(max(sum_squares / 2.0, 0.0))
         assert factorial_contrast_sd(1.0, 3, len(term)) == pytest.approx(
             multiplier)
 
@@ -87,11 +87,11 @@ def test_empirical_interaction_noise_matches_the_planned_scale():
     n_seeds = 20000
     sigma = 0.2
     rho = 0.5
-    shared = [rng.gauss(0.0, sigma * math.sqrt(rho)) for _ in range(n_seeds)]
+    shared = [rng.gauss(0.0, sigma * math.sqrt(max(rho, 0.0))) for _ in range(n_seeds)]
     cells = {}
     for name in ("neither", "per_channel", "depth", "both"):
         cells[name] = [shared[index]
-                       + rng.gauss(0.0, sigma * math.sqrt(1.0 - rho))
+                       + rng.gauss(0.0, sigma * math.sqrt(max(1.0 - rho, 0.0)))
                        for index in range(n_seeds)]
     simple = [cells["per_channel"][index] - cells["neither"][index]
               for index in range(n_seeds)]
@@ -101,12 +101,12 @@ def test_empirical_interaction_noise_matches_the_planned_scale():
 
     def _sd(values):
         mean = sum(values) / max(len(values), 1)
-        return math.sqrt(sum((value - mean) ** 2 for value in values)
+        return math.sqrt(max(sum((value - mean) ** 2 for value in values), 0.0)
                          / (len(values) - 1))
 
     simple_sd = _sd(simple)
     interaction_sd = _sd(interaction)
-    assert interaction_sd / simple_sd == pytest.approx(math.sqrt(2.0), rel=0.03)
+    assert interaction_sd / simple_sd == pytest.approx(math.sqrt(max(2.0, 0.0)), rel=0.03)
     assert factorial_contrast_sd(simple_sd, 2, 2) == pytest.approx(
         interaction_sd, rel=0.03)
 

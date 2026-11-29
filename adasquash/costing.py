@@ -98,12 +98,12 @@ def estimate_run_cost(tokens: int, *, tokens_per_second: Optional[float] = None,
     throughput = _finite_float(tokens_per_second)
     if throughput is not None and throughput <= 0.0:
         raise ValueError(
-            f"tokens_per_second must be a positive number, got "
+            "tokens_per_second must be a positive number, got "
             f"{tokens_per_second!r}")
     overhead = _finite_float(overhead_seconds)
     if overhead is None or overhead < 0.0:
         raise ValueError(
-            f"overhead_seconds must be a finite number >= 0, got "
+            "overhead_seconds must be a finite number >= 0, got "
             f"{overhead_seconds!r}")
     if throughput is None:
         seconds = None
@@ -339,7 +339,7 @@ def study_budget_plan(runs: Iterable[Mapping], *, budget_hours: Optional[float] 
     candidates.append(_candidate(
         "primary_only_minimum", primary_runs,
         {name: min(planned_seeds[name], floor) for name in primary_arms},
-        f"exploratory arms dropped and the primary claim reduced to the floor "
+        "exploratory arms dropped and the primary claim reduced to the floor "
         f"of {floor} seed(s)"))
 
     max_uniform = None
@@ -399,11 +399,11 @@ def study_budget_plan(runs: Iterable[Mapping], *, budget_hours: Optional[float] 
     if recommendation["fits_budget"] is False:
         add("feasibility", "fail",
             f"even the smallest candidate allocation ('{recommendation['name']}') "
-            f"does not fit the budget")
+            "does not fit the budget")
     elif recommendation["fits_budget"] is True:
         add("feasibility", "pass",
             f"the recommended allocation '{recommendation['name']}' fits the "
-            f"budget")
+            "budget")
     else:
         add("feasibility", "warn",
             "the feasibility of the allocations is unknown without a measured "

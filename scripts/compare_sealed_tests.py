@@ -491,7 +491,7 @@ def _pairing_problem(ref_arm: dict, cand_arm: dict) -> str | None:
         return "pairing metadata differs: " + "; ".join(problems[:3])
     counts = {len(r["batch_losses"]) for r in ref_arm["runs"] + cand_arm["runs"]}
     if len(counts) != 1:
-        return (f"runs were scored on different numbers of sealed batches "
+        return ("runs were scored on different numbers of sealed batches "
                 f"({sorted(counts)}); the arms did not share the same test pass")
     # Identical test batches are not enough: the training recipe itself must
     # be controlled, otherwise the delta can be an lr/step/data effect rather
@@ -568,7 +568,7 @@ def _describe_arm(label: str, arm: dict) -> str:
         ci = mean_ci(batches)
         return (f"{label}: test_loss={ci['mean']:.4f} +/- {ci['stderr']:.4f} "
                 f"(stderr over {ci['n']} batches of a single training run; "
-                f"no run-to-run spread available)")
+                "no run-to-run spread available)")
     return f"{label}: no runs"
 
 
@@ -771,7 +771,7 @@ def main():
             if r["t"] is None:
                 print(f"[compare] {r['candidate']}: mean={r['mean']:.4f} +/- {r['stderr']:.4f} "
                       f"(batch stderr) delta={r['mean_delta']:+.4f} "
-                      f"(single sealed batch: no interval or test) "
+                      "(single sealed batch: no interval or test) "
                       f"basis={base} -> {note}")
             else:
                 print(f"[compare] {r['candidate']}: mean={r['mean']:.4f} +/- {r['stderr']:.4f} "

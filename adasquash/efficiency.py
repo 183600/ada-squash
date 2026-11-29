@@ -479,8 +479,8 @@ def efficiency_verdict(
     elif verdict["cost_uncertainty_certified"] is False:
         if cost_se is not None and cost_n is None:
             failure = (
-                f"cost ratio has a standard error but no round count; at least "
-                f"2 paired rounds are needed to form a Student-t interval and "
+                "cost ratio has a standard error but no round count; at least "
+                "2 paired rounds are needed to form a Student-t interval and "
                 f"certify the {cost_name} cost")
         elif cost_se is not None:
             failure = (
@@ -489,7 +489,7 @@ def efficiency_verdict(
         else:
             failure = (
                 f"cost ratio has no uncertainty estimate from {cost_n} "
-                f"round(s); at least 2 paired rounds are needed to certify the "
+                "round(s); at least 2 paired rounds are needed to certify the "
                 f"{cost_name} cost")
         verdict["component_failures"].append(failure)
     if cost_components is None:
@@ -499,7 +499,7 @@ def efficiency_verdict(
     else:
         component_items = ()
         verdict["component_failures"].append(
-            f"cost components must be a mapping, got "
+            "cost components must be a mapping, got "
             f"{type(cost_components).__name__}; cannot certify any component cost")
     for name, raw_ratio in component_items:
         if _is_boolean_value(raw_ratio):

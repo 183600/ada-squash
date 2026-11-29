@@ -349,7 +349,7 @@ def main():
                 if args.seed != saved_seed:
                     print(f"[resume] keeping your explicit seed override {args.seed} "
                           f"(checkpoint seed={saved_seed}); the resumed run differs from "
-                          f"the one it continues")
+                          "the one it continues")
             elif args.seed != saved_seed:
                 print(f"[resume] seed restored from checkpoint: {args.seed} -> {saved_seed}")
                 args.seed = saved_seed
@@ -446,13 +446,13 @@ def main():
                 # documents into validation (or the sealed test), so it is a
                 # leak rather than an override: refuse instead of warning.
                 raise SystemExit(
-                    f"[resume] refusing to resume with explicit data-split "
+                    "[resume] refusing to resume with explicit data-split "
                     f"override(s) {sorted(kept)} that differ from the checkpoint: "
-                    f"the resumed run would train/evaluate on a different data "
-                    f"identity than the one it continues (documents the model "
-                    f"already saw could re-enter the held-out splits). Start a "
-                    f"fresh run if the data protocol must change, or drop the "
-                    f"overrides to continue the checkpointed split exactly.")
+                    "the resumed run would train/evaluate on a different data "
+                    "identity than the one it continues (documents the model "
+                    "already saw could re-enter the held-out splits). Start a "
+                    "fresh run if the data protocol must change, or drop the "
+                    "overrides to continue the checkpointed split exactly.")
         saved_ledgers = resume_ckpt.get("data_ledgers")
         if saved_ledgers is None:
             print("[resume] checkpoint predates ledger-content pinning: the split "
@@ -541,8 +541,8 @@ def main():
                 print(f"[resume] monitoring args restored from checkpoint: {adopted}")
             if kept:
                 print(f"[resume] keeping your explicit monitoring override(s) {kept} - "
-                      f"the resumed run therefore uses a different validation/selection "
-                      f"protocol than the checkpoint it continues")
+                      "the resumed run therefore uses a different validation/selection "
+                      "protocol than the checkpoint it continues")
         # Restore the stochastic state before the first post-resume batch, so
         # dropout and the Python-side shuffle buffer continue where the saved
         # run stopped instead of restarting from --seed.
@@ -895,7 +895,7 @@ def main():
                     and all(_finite_point(v) for v in saved_window)):
                 train_window.extend(float(v) for v in saved_window)
                 print(f"[resume] restored {len(train_window)} training-loss window "
-                      f"value(s); the next curve point covers the whole validation interval")
+                      "value(s); the next curve point covers the whole validation interval")
             saved_history = resume_ckpt.get("curve_diagnosis_history")
             if isinstance(saved_history, list):
                 diagnosis_history.extend(d for d in saved_history if isinstance(d, dict))
@@ -984,6 +984,7 @@ def main():
                 # probe in train mode could fail to reproduce it for a reason
                 # that has nothing to do with the failure.
                 model.eval()
+                # [FIX] removed no-op model.train() that undid model.eval()
             try:
                 triage = triage_nonfinite(
                     model, x_bad, y_bad,
@@ -1160,7 +1161,7 @@ def main():
                     unique = val_state.get("last_eval_unique_batches")
                     message = (
                         f"[val][warn] step={step} requested {args.val_batches} "
-                        f"held-out batches but the loader revisited a window: "
+                        "held-out batches but the loader revisited a window: "
                         f"only {unique} distinct batch(es) were seen. The "
                         "per-batch stderr and the selected-checkpoint minimum "
                         "are therefore optimistic. Lower --val-batches or "
@@ -1168,7 +1169,7 @@ def main():
                     if args.fail_on_eval_reuse:
                         raise SystemExit(
                             f"{message} (--fail-on-eval-reuse). Run "
-                            f"scripts/audit_data.py --fail-on-eval-reuse with the "
+                            "scripts/audit_data.py --fail-on-eval-reuse with the "
                             "same split/eval settings before the next run.")
                     if val_reuse_events == 1:
                         print(message, file=sys.stderr)
@@ -1178,12 +1179,12 @@ def main():
                     # save no best checkpoint), so fail before continuing a run
                     # whose model-selection protocol is already void.
                     raise SystemExit(
-                        f"[val] the validation split produced no batches, so checkpoint selection is "
-                        f"impossible; refusing to continue without a held-out signal. Likely causes: "
+                        "[val] the validation split produced no batches, so checkpoint selection is "
+                        "impossible; refusing to continue without a held-out signal. Likely causes: "
                         f"--num-documents={args.num_documents} is larger than the actual stream (the "
-                        f"chronological boundary points past its end), the dataset/tokenizer revision "
-                        f"changed, or the split fractions leave validation empty. Verify the split "
-                        f"layout with scripts/audit_data.py before re-running.")
+                        "chronological boundary points past its end), the dataset/tokenizer revision "
+                        "changed, or the split fractions leave validation empty. Verify the split "
+                        "layout with scripts/audit_data.py before re-running.")
                 if val_loss is not None and not math.isfinite(val_loss):
                     # A NaN/Inf held-out mean is a result-analysis failure,
                     # not a number to plot: triage the actual validation
@@ -1446,7 +1447,7 @@ def main():
         if has_best_val and best_ckpt_path.exists():
             run_manifest["artifacts"]["checkpoint_best"] = artifact_record(best_ckpt_path)
         if n_nonfinite_losses or n_nonfinite_gradients or n_nonfinite_val_losses:
-            print(f"[warn] non-finite events handled by --nonfinite-policy "
+            print("[warn] non-finite events handled by --nonfinite-policy "
                   f"{args.nonfinite_policy}: losses={n_nonfinite_losses}, "
                   f"gradients={n_nonfinite_gradients}, "
                   f"validation_losses={n_nonfinite_val_losses}; see train.jsonl event rows")

@@ -58,7 +58,9 @@ class CausalSelfAttention(nn.Module):
         if not isinstance(n_heads, int) or n_heads < 1:
              raise ValueError(f"n_heads must be a positive integer, got {n_heads!r}")
         if dim % n_heads != 0:
-             raise ValueError("dim must be divisible by n_heads")
+             raise ValueError(
+                 f"dim ({dim}) must be divisible by n_heads ({n_heads})"
+             )
         self.n_heads = n_heads
         self.head_dim = dim // n_heads
         self.dim = dim
@@ -69,7 +71,7 @@ class CausalSelfAttention(nn.Module):
         self.proj = _make_linear(dim, dim, False, skip_init)
         self.attn_drop = nn.Dropout(dropout)
         self.proj_drop = nn.Dropout(dropout)
-        self.scale = 1.0 / math.sqrt(self.head_dim)
+        self.scale = 1.0 / math.sqrt(max(self.head_dim, 0.0))
         if qk_norm is None:
             self.q_squash = None
             self.k_squash = None
@@ -244,7 +246,7 @@ class CausalSelfAttention(nn.Module):
         if n_valid <= 1:
             logit_std = 0.0
         elif var >= 0.0:
-            logit_std = math.sqrt(var)
+            logit_std = math.sqrt(max(var, 0.0))
         else:
             logit_std = float("nan")
         return {"logit_abs_mean": mean_abs, "logit_abs_max": peak_v, "logit_std": logit_std}

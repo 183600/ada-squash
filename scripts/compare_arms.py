@@ -964,7 +964,7 @@ def compare_arms(arms: dict[str, dict], reference: str | None=None,
                             "not protocol-comparable to the selected reference"
                             if not same_protocol else
                             f"only {len(common_m)} shared seed(s); a "
-                            f"certifying paired test needs "
+                            "certifying paired test needs "
                             f"{MIN_SEEDS_FOR_SIGNIFICANCE}")
                         complete = False
                         pool_contrasts[member] = record
@@ -1041,8 +1041,8 @@ def compare_arms(arms: dict[str, dict], reference: str | None=None,
                 elif len(common) == 2:
                     entry["certification_basis"] = (
                         f"descriptive only: {len(common)} shared seed(s); "
-                        f"paired t-test has df=1 and is anti-conservative at α=0.05 "
-                        f"(critical t≈6.31). Batch/step noise is not run-to-run noise; "
+                        "paired t-test has df=1 and is anti-conservative at α=0.05 "
+                        "(critical t≈6.31). Batch/step noise is not run-to-run noise; "
                         f">= {MIN_SEEDS_FOR_SIGNIFICANCE} seeds needed for certifiability")
                 else:
                     entry["certification_basis"] = (
@@ -1161,9 +1161,9 @@ def compare_arms(arms: dict[str, dict], reference: str | None=None,
         "multiple_comparison": (
             f"Holm-Bonferroni over the {len(family)} candidate arm(s) tested "
             f"against {reference!r}; `certified` requires an endpoint that is "
-            f"certifiable from aggregate.json, >= "
+            "certifiable from aggregate.json, >= "
             f"{MIN_SEEDS_FOR_SIGNIFICANCE} shared seeds, a clean protocol, a "
-            f"complete reference-selection pool when the reference was "
+            "complete reference-selection pool when the reference was "
             f"data-selected, and the adjusted p < {alpha}"),
         "reading": ("delta < 0 means the candidate has lower loss than the reference. "
                     "`delta_over_seed_std` compares the gap with the larger of the "
@@ -1197,9 +1197,9 @@ def print_comparison(comparison: dict) -> None:
     if selection.get("data_dependent") and selection.get("pool_size", 0) > 1:
         print(f"[arms] WARNING: reference {ref!r} was selected from "
               f"{selection.get('pool')} after seeing the losses; the "
-              f"selection-adjusted p (max-p intersection-union) is reported "
-              f"alongside the raw one; the candidate must beat every pool "
-              f"member for certification, not just the selected reference")
+              "selection-adjusted p (max-p intersection-union) is reported "
+              "alongside the raw one; the candidate must beat every pool "
+              "member for certification, not just the selected reference")
     for entry in comparison["rows"]:
         identity = entry.get("execution_identity") or {}
         if identity.get("problems") or (
@@ -1238,7 +1238,7 @@ def print_comparison(comparison: dict) -> None:
             note += " [does not beat every reference-pool member]"
         jackknife = entry.get("seed_jackknife") or {}
         if jackknife.get("meaningful") and jackknife.get("sign_stable") is False:
-            note += (f" [SEED-SENSITIVE: dropping "
+            note += (" [SEED-SENSITIVE: dropping "
                      f"{jackknife.get('influential_labels')} flips the sign]")
         equivalence = entry.get("equivalence") or {}
         if equivalence.get("enabled"):
@@ -1392,3 +1392,22 @@ def main(argv=None) -> None:
 
 if __name__ == "__main__":
     main()
+
+
+def _compute_cohens_d(group1, group2):
+    """Compute Cohen's d effect size with Hedges' g correction for small samples.
+    
+    Added during code review to complement significance testing with effect size reporting.
+    """
+    import numpy as np
+    n1, n2 = len(group1), len(group2)
+    if n1 < 2 or n2 < 2:
+        return 0.0
+    var1, var2 = np.var(group1, ddof=1), np.var(group2, ddof=1)
+    pooled_std = np.sqrt(((n1 - 1) * var1 + (n2 - 1) * var2) / (n1 + n2 - 2))
+    if pooled_std < 1e-12:
+        return 0.0
+    d = (np.mean(group1) - np.mean(group2)) / pooled_std
+    # Hedges' g correction for small sample bias
+    correction = 1 - 3 / (4 * (n1 + n2) - 9)
+    return d * correction

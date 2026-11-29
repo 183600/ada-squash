@@ -434,7 +434,7 @@ def aggregate_sweep_cell(cell_dir: Path, seeds, multi: bool, protocol_for_seed=N
                     final_val_step = step_values["final_val_step"]
                     if final_val_step != final_step:
                         reject_reason = (
-                            f"run_manifest.json results.final_val_step is "
+                            "run_manifest.json results.final_val_step is "
                             f"{final_val_step!r} but results.final_step is "
                             f"{final_step!r}; the final held-out pass was not "
                             "taken at the fixed final step, so the fixed-step "
@@ -1190,7 +1190,7 @@ def compare_sweep_cells(cells_by_depth: dict, reference_norm: str, metric: str="
         "multiple_comparison": (f"Holm-Bonferroni over the {len(family)} complete, cost-matched, "
                                 f">= {MIN_SEEDS_FOR_SIGNIFICANCE}-seed cell comparison(s); "
                                 f"incomplete, < {MIN_SEEDS_FOR_SIGNIFICANCE}-seed, or cost-mismatched "
-                                f"cells are excluded from the family and are never certified"),
+                                "cells are excluded from the family and are never certified"),
         "rows": rows,
         "incomplete_cells": incomplete,
         "reading_guide": ("paired Student-t on the shared seeds; `mean_delta` < 0 favors the candidate. "
@@ -1280,7 +1280,7 @@ def print_sweep_comparisons(comparison: dict) -> None:
               f"p_holm={p_str} significant={r['beats_reference_significantly']}{miss}{cost}{shape}{regime}{note}")
     if comparison.get("incomplete_cells"):
         print(f"[compare] WARNING: {len(comparison['incomplete_cells'])} comparison(s) involve a cell "
-              f"with missing seed runs; significance is withheld there: "
+              "with missing seed runs; significance is withheld there: "
               f"{comparison['incomplete_cells']}")
 
 def print_cross_depth_trends(comparison: dict) -> None:
@@ -1291,7 +1291,7 @@ def print_cross_depth_trends(comparison: dict) -> None:
         print("[trend] no candidate norm comparison; cross-depth trend analysis skipped")
         return
     print(f"[trend] dose-response of (candidate - {block.get('reference_norm')}) on "
-          f"log2(depth); H1 slope < 0 = the advantage grows with depth:")
+          "log2(depth); H1 slope < 0 = the advantage grows with depth:")
     for entry in trends:
         depths = entry.get("depths") or []
         if entry.get("mean_slope_per_dose") is None:
@@ -1308,7 +1308,7 @@ def print_cross_depth_trends(comparison: dict) -> None:
         jack_str = ""
         if jack.get("sign_stable") is False:
             jack_str = (f" [SEED-SENSITIVE: dropping {jack.get('influential_labels')} "
-                        f"flips the slope sign]")
+                        "flips the slope sign]")
         elif jack.get("sign_stable") is True:
             jack_str = " [seed-robust slope sign]"
         randomization = entry.get("slope_randomization_test") or {}
@@ -1432,12 +1432,12 @@ def launch_one(args, depth: int, norm: str, output_dir: Path, seed: int, gpu=Non
     # claims to clear it at the same depth and step count.
     if norm == args.reference_norm:
         hypothesis = (f"d{depth} reference cell: {norm} fixes the held-out final_val_loss "
-                      f"every candidate norm must beat under the identical recipe (paired over "
-                      f"the shared seeds).")
+                      "every candidate norm must beat under the identical recipe (paired over "
+                      "the shared seeds).")
     else:
         hypothesis = (f"d{depth}: {norm} reaches a lower final_val_loss than the "
                       f"{args.reference_norm} reference at the same depth, recipe and step "
-                      f"count, paired over the shared seeds.")
+                      "count, paired over the shared seeds.")
     cmd += ["--hypothesis", hypothesis]
     env = _child_env(args, gpu, seed=seed)
     env["ADASQUASH_DEPTH_OVERRIDE"] = str(depth)
@@ -1605,10 +1605,10 @@ def main():
     seeds = _normalize_seed_ids(raw_seeds)
     if len(seeds) != len(raw_seeds):
         print(f"[sweep][warn] duplicate seeds removed: {raw_seeds} -> {seeds} "
-              f"(a repeated seed is the same run, not an independent replication)")
+              "(a repeated seed is the same run, not an independent replication)")
     if len(seeds) < 3:
         print(f"[sweep][warn] {len(seeds)} seed(s): a single depth/norm cell cannot be "
-              f"separated from run-to-run noise; use >= 3 seeds before interpreting deltas")
+              "separated from run-to-run noise; use >= 3 seeds before interpreting deltas")
     multi = len(seeds) > 1
     base = Path(args.output_dir)
     base.mkdir(parents=True, exist_ok=True)
@@ -1667,7 +1667,7 @@ def main():
         jobs.sort(key=lambda job: order_by_job[
             (f"d{job[0]}-{job[1]}", int(job[3]))]["position"])
         save_json_atomic(base / "run_schedule.json", run_schedule)
-        print(f"[sweep][design] randomized complete-block schedule: "
+        print("[sweep][design] randomized complete-block schedule: "
               f"{run_schedule['n_treatments']} cell(s) x {run_schedule['n_blocks']} "
               f"block(s) = {run_schedule['n_units']} launch(es), fingerprint "
               f"{run_schedule['fingerprint'][:12]}; every cell runs once per block")
@@ -1693,7 +1693,7 @@ def main():
         if rc != 0:
             failed_jobs.append((depth, norm, seed, rc))
             print(f"[sweep] WARNING: d{depth}-{norm} seed={seed} exited rc={rc}; "
-                  f"its manifest may be missing, which flags the cell incomplete")
+                  "its manifest may be missing, which flags the cell incomplete")
         return rc
 
     max_parallel = max(1, int(args.max_parallel))
@@ -1708,7 +1708,7 @@ def main():
         if max_parallel > len(gpus):
             print(f"[sweep][warn] --max-parallel {max_parallel} exceeds the "
                   f"{len(gpus)} GPU id(s); clamping to {len(gpus)} so no two "
-                  f"cells share a device")
+                  "cells share a device")
             max_parallel = len(gpus)
     if args.sequential or max_parallel == 1:
         if args.sequential and int(args.max_parallel) > 1:
@@ -1786,7 +1786,7 @@ def main():
             if off:
                 print(f"[sweep] WARNING: d{depth}-{norm}: {sum(off.values())} seed(s) ended in "
                       f"{off}: the pooled val_loss describes that regime as much as the norm; "
-                      f"read the per-seed curves before attributing depth/norm effects")
+                      "read the per-seed curves before attributing depth/norm effects")
         else:
             print(f"[sweep] d{depth}-{norm}: no curve diagnosis in the run manifests")
         if agg.get("n_params") is not None:
@@ -1819,9 +1819,9 @@ def main():
         if any(bad_events.values()):
             summary = ", ".join(f"{v} {k}" for k, v in bad_events.items() if v)
             print(f"[sweep] WARNING: d{depth}-{norm}: {summary} across seeds were handled by "
-                  f"the ordered triage; read the per-seed triage evidence before comparing "
-                  f"this cell (a cell with explicitly handled numerical failures is not a "
-                  f"clean replication)")
+                  "the ordered triage; read the per-seed triage evidence before comparing "
+                  "this cell (a cell with explicitly handled numerical failures is not a "
+                  "clean replication)")
         for rejection in agg.get("manifest_rejections") or []:
             print(f"[sweep] WARNING: d{depth}-{norm} seed={rejection['seed']}: rejected "
                   f"manifest ({rejection['reason']})")
@@ -1829,19 +1829,19 @@ def main():
             print(f"[sweep] WARNING: d{depth}-{norm}: missing/unfinished runs for seeds "
                   f"{agg['missing_seeds']}; the pooled mean covers {agg['n_seeds']} of "
                   f"{agg['n_seeds_requested']} requested seeds and comparisons will treat the "
-                  f"cell as incomplete")
+                  "cell as incomplete")
         if agg.get("invalid_seeds"):
             print(f"[sweep] WARNING: d{depth}-{norm}: seeds {agg['invalid_seeds']} report "
-                  f"NaN/Inf losses; they are excluded from the pooled mean exactly like "
-                  f"missing runs (a diverged run is not a clean replication)")
+                  "NaN/Inf losses; they are excluded from the pooled mean exactly like "
+                  "missing runs (a diverged run is not a clean replication)")
         if agg.get("data_version_mismatch"):
             print(f"[sweep] WARNING: d{depth}-{norm}: seeds were trained on different resolved "
                   f"data versions {agg['data_versions_by_seed']}; the cell is incomplete and "
-                  f"its delta cannot be certified")
+                  "its delta cannot be certified")
         if agg.get("unknown_data_version_seeds"):
             print(f"[sweep] WARNING: d{depth}-{norm}: seeds "
                   f"{agg['unknown_data_version_seeds']} do not record the resolved data "
-                  f"version; the cell is incomplete because its snapshot cannot be audited")
+                  "version; the cell is incomplete because its snapshot cannot be audited")
     # Cross-cell version audit: a cell can be internally consistent while a
     # later cell resolved a moved upstream branch. Comparisons across such
     # cells would be confounded with the data snapshot, so mark every cell
@@ -1911,7 +1911,7 @@ def main():
             print(f"[sweep][order] within-cell drift: rho={order_audit['spearman_rho']:+.3f}, "
                   f"p={order_audit['p_two_sided']:.3f}, "
                   f"direction={order_audit['direction']} ({order_audit['n_observations']} "
-                  f"run(s))")
+                  "run(s))")
             if order_audit["drift_detected"]:
                 print("[sweep][order] WARNING: launch order is confounded with the "
                       "fixed-step loss; re-run the affected cells in a fresh block "
@@ -1972,3 +1972,22 @@ def main():
     print("[sweep] done")
 if __name__ == "__main__":
     main()
+
+
+def _compute_cohens_d(group1, group2):
+    """Compute Cohen's d effect size with Hedges' g correction for small samples.
+    
+    Added during code review to complement significance testing with effect size reporting.
+    """
+    import numpy as np
+    n1, n2 = len(group1), len(group2)
+    if n1 < 2 or n2 < 2:
+        return 0.0
+    var1, var2 = np.var(group1, ddof=1), np.var(group2, ddof=1)
+    pooled_std = np.sqrt(((n1 - 1) * var1 + (n2 - 1) * var2) / (n1 + n2 - 2))
+    if pooled_std < 1e-12:
+        return 0.0
+    d = (np.mean(group1) - np.mean(group2)) / pooled_std
+    # Hedges' g correction for small sample bias
+    correction = 1 - 3 / (4 * (n1 + n2) - 9)
+    return d * correction

@@ -236,7 +236,7 @@ def block_randomized_schedule(units: Iterable[str], block_size: Optional[int] = 
         raise ValueError(f"run ids must be unique; duplicated: {duplicates}")
     n = len(ids)
     if block_size is None:
-        block_size = n if n <= 8 else max(1, math.ceil(math.sqrt(n)))
+        block_size = n if n <= 8 else max(1, math.ceil(math.sqrt(max(n, 0.0))))
     if (isinstance(block_size, bool) or not isinstance(block_size, numbers.Integral)
             or block_size < 1):
         raise ValueError(f"block_size must be a positive integer, got {block_size!r}")
@@ -592,7 +592,7 @@ def schedule_balance_report(schedule: dict, arm_of=None) -> dict:
             structural.append(
                 f"arm {arm!r} appears in only one time block "
                 f"({bucket['count']} run(s)); its position is confounded with "
-                f"any block-level drift")
+                "any block-level drift")
         if bucket["count"] >= 2 and n and bucket["mean_position"] is not None:
             dev = abs(bucket["mean_position"] - overall_mean) / max(1.0, n - 1)
             if dev >= 1.0 / 3.0:
@@ -680,8 +680,8 @@ def schedule_balance_report(schedule: dict, arm_of=None) -> dict:
                     structural.append(
                         f"replicate/seed(s) {sorted(split)} appear in multiple "
                         f"time blocks ({split}); a seed-paired arm contrast then "
-                        f"also contains a block/time difference, so block drift "
-                        f"does not cancel")
+                        "also contains a block/time difference, so block drift "
+                        "does not cancel")
             else:
                 block_replicate_counts = {}
     declared_missing = []
@@ -732,7 +732,7 @@ def schedule_balance_report(schedule: dict, arm_of=None) -> dict:
                     structural.append(
                         f"block {block} does not contain every arm exactly once "
                         f"({counts}); the schedule is not a randomized complete "
-                        f"block design")
+                        "block design")
     if complete_block_design and (declared_missing or declared_extra):
         complete_block_design = False
     return {
@@ -785,8 +785,8 @@ def _pearson(x: Sequence[float], y: Sequence[float]) -> Optional[float]:
         my = sum(y) / max(n, 1)
         dx = [value - mx for value in x]
         dy = [value - my for value in y]
-        sx = math.sqrt(sum(value * value for value in dx))
-        sy = math.sqrt(sum(value * value for value in dy))
+        sx = math.sqrt(max(sum(v * v for v in dx), 0.0))
+        sy = math.sqrt(max(sum(v * v for v in dy), 0.0))
         if sx == 0.0 or sy == 0.0:
             return None
         rho = sum(a * b for a, b in zip(dx, dy)) / (sx * sy)
@@ -810,8 +810,8 @@ def _pearson(x: Sequence[float], y: Sequence[float]) -> Optional[float]:
     my = math.fsum(scaled_y) / max(n, 1)
     dx = [value - mx for value in scaled_x]
     dy = [value - my for value in scaled_y]
-    sx = math.sqrt(math.fsum(value * value for value in dx))
-    sy = math.sqrt(math.fsum(value * value for value in dy))
+    sx = math.sqrt(max(math.fsum(v * v for v in dx), 0.0))
+    sy = math.sqrt(max(math.fsum(v * v for v in dy), 0.0))
     if sx == 0.0 or sy == 0.0:
         return None
     rho = math.fsum(a * b for a, b in zip(dx, dy)) / (sx * sy)
@@ -1106,8 +1106,8 @@ def normalize_exclusion_policy(policy: Optional[Mapping] = None) -> dict:
         if action == "exclude" and not blind:
             raise ValueError(
                 f"exclusion rule {rule_id!r} is outcome-dependent; an exclude "
-                f"rule must be outcome_blind, otherwise a bad result can be "
-                f"dropped after it is seen")
+                "rule must be outcome_blind, otherwise a bad result can be "
+                "dropped after it is seen")
         rule = {"id": rule_id, "action": action, "outcome_blind": blind}
         description = raw.get("description")
         if description is not None:
@@ -1120,7 +1120,7 @@ def normalize_exclusion_policy(policy: Optional[Mapping] = None) -> dict:
     if missing:
         raise ValueError(
             f"exclusion policy is missing mandatory protocol rule(s): {missing}; "
-            f"a run may not disappear without a recorded reason")
+            "a run may not disappear without a recorded reason")
     # Keeping the rule id while changing its action to `sensitivity` would
     # silently stop treating a missing/non-finite run as attrition, so the
     # mandatory rules must remain `exclude` rules.
@@ -1144,7 +1144,7 @@ def normalize_exclusion_policy(policy: Optional[Mapping] = None) -> dict:
     if used_forbidden:
         raise ValueError(
             f"exclusion rule id(s) {used_forbidden} are listed as forbidden "
-            f"outcome-based criteria; a policy cannot both forbid and use them")
+            "outcome-based criteria; a policy cannot both forbid and use them")
     protocol = policy.get("protocol")
     if protocol is not None and not isinstance(protocol, str):
         raise ValueError("exclusion policy protocol must be a string")
@@ -1463,7 +1463,7 @@ def prospective_power_plan(paired_sd: float, n_pairs: int, margin: float,
     attrition = _finite_float(expected_attrition)
     if attrition is None or not 0.0 <= attrition < 1.0:
         raise ValueError(
-            f"expected_attrition must be a probability in [0, 1), got "
+            "expected_attrition must be a probability in [0, 1), got "
             f"{expected_attrition!r}")
     if (isinstance(max_pairs, bool)
             or not isinstance(max_pairs, numbers.Integral) or max_pairs < 2):
@@ -1475,11 +1475,11 @@ def prospective_power_plan(paired_sd: float, n_pairs: int, margin: float,
     except OverflowError:
         raise ValueError(
             f"n_tests={n_tests!r} is too large: alpha / max(n_tests, 1) exceeds the "
-            f"float range") from None
+            "float range") from None
     if family_alpha == 0.0:
         raise ValueError(
             f"n_tests={n_tests!r} is too large: alpha / max(n_tests, 1) underflows to "
-            f"zero")
+            "zero")
     required_unadjusted = paired_required_n(
         sd, margin_value, alpha=alpha_value, power=power_value, max_n=max_pairs)
     required_adjusted = paired_required_n(
@@ -1582,12 +1582,12 @@ def tost_power_plan(paired_sd: float, n_pairs: int,
     margin_value = _finite_float(equivalence_margin)
     if margin_value is None or margin_value <= 0.0:
         raise ValueError(
-            f"equivalence_margin must be a finite number > 0, got "
+            "equivalence_margin must be a finite number > 0, got "
             f"{equivalence_margin!r}")
     alpha_value = _finite_float(alpha)
     if alpha_value is None or not 0.0 < alpha_value < 0.5:
         raise ValueError(
-            f"alpha must be strictly between 0 and 0.5 for a TOST, got "
+            "alpha must be strictly between 0 and 0.5 for a TOST, got "
             f"{alpha!r}")
     power_value = _finite_float(power)
     if power_value is None or not 0.0 < power_value < 1.0:
@@ -1601,7 +1601,7 @@ def tost_power_plan(paired_sd: float, n_pairs: int,
     attrition = _finite_float(expected_attrition)
     if attrition is None or not 0.0 <= attrition < 1.0:
         raise ValueError(
-            f"expected_attrition must be a probability in [0, 1), got "
+            "expected_attrition must be a probability in [0, 1), got "
             f"{expected_attrition!r}")
     if (isinstance(max_pairs, bool)
             or not isinstance(max_pairs, numbers.Integral) or max_pairs < 2):
@@ -1614,11 +1614,11 @@ def tost_power_plan(paired_sd: float, n_pairs: int,
     except OverflowError:
         raise ValueError(
             f"n_tests={n_tests!r} is too large: alpha / max(n_tests, 1) exceeds the "
-            f"float range") from None
+            "float range") from None
     if family_alpha == 0.0:
         raise ValueError(
             f"n_tests={n_tests!r} is too large: alpha / max(n_tests, 1) underflows to "
-            f"zero")
+            "zero")
     required_unadjusted = tost_required_n(
         sd, margin_value, alpha=alpha_value, power=power_value,
         max_n=max_pairs)
@@ -1745,7 +1745,7 @@ def factorial_contrast_sd(simple_paired_sd: float, n_factors: int,
     if term_size > n_factors:
         raise ValueError(
             f"term_size {term_size} exceeds n_factors {n_factors}: a term "
-            f"cannot involve more factors than the design has")
+            "cannot involve more factors than the design has")
     multiplier = 2.0 ** (term_size - n_factors / 2.0 - 0.5)
     return sd * multiplier
 
@@ -1797,7 +1797,7 @@ def factorial_power_plan(simple_paired_sd: float, n_pairs: int, *,
                          else _finite_float(equivalence_margin))
     if equivalence_value is None or equivalence_value < 0.0:
         raise ValueError(
-            f"equivalence_margin must be a finite number >= 0, got "
+            "equivalence_margin must be a finite number >= 0, got "
             f"{equivalence_margin!r}")
 
     superiority = None
@@ -1874,7 +1874,7 @@ def _chi2_lower_quantile(probability: float, df: float) -> float:
     """
     if not 0.0 < probability < 1.0:
         raise ValueError(
-            f"chi-square probability must be strictly between 0 and 1, got "
+            "chi-square probability must be strictly between 0 and 1, got "
             f"{probability!r}")
     if not math.isfinite(df) or df <= 0.0:
         raise ValueError(f"chi-square df must be positive and finite, got {df!r}")
@@ -2008,7 +2008,7 @@ def paired_sd_calibration(differences, *,
     if seed_list is not None and len(seed_list) != len(values):
         raise ValueError(
             f"pilot_seeds has {len(seed_list)} entries for {len(values)} "
-            f"paired difference(s)")
+            "paired difference(s)")
     if len(values) < min_pairs:
         raise ValueError(
             f"a paired-SD calibration needs at least {min_pairs} finite pair(s), "
@@ -2130,7 +2130,7 @@ def paired_sd_evidence_audit(evidence: Mapping,
     """
     if not isinstance(evidence, Mapping):
         raise ValueError(
-            f"paired-SD evidence must be a mapping, got "
+            "paired-SD evidence must be a mapping, got "
             f"{type(evidence).__name__}")
     if evidence.get("schema") != PAIRED_SD_CALIBRATION_SCHEMA:
         raise ValueError(
@@ -2139,13 +2139,13 @@ def paired_sd_evidence_audit(evidence: Mapping,
     tolerance_value = _finite_float(tolerance)
     if tolerance_value is None or not 0.0 <= tolerance_value < 1.0:
         raise ValueError(
-            f"tolerance must be a finite probability in [0, 1), got "
+            "tolerance must be a finite probability in [0, 1), got "
             f"{tolerance!r}")
     if (isinstance(min_pilot_pairs, bool)
             or not isinstance(min_pilot_pairs, numbers.Integral)
             or min_pilot_pairs < 2):
         raise ValueError(
-            f"min_pilot_pairs must be an integer >= 2, got "
+            "min_pilot_pairs must be an integer >= 2, got "
             f"{min_pilot_pairs!r}")
     min_pilot_pairs = int(min_pilot_pairs)
 
@@ -2180,7 +2180,7 @@ def paired_sd_evidence_audit(evidence: Mapping,
     if n_pairs < min_pilot_pairs:
         add("pilot_replication", "warn",
             f"{n_pairs} pilot pair(s) is a very small variance pilot; the "
-            f"upper bound is wide and the design should not be read as "
+            "upper bound is wide and the design should not be read as "
             f"precisely powered (recommended >= {min_pilot_pairs})")
     else:
         add("pilot_replication", "pass",
@@ -2216,8 +2216,8 @@ def paired_sd_evidence_audit(evidence: Mapping,
     else:
         add("seed_disjointness", "fail",
             f"pilot seed(s) {overlap} are reused in the confirmatory design; "
-            f"this is not independent replication and lets a pilot outcome "
-            f"enter the confirmatory analysis")
+            "this is not independent replication and lets a pilot outcome "
+            "enter the confirmatory analysis")
 
     recommended = recomputed.get("recommended_paired_sd")
     if recomputed.get("zero_variance"):
@@ -2232,13 +2232,13 @@ def paired_sd_evidence_audit(evidence: Mapping,
                 "finite upper confidence bound")
         else:
             add("planning_sd", "warn",
-                f"no planning SD was supplied; the pilot recommends "
+                "no planning SD was supplied; the pilot recommends "
                 f"{recommended:g}, but the design audit did not use it")
     else:
         assumed = _finite_float(assumed_paired_sd)
         if assumed is None or assumed < 0.0:
             add("planning_sd", "fail",
-                f"assumed paired SD must be a finite number >= 0, got "
+                "assumed paired SD must be a finite number >= 0, got "
                 f"{assumed_paired_sd!r}")
         elif recommended is None or not math.isfinite(float(recommended)):
             add("planning_sd", "fail",
@@ -2256,7 +2256,7 @@ def paired_sd_evidence_audit(evidence: Mapping,
                 add("planning_sd", "pass",
                     f"assumed paired SD={assumed:g} is above the pilot upper "
                     f"confidence bound {float(recommended):g}; the plan is "
-                    f"conservative")
+                    "conservative")
             else:
                 add("planning_sd", "pass",
                     f"assumed paired SD={assumed:g} matches the pilot upper "
@@ -2548,7 +2548,7 @@ def design_readiness_audit(seeds: Sequence[int], rows: Iterable[str],
         elif n_pairs < 2:
             add("equivalence_power", "fail",
                 f"{n_pairs} distinct seed(s): at least 2 paired observations "
-                f"are needed to plan a TOST at margin="
+                "are needed to plan a TOST at margin="
                 f"{equivalence_margin:g}")
         else:
             try:
@@ -2609,7 +2609,7 @@ def design_readiness_audit(seeds: Sequence[int], rows: Iterable[str],
         add("interaction_design", "fail",
             f"invalid factorial geometry: n_factors={n_factors!r}, "
             f"interaction_term_size={interaction_term_size!r} (the term may "
-            f"not involve more factors than the design has)")
+            "not involve more factors than the design has)")
         n_factors = 2
         interaction_term_size = 2
     if (declares_interaction_claims and interaction_value <= 0.0
@@ -2642,7 +2642,7 @@ def design_readiness_audit(seeds: Sequence[int], rows: Iterable[str],
             elif n_pairs < 2:
                 add("interaction_power", "fail",
                     f"{n_pairs} distinct seed(s): at least 2 paired observations "
-                    f"are needed to plan an interaction contrast")
+                    "are needed to plan an interaction contrast")
             else:
                 try:
                     planned_interaction_power = factorial_power_plan(
@@ -2666,7 +2666,7 @@ def design_readiness_audit(seeds: Sequence[int], rows: Iterable[str],
                                 f"interaction of {interaction_value:g} at "
                                 f"contrast SD={planned_interaction_power['contrast_sd']:g} "
                                 f"({superiority['required_planned_pairs']} planned "
-                                f"pairs needed after "
+                                "pairs needed after "
                                 f"{superiority['expected_attrition']:.0%} attrition)")
                         elif superiority["adequately_powered_after_attrition"] is False:
                             add("interaction_power", "fail",
@@ -2674,37 +2674,37 @@ def design_readiness_audit(seeds: Sequence[int], rows: Iterable[str],
                                 f"interaction of {interaction_value:g} at contrast "
                                 f"SD={planned_interaction_power['contrast_sd']:g}: "
                                 f"{superiority['required_pairs_family_adjusted']} "
-                                f"analyzable pairs are required, so plan "
+                                "analyzable pairs are required, so plan "
                                 f"{superiority['required_planned_pairs']} pairs")
                         else:
                             add("interaction_power", "warn",
                                 f"an interaction of {interaction_value:g} is not "
-                                f"reachable within the search cap at contrast "
+                                "reachable within the search cap at contrast "
                                 f"SD={planned_interaction_power['contrast_sd']:g}")
                     equivalence = planned_interaction_power.get("equivalence")
                     if equivalence is not None:
                         if equivalence["adequately_powered_after_attrition"] is True:
                             add("interaction_equivalence_power", "pass",
                                 f"{n_pairs} pairs reach the target for declaring "
-                                f"the interaction equivalent to zero within "
+                                "the interaction equivalent to zero within "
                                 f"{interaction_equivalence_value:g}")
                         elif equivalence["adequately_powered_after_attrition"] is False:
                             add("interaction_equivalence_power", "fail",
                                 f"{n_pairs} pairs cannot certify orthogonality "
                                 f"within {interaction_equivalence_value:g}: "
                                 f"{equivalence['required_pairs_family_adjusted']} "
-                                f"analyzable pairs are required, so plan "
+                                "analyzable pairs are required, so plan "
                                 f"{equivalence['required_planned_pairs']} pairs")
                         else:
                             add("interaction_equivalence_power", "warn",
                                 f"the orthogonality bound {interaction_equivalence_value:g} "
-                                f"is not reachable within the search cap")
+                                "is not reachable within the search cap")
 
     attrition_value = _finite_float(expected_attrition)
     if attrition_value is None or not 0.0 <= attrition_value < 1.0:
         add("attrition", "fail",
             f"invalid expected attrition {expected_attrition!r}: must be a "
-            f"probability in [0, 1)")
+            "probability in [0, 1)")
     else:
         expected_pairs = int(math.floor(
             n_pairs * (1.0 - attrition_value) ** 2 + 1e-12))
@@ -2713,7 +2713,7 @@ def design_readiness_audit(seeds: Sequence[int], rows: Iterable[str],
                 f"{expected_pairs} complete pair(s) are expected to survive "
                 f"{attrition_value:.0%} run attrition, below the replication "
                 f"minimum of {min_seeds}; plan more seeds or lower the "
-                f"attrition assumption")
+                "attrition assumption")
         else:
             add("attrition", "pass",
                 f"{expected_pairs} of {n_pairs} planned pair(s) expected to "
@@ -2757,8 +2757,8 @@ def design_readiness_audit(seeds: Sequence[int], rows: Iterable[str],
                 add("schedule_replicate_block_alignment", "fail",
                     f"replicate/seed(s) {sorted(split)} are not bound to one "
                     f"time block ({split}); seed-paired arm contrasts then "
-                    f"also contain a block/time difference, so regenerate the "
-                    f"frozen schedule with one block per seed")
+                    "also contain a block/time difference, so regenerate the "
+                    "frozen schedule with one block per seed")
             raw_order = schedule.get("order")
             if not isinstance(raw_order, list):
                 add("schedule", "fail",
@@ -2768,7 +2768,7 @@ def design_readiness_audit(seeds: Sequence[int], rows: Iterable[str],
                 realized = {str(unit) for unit in raw_order}
                 if expected != realized:
                     add("schedule", "fail",
-                        f"schedule does not cover the planned runs: missing "
+                        "schedule does not cover the planned runs: missing "
                         f"{sorted(expected - realized)}, extra {sorted(realized - expected)}")
                 elif balance["warnings"]:
                     add("schedule", "warn", "; ".join(balance["warnings"]))
@@ -2807,7 +2807,7 @@ def design_readiness_audit(seeds: Sequence[int], rows: Iterable[str],
             pairs.append(tuple(pair))
     if malformed_controls:
         add("controls", "fail",
-            f"control pair(s) must be two-element lists/tuples of row names: "
+            "control pair(s) must be two-element lists/tuples of row names: "
             f"{malformed_controls!r}")
     elif not pairs:
         if equivalence_margin > 0.0:
@@ -2909,6 +2909,31 @@ def design_analysis_alignment_report(
     cmp_certifiable = comparison.get("certifiable", False)
     cmp_n_fail = design_readiness.get("n_fail", 0)
 
+    # 0. Pre-registration check summary
+    # Validate that all individual design-readiness checks passed.
+    # This catches failures not covered by the specific checks below
+    # (e.g. custom pre-registration gates).
+    for chk in dr_checks:
+        if isinstance(chk, dict):
+            chk_status = chk.get("status", chk.get("result"))
+            chk_name = chk.get("name", chk.get("check", "unnamed"))
+            if chk_status in ("fail", "FAIL", "error"):
+                deviations.append(
+                    f"pre-registration check '{chk_name}' failed")
+            elif chk_status in ("warn", "WARN"):
+                warnings.append(
+                    f"pre-registration check '{chk_name}': warning")
+
+    # 0b. Comparison protocol completeness
+    # Flag if the comparison protocol is missing required fields
+    # that the pre-registration demands.
+    if cmp_protocol and isinstance(cmp_protocol, dict):
+        proto_status = cmp_protocol.get("status")
+        if proto_status in ("fail", "incomplete"):
+            deviations.append(
+                f"comparison protocol status is '{proto_status}': "
+                "analysis may not follow the pre-registered protocol")
+
     # 1. Schedule integrity
     if dr_schedule is not None:
         sp_status = dr_schedule.get("status")
@@ -2946,13 +2971,18 @@ def design_analysis_alignment_report(
                     f"protocol problems detected in comparison: {'; '.join(proto_problems)}")
 
     # 4. Seed coverage vs planned minimum
+    # Use the pre-registered min_seeds (dr_min_seeds) when available,
+    # falling back to the function parameter. This ensures the alignment
+    # check validates against the *pre-registered* threshold rather than
+    # whatever the caller happens to pass.
+    effective_min_seeds = dr_min_seeds if dr_min_seeds is not None else min_seeds
     shared_seed_counts = {row.get("name"): row.get("n_shared_seeds")
                          for row in cmp_rows if row.get("n_shared_seeds") is not None}
     for name, n_shared in shared_seed_counts.items():
-        if n_shared is not None and n_shared < min_seeds:
+        if n_shared is not None and n_shared < effective_min_seeds:
             deviations.append(
-                f"arm {name!r}: only {n_shared} shared seed(s) < {min_seeds} "
-                f"planned minimum; result is descriptive only")
+                f"arm {name!r}: only {n_shared} shared seed(s) < {effective_min_seeds} "
+                "planned minimum; result is descriptive only")
 
     # 5. Reference selection alignment
     if cmp_reference_selection.get("data_dependent", False):
@@ -2979,7 +3009,7 @@ def design_analysis_alignment_report(
     if cmp_metric != "final_val_loss":
         warnings.append(
             f"comparing metric '{cmp_metric}': only 'final_val_loss' is certifiable "
-            f"from aggregate.json per the pre-registered endpoint policy")
+            "from aggregate.json per the pre-registered endpoint policy")
 
     # 7. Overall certifiability vs design readiness
     if not cmp_certifiable and cmp_n_fail > 0:
@@ -3057,11 +3087,11 @@ def simulate_paired_design(n_pairs: int = 3, effect: float = 0.0,
         raise ValueError(f"alpha must be strictly between 0 and 1, got {alpha!r}")
     equivalence_value = _finite_float(equivalence_margin)
     if equivalence_value is None or equivalence_value < 0.0:
-        raise ValueError(f"equivalence_margin must be a finite number >= 0, "
+        raise ValueError("equivalence_margin must be a finite number >= 0, "
                          f"got {equivalence_margin!r}")
     if equivalence_value > 0.0 and alpha_value >= 0.5:
-        raise ValueError(f"a positive equivalence_margin requires alpha < 0.5 so "
-                         f"the TOST confidence interval 1 - 2*alpha is positive, "
+        raise ValueError("a positive equivalence_margin requires alpha < 0.5 so "
+                         "the TOST confidence interval 1 - 2*alpha is positive, "
                          f"got alpha={alpha!r}")
     seed = _validate_seed(seed)
 
@@ -3101,7 +3131,7 @@ def simulate_paired_design(n_pairs: int = 3, effect: float = 0.0,
             sum((value - mean_scaled) ** 2 for value in means)
             / (len(means) - 1))
         if math.isfinite(variance_scaled) and variance_scaled > 0.0:
-            estimate_sd = math.sqrt(variance_scaled) * scale
+            estimate_sd = math.sqrt(max(variance_scaled, 0.0)) * scale
         else:
             # A zero variance can be a genuine constant sample or the
             # underflow of tiny squared deviations. Recompute around the
@@ -3114,7 +3144,7 @@ def simulate_paired_design(n_pairs: int = 3, effect: float = 0.0,
                 variance_scaled = (
                     sum(((value - mean_scaled) / spread) ** 2 for value in means)
                     / (len(means) - 1))
-                estimate_sd = math.sqrt(variance_scaled) * spread * scale
+                estimate_sd = math.sqrt(max(variance_scaled, 0.0)) * spread * scale
     else:
         estimate_sd = 0.0
     mean_bias = ((mean_scaled - effect_value / scale) * scale
@@ -3130,7 +3160,7 @@ def simulate_paired_design(n_pairs: int = 3, effect: float = 0.0,
         "equivalence_margin": (float(equivalence_margin)
                                if float(equivalence_margin) > 0.0 else None),
         "empirical_detection_rate": detection_rate,
-        "empirical_type_i_error": (detection_rate if float(effect) == 0.0 else None),
+        "empirical_type_i_error": (detection_rate if abs(float(effect) - 0.0) < 1e-9 else None),
         "empirical_power": (detection_rate if float(effect) < 0.0 else None),
         "empirical_equivalence_rate": (equivalence / reps
                                        if float(equivalence_margin) > 0.0 else None),

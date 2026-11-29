@@ -514,7 +514,7 @@ def within_split_near_duplicates(records, *, threshold: float = 0.8,
         records = list(records)
     except TypeError:
         raise ValueError(
-            f"records must be an iterable of near-duplicate records, got "
+            "records must be an iterable of near-duplicate records, got "
             f"{type(records).__name__}") from None
 
     def _tokens(record) -> int:

@@ -434,7 +434,7 @@ def check_three_way_factorial(rows: dict, model_name: str,
             if not allowed_by_context:
                 problems.append(
                     f"3-way factorial '{design_name}', factor '{factor}': no "
-                    f"declared effective-config diff")
+                    "declared effective-config diff")
                 clean = False
                 break
             switches = {}
@@ -503,8 +503,8 @@ def _check_row_keys(name: str, cfg: dict, source: str) -> None:
         raise ValueError(
             f"{source}: ablation row '{name}' sets optimizer/schedule/data "
             f"knob(s) {bad}; those are held fixed for every row so a "
-            f"comparison isolates the module under test instead of a "
-            f"different training recipe"
+            "comparison isolates the module under test instead of a "
+            "different training recipe"
         )
 
 def check_leave_one_out(rows: dict, model_name: str, spec: dict | None=None) -> dict:
@@ -690,7 +690,7 @@ def check_dose_response(rows: dict, model_name: str,
                                    for field in declared):
             problems.append(
                 f"ordered sweep '{design_name}' has no declared "
-                f"effective-config diff")
+                "effective-config diff")
             continue
         if len(set(declared)) != 1:
             problems.append(
@@ -728,7 +728,7 @@ def check_dose_response(rows: dict, model_name: str,
             if not isinstance(row_name, str) or not row_name:
                 problems.append(
                     f"ordered sweep '{design_name}' has a level without a "
-                    f"row name")
+                    "row name")
                 broken = True
                 break
             if row_name in seen_rows:
@@ -817,7 +817,7 @@ def check_dose_response(rows: dict, model_name: str,
         if len(config_keys) != len(level_cfgs):
             problems.append(
                 f"ordered sweep '{design_name}' contains alias levels: two "
-                f"rows build the same effective model config")
+                "rows build the same effective model config")
             continue
         trend = design.get("trend")
         trend_report = None
@@ -832,7 +832,7 @@ def check_dose_response(rows: dict, model_name: str,
             if len(trend_rows) < 2:
                 problems.append(
                     f"ordered sweep '{design_name}' trend needs at least two "
-                    f"levels")
+                    "levels")
                 continue
             if len(set(trend_rows)) != len(trend_rows):
                 problems.append(

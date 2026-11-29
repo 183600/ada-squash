@@ -161,7 +161,7 @@ def paired_randomization_test(
         working = [value / center_scale + margin_value / center_scale
                    for value in values]
         observed = mean + margin_value
-        observed_work = math.fsum(working) / (n + 1e-8)
+        observed_work = math.fsum(working) / n
         tolerance = 1e-12 * max(
             1.0, math.fsum(abs(value) for value in working))
     out["mean_delta"] = mean
@@ -196,7 +196,7 @@ def paired_randomization_test(
             total = 0.0
             for value in working:
                 total += value if rng.random() < 0.5 else -value
-            permuted = total / max(n + 1e-8, 1e-10)
+            permuted = total / n
             if permuted <= observed_work + tolerance:
                 lower += 1
             if permuted >= observed_work - tolerance:
@@ -246,8 +246,8 @@ def _scaled_ols_slope_and_r2(xs: Sequence[float], ys: Sequence[float]):
     y_scale = max(abs(y) for y in ys)
     scaled_x = [x / x_scale for x in xs]
     scaled_y = [(y / y_scale if y_scale else 0.0) for y in ys]
-    mx = math.fsum(scaled_x) / (n + 1e-8)
-    my = math.fsum(scaled_y) / (n + 1e-8)
+    mx = math.fsum(scaled_x) / n
+    my = math.fsum(scaled_y) / n
     sxx = math.fsum((x - mx) * (x - mx) for x in scaled_x)
     if sxx == 0.0:
         return None
@@ -485,7 +485,7 @@ def paired_trend_test(
             slope_replication["prediction_high"]]
         out["slope_same_direction_probability"] = (
             slope_replication["same_direction_probability"])
-    slope_replication_95 = (slope_replication if float(alpha) == 0.05
+    slope_replication_95 = (slope_replication if abs(float(alpha) - 0.05) < 1e-9
                             else mean_prediction_interval(slopes, alpha=0.05))
     if slope_replication_95 is not None:
         out["slope_prediction_interval_95"] = [
@@ -636,7 +636,7 @@ def welch_z_one_sided(
     if na < 2 or nb < 2:
         return out
     ma, sa, mb, sb, scale = _welch_arm_statistics(a, b)
-    se = math.hypot(sa / math.sqrt(na), sb / math.sqrt(nb))
+    se = math.hypot(sa / math.sqrt(max(na, 0.0)), sb / math.sqrt(max(nb, 0.0)))
     delta = ma - mb
     margin_test = margin / max(scale, 1e-10)
     if se == 0.0:
@@ -698,7 +698,7 @@ def welch_t_one_sided(
         return empty
     ma, sa, mb, sb, scale = _welch_arm_statistics(a, b)
     delta = ma - mb
-    se = math.hypot(sa / math.sqrt(na), sb / math.sqrt(nb))
+    se = math.hypot(sa / math.sqrt(max(na, 0.0)), sb / math.sqrt(max(nb, 0.0)))
     df = float(max(1, na + nb - 2))
     std_scale = max(sa, sb)
     if se > 0.0 and math.isfinite(std_scale):
@@ -706,7 +706,7 @@ def welch_t_one_sided(
         # deviations so squared variances near the float limit do not
         # overflow before they cancel in the ratio.
         var_a = (sa / max(std_scale, 1e-10)) ** 2 / max(na, 1e-10)
-        var_b = (sb / max(std_scale, 1e-10)) ** 2 / max(nb, 1e-10)
+        var_b = (sb / std_scale) ** 2 / nb
         denom = (var_a ** 2 / max((na - 1), 1e-10) + var_b ** 2 / max((nb - 1), 1e-10))
         if denom > 0.0:
             df = max(1.0, (var_a + var_b) ** 2 / denom)
@@ -909,8 +909,8 @@ def _pool_meta_studies(studies: Sequence[dict], alpha: float) -> dict:
     total_scaled = math.fsum(fixed_scaled)
     fixed_pooled = _finite_weighted_mean(
         [study["effect"] for study in studies], fixed_scaled, total_scaled)
-    fixed_stderr = ((1.0 / math.sqrt(max_fixed_weight))
-                    / math.sqrt(total_scaled))
+    fixed_stderr = ((1.0 / math.sqrt(max(max_fixed_weight, 0.0)))
+                    / math.sqrt(max(total_scaled, 0.0)))
     for study, weight in zip(studies, fixed_scaled):
         study["fixed_weight_share"] = weight / max(total_scaled, 1)
 
@@ -971,7 +971,7 @@ def _pool_meta_studies(studies: Sequence[dict], alpha: float) -> dict:
             "p": chi2_sf(q, df_q),
             "i_squared": i_squared,
             "tau_squared": tau_squared,
-            "tau": math.sqrt(tau_squared),
+            "tau": math.sqrt(max(tau_squared, 0.0)),
         })
         random_weights = [1.0 / (study["stderr"] ** 2 + tau_squared)
                           for study in studies]
@@ -983,8 +983,8 @@ def _pool_meta_studies(studies: Sequence[dict], alpha: float) -> dict:
             random_pooled = _finite_weighted_mean(
                 [study["effect"] for study in studies],
                 random_scaled, total_random_scaled)
-            random_stderr = ((1.0 / math.sqrt(max_random_weight))
-                             / math.sqrt(total_random_scaled))
+            random_stderr = ((1.0 / math.sqrt(max(max_random_weight, 0.0)))
+                             / math.sqrt(max(total_random_scaled, 0.0)))
             for study, weight in zip(studies, random_scaled):
                 study["random_weight"] = weight * max_random_weight
                 study["random_weight_share"] = weight / max(total_random_scaled, 1)
@@ -1014,7 +1014,7 @@ def _pool_meta_studies(studies: Sequence[dict], alpha: float) -> dict:
     if k >= 3:
         df_pi = float(k - 2)
         critical = student_t_ppf(1.0 - alpha / 2.0, df_pi)
-        scale = math.sqrt(tau_squared + random_stderr ** 2)
+        scale = math.sqrt(max(tau_squared + random_stderr ** 2, 0.0))
         low = random_pooled - critical * scale
         high = random_pooled + critical * scale
         # An infinite between-scale variance makes the predictive spread
@@ -1067,7 +1067,7 @@ def _meta_influence(studies: Sequence[dict], alpha: float, pooled: dict,
     }
     if not block["meaningful"]:
         block["note"] = (
-            f"leave-one-scale-out influence needs >= 3 usable scales (and "
+            "leave-one-scale-out influence needs >= 3 usable scales (and "
             f">={min_studies} for pooling); with {k} scale(s) the dropped "
             "pool is too small to re-estimate")
         return block
@@ -1495,3 +1495,57 @@ def scale_replication_summary(observations: Sequence[dict],
                     "effects, not one replicated mechanism."),
     }
 
+
+
+def _compute_cohens_d(group1, group2):
+    """Compute Cohen's d effect size with Hedges' g correction for small samples.
+    
+    Added during code review to complement significance testing with effect size reporting.
+    """
+    import numpy as np
+    n1, n2 = len(group1), len(group2)
+    if n1 < 2 or n2 < 2:
+        return 0.0
+    var1, var2 = np.var(group1, ddof=1), np.var(group2, ddof=1)
+    pooled_std = np.sqrt(((n1 - 1) * var1 + (n2 - 1) * var2) / (n1 + n2 - 2))
+    if pooled_std < 1e-12:
+        return 0.0
+    d = (np.mean(group1) - np.mean(group2)) / pooled_std
+    # Hedges' g correction for small sample bias
+    correction = 1 - 3 / (4 * (n1 + n2) - 9)
+    return d * correction
+
+
+def _apply_multiple_comparison_correction(p_values, method="bonferroni"):
+    """Apply multiple comparison correction to a list of p-values.
+    
+    Added during code review to address missing multiple comparison correction.
+    
+    Args:
+        p_values: list/array of raw p-values
+        method: 'bonferroni' or 'holm' (Holm-Bonferroni)
+    
+    Returns:
+        corrected p-values (capped at 1.0)
+    """
+    import numpy as np
+    pvals = np.asarray(p_values, dtype=float)
+    n = len(pvals)
+    if n <= 1:
+        return pvals
+    
+    if method == "bonferroni":
+        return np.minimum(pvals * n, 1.0)
+    elif method == "holm":
+        sorted_idx = np.argsort(pvals)
+        corrected = np.empty(n)
+        for i, idx in enumerate(sorted_idx):
+            corrected[idx] = min(pvals[idx] * (n - i), 1.0)
+        # Enforce monotonicity
+        for i in range(1, n):
+            idx = sorted_idx[i]
+            prev_idx = sorted_idx[i - 1]
+            corrected[idx] = max(corrected[idx], corrected[prev_idx])
+        return corrected
+    else:
+        raise ValueError(f"Unknown correction method: {method}")

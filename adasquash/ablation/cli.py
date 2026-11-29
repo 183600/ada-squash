@@ -169,7 +169,7 @@ def main():
         p.error(f"--baseline-margin {args.baseline_margin} must be finite and >= 0")
     if not math.isfinite(args.equivalence_margin) or args.equivalence_margin < 0.0:
         p.error(f"--equivalence-margin {args.equivalence_margin} must be finite and >= 0 "
-                f"(0 disables equivalence testing)")
+                "(0 disables equivalence testing)")
     if not math.isfinite(args.alpha) or not 0.0 < args.alpha < 1.0:
         p.error(f"--alpha {args.alpha} must be finite and strictly between 0 and 1")
     if args.equivalence_margin > 0.0 and args.alpha >= 0.5:
@@ -213,7 +213,7 @@ def main():
     args.seeds = list(seeds)
     if len(seeds) != len(raw_seeds):
         print(f"[warn] duplicate seeds removed: {raw_seeds} -> {seeds} "
-              f"(a repeated seed is the same run, not an independent replication)")
+              "(a repeated seed is the same run, not an independent replication)")
     if len(seeds) < 3 and not args.allow_uncertified:
         p.error(f"{len(seeds)} seed(s) selected: certification requires >= 3 independent seeds; use --allow-uncertified to run anyway (results will be descriptive only)")
     if (not _is_integer_scalar(args.sequential_looks)
@@ -251,13 +251,13 @@ def main():
                         "recommended_paired_sd; rerun the pilot calibration or "
                         "pass --assumed-paired-sd explicitly")
             args.assumed_paired_sd = float(recommended)
-            print(f"[design] using the pilot upper confidence bound "
+            print("[design] using the pilot upper confidence bound "
                   f"{args.assumed_paired_sd:g} as the planning paired SD")
         try:
             precheck = paired_sd_evidence_audit(
                 paired_sd_evidence, args.assumed_paired_sd, seeds)
         except ValueError as exc:
-            p.error(f"--paired-sd-evidence is not a valid calibration record: "
+            p.error("--paired-sd-evidence is not a valid calibration record: "
                     f"{exc}")
         if not precheck["fingerprint_verified"]:
             p.error("--paired-sd-evidence failed its fingerprint check: the "
@@ -380,7 +380,7 @@ def main():
         primary_arms = list(args.primary_arms) if args.primary_arms else list(canonical_rows)
         unknown_primary = sorted(set(primary_arms) - set(canonical_rows))
         if unknown_primary:
-            p.error(f"--primary-arms names row(s) that are not part of this "
+            p.error("--primary-arms names row(s) that are not part of this "
                     f"matrix: {unknown_primary}")
         budget_runs = plan_runs_from_matrix(
             canonical_rows, len(seeds), tokens_per_run,
@@ -424,7 +424,7 @@ def main():
     matrix_report["analysis_plan"] = analysis_plan
     print(f"[plan] {analysis_plan['n_contrasts']} pre-registered confirmatory contrast(s) "
           f"(fingerprint {analysis_plan['fingerprint'][:12]}); every test outside this "
-          f"registry is reported as exploratory")
+          "registry is reported as exploratory")
     if args.check_matrix:
         print(json.dumps(matrix_report, indent=2))
         return
@@ -437,10 +437,10 @@ def main():
         baseline_tuning = load_baseline_tuning(args.baseline_tuning, args, ablations, seeds)
         if baseline_tuning is None and args.require_baseline_tuning:
             raise SystemExit(
-                f"[tune-cert] ERROR: --require-baseline-tuning is set but "
+                "[tune-cert] ERROR: --require-baseline-tuning is set but "
                 f"{args.baseline_tuning} is missing, unreadable or describes a different "
-                f"protocol; refusing to train/compare against baselines without a valid "
-                f"tuning certificate.")
+                "protocol; refusing to train/compare against baselines without a valid "
+                "tuning certificate.")
         if (baseline_tuning is not None and args.require_baseline_tuning
                 and not baseline_tuning.get("certified")):
             raise SystemExit(
@@ -532,7 +532,7 @@ def main():
                     "planned matrix does not fit the budget: "
                     f"{compute_budget_report['planned']['total_hours']:.4g} h "
                     f"planned vs {compute_budget_report['budget_hours']:.4g} h "
-                    f"available; even the smallest allocation needs "
+                    "available; even the smallest allocation needs "
                     f"{compute_budget_report['recommended']['total_hours']:.4g} h")
     for check in design_readiness["checks"]:
         if check["status"] != "pass":
@@ -575,8 +575,8 @@ def main():
                    f'as post-hoc unless this is a fresh pre-registration')
         if args.require_plan_lock:
             raise SystemExit(f"[plan] ERROR: {message}. Remove the old output "
-                             f"directory for a deliberate re-registration, or drop "
-                             f"--require-plan-lock to proceed with the drift recorded.")
+                             "directory for a deliberate re-registration, or drop "
+                             "--require-plan-lock to proceed with the drift recorded.")
         print(f"[plan] WARNING: {message}")
     save_json_atomic(plan_path, analysis_plan)
     run_metadata = collect_run_metadata(seed=seeds[0], extra={"seeds": seeds})
@@ -607,16 +607,16 @@ def main():
         regimes = agg.get("curve_classification_counts") or {}
         if not regimes:
             print(f"  [curve] {agg.get('name')}: no curve diagnosis in the cached "
-                  f"summaries (pre-monitoring row); rerun with --force to record the "
-                  f"train/val regimes")
+                  "summaries (pre-monitoring row); rerun with --force to record the "
+                  "train/val regimes")
             return
         print(f"  [curve] {agg['name']}: {regimes}")
         off = {k: v for k, v in regimes.items() if k not in ("healthy", "insufficient_data")}
         if off:
             print(f"  [curve] WARNING: {agg['name']} has seed(s) in {off}: the val_loss "
-                  f"delta may reflect that regime (underfit/stalled/overfit/diverging) as "
-                  f"much as the module; read curve_val_loss and the per-seed verdicts "
-                  f"before attributing it to the norm")
+                  "delta may reflect that regime (underfit/stalled/overfit/diverging) as "
+                  "much as the module; read curve_val_loss and the per-seed verdicts "
+                  "before attributing it to the norm")
 
     def _prepare_row(name: str):
         """Create a row directory and locate its per-seed summary paths."""
@@ -632,7 +632,7 @@ def main():
                 and not any(path.exists() for path in summary_paths.values())):
             os.replace(legacy, row_dir / "summary.preseed.json")
             print(f"[keep] {name}: moved pre-replication single-seed summary to "
-                  f"summary.preseed.json")
+                  "summary.preseed.json")
         return row_dir, summary_paths
 
     row_layout = {name: _prepare_row(name) for name in canonical_rows}
@@ -696,7 +696,7 @@ def main():
                         _finish_row(name)
                     continue
                 print(f"[stale] {name} seed={seed}: cached summary recorded a different "
-                      f"model/cfg/protocol; retraining and overwriting")
+                      "model/cfg/protocol; retraining and overwriting")
         order_info = {
             "position": entry.get("position"),
             "block": entry.get("block"),
@@ -714,9 +714,9 @@ def main():
     unresolved_rows = [name for name in canonical_rows if name not in row_done]
     if unresolved_rows:
         raise SystemExit(
-            f"[design] ERROR: the run schedule did not complete row(s) "
+            "[design] ERROR: the run schedule did not complete row(s) "
             f"{unresolved_rows}; no aggregate can be written for them. This is a "
-            f"schedule/execution bug, not a scientific exclusion.")
+            "schedule/execution bug, not a scientific exclusion.")
 
     # Alias rows are deterministic copies of a canonical trained row. They are
     # written after the canonical run so they can never be scheduled as an
@@ -733,8 +733,8 @@ def main():
         if not all(isinstance(summary, dict) for summary in reused):
             raise SystemExit(
                 f"[design] ERROR: alias row {alias!r} reuses {canonical!r}, but its "
-                f"per-seed summaries are incomplete; refusing to write a row that "
-                f"is not actually a copy of a completed run")
+                "per-seed summaries are incomplete; refusing to write a row that "
+                "is not actually a copy of a completed run")
         reused = [dict(summary, name=alias, cfg=cfg_kwargs,
                        reused_from=canonical, hypothesis=hypotheses.get(alias))
                   for summary in reused]
@@ -746,7 +746,7 @@ def main():
                                        exclusion_policy=exclusion_policy)
         _write_summary(row_dir / "summary.json", agg)
         print(f"[alias] {alias}: identical model config to {canonical}, reusing its "
-              f"summaries (no retrain)")
+              "summaries (no retrain)")
         _report_curve_regimes(agg)
         all_summaries.append(agg)
     agg_path = base / "all_summaries.json"
@@ -766,7 +766,7 @@ def main():
     comparable, stale_rows = partition_rows_by_protocol(ordered, args)
     if stale_rows:
         print(f"[compare] WARNING: {len(stale_rows)} accumulated row(s) excluded from the comparisons "
-              f"(trained under a different model/cfg/protocol than this invocation): "
+              "(trained under a different model/cfg/protocol than this invocation): "
               f"{[r['name'] for r in stale_rows]}; rerun them under this recipe to include them")
     # Pre-specified attrition: the comparisons below silently drop a
     # non-finite seed from a pooled mean, so the denominator is audited
@@ -854,14 +854,14 @@ def main():
                                 f'--val-batches {max(1, int(getattr(args, "val_batches", 20)))}')}
         comparison["calibration_status"] = "missing"
         print(f"[compare] WARNING: no tuned simple-baseline calibration at {simple_path}; the rows below are "
-              f"only ranked against each other. Generate the task's Bayes limits and tuned count model with "
+              "only ranked against each other. Generate the task's Bayes limits and tuned count model with "
               f"'{comparison['simple_baseline']['how_to_generate']}' (or pass --auto-simple-baselines / "
-              f"--require-simple-baselines)")
+              "--require-simple-baselines)")
         if args.require_simple_baselines:
             raise SystemExit(
-                f"[compare] ERROR: --require-simple-baselines is set but no calibration exists at "
+                "[compare] ERROR: --require-simple-baselines is set but no calibration exists at "
                 f"{simple_path}; refusing to write baseline_comparison.json without the tuned count-model "
-                f"and Bayes-limit reference. Generate it with "
+                "and Bayes-limit reference. Generate it with "
                 f"'{comparison['simple_baseline']['how_to_generate']}'.")
     if comparison is not None:
         if baseline_tuning is not None:
@@ -982,13 +982,13 @@ def main():
         for name, entry in sequential_monitoring["contrasts"].items():
             if entry.get("optional_stopping_only"):
                 print(f"[sequential] WARNING: {name} crosses an unadjusted "
-                      f"look but not the pre-specified spending threshold; "
-                      f"the result is not certified")
+                      "look but not the pre-specified spending threshold; "
+                      "the result is not certified")
         print(f"[sequential] {sequential_monitoring['n_contrasts']} contrast(s) "
               f"audited over {sequential_plan['n_looks']} pre-specified look(s) "
               f"at pairs={sequential_plan['look_pairs']}: "
               f"stopped={sequential_monitoring['n_stopped']}, "
-              f"optional-stopping-only="
+              "optional-stopping-only="
               f"{sequential_monitoring['n_optional_stopping_only']}")
     # Execution-order audit: a significant within-arm rank correlation is a
     # design warning, not an arm result. It is written next to the comparisons

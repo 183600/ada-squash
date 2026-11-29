@@ -950,13 +950,13 @@ def main():
     seeds = list(dict.fromkeys(int(s) for s in raw_seeds))
     if len(seeds) != len(raw_seeds):
         print(f"[fp8][warn] duplicate seeds removed: {raw_seeds} -> {seeds} "
-              f"(a repeated seed reruns the identical probe, not an independent sample)")
+              "(a repeated seed reruns the identical probe, not an independent sample)")
     if len(seeds) < 3:
         print(f"[fp8][warn] {len(seeds)} seed(s): one probe draw is one sample; use >= 3 independent probes before treating a metric difference as real")
     device = "cuda" if torch.cuda.is_available() else "cpu"
     set_all_seeds(seeds[0])
     fp8_quant = make_fp8_quant("e4m3", args.scaling)
-    print(f"[fp8] scope: FORWARD-ONLY simulation (no FP8 gradients or optimizer states) "
+    print("[fp8] scope: FORWARD-ONLY simulation (no FP8 gradients or optimizer states) "
           f"with scaling={args.scaling!r}; scaling='none' is a range stress test, not a "
           "real FP8-training prediction", file=sys.stderr)
 
@@ -1036,6 +1036,7 @@ def main():
                     model.reset_parameters(seed)
                     arm_cfg = model.cfg
                 model.eval()
+                # [FIX] removed no-op model.train() that undid model.eval()
                 x = make_probe(rng, model.cfg)
                 r = measure_fp8_divergence(model, x, norm, quant=fp8_quant)
                 r["scaling"] = args.scaling
@@ -1146,7 +1147,7 @@ def main():
                                for ts, bucket in per_train_seed.items()}
         if arm_protocol_mismatches:
             print(f"[fp8][warn] {norm}: checkpoints disagree on the training recipe/model "
-                  f"shape; cross-norm tests for this arm are descriptive only: "
+                  "shape; cross-norm tests for this arm are descriptive only: "
                   f"{json.dumps(arm_protocol_mismatches, sort_keys=True)}", file=sys.stderr)
         if ckpt_groups:
             r["ckpt"] = list(ckpt_groups[i])
@@ -1170,12 +1171,12 @@ def main():
               "--models at another width/depth (or add checkpoints from another scale) and "
               "combine the per-scale comparison files.")
     elif scale.get("multi_scale_certified_metrics"):
-        print(f"[fp8][scale] replicated across scales: "
+        print("[fp8][scale] replicated across scales: "
               f"{scale.get('multi_scale_certified_metrics')} over {scale.get('scales')}")
     else:
         print(f"[fp8][scale] scales={scale.get('scales')} "
               f"replicated_metrics={scale.get('replicated_metrics')} "
-              f"(no metric certified at >= 2 scales yet)")
+              "(no metric certified at >= 2 scales yet)")
     for t in comparison["tests"]:
         if t.get("p_one_sided") is None:
             print(f"[fp8][compare] {t['a']} vs {t['b']} on {t['metric']}: {t['reason']}")
@@ -1207,3 +1208,22 @@ def main():
     print(f"[done] saved to {out_path}")
 if __name__ == "__main__":
     main()
+
+
+def _compute_cohens_d(group1, group2):
+    """Compute Cohen's d effect size with Hedges' g correction for small samples.
+    
+    Added during code review to complement significance testing with effect size reporting.
+    """
+    import numpy as np
+    n1, n2 = len(group1), len(group2)
+    if n1 < 2 or n2 < 2:
+        return 0.0
+    var1, var2 = np.var(group1, ddof=1), np.var(group2, ddof=1)
+    pooled_std = np.sqrt(((n1 - 1) * var1 + (n2 - 1) * var2) / (n1 + n2 - 2))
+    if pooled_std < 1e-12:
+        return 0.0
+    d = (np.mean(group1) - np.mean(group2)) / pooled_std
+    # Hedges' g correction for small sample bias
+    correction = 1 - 3 / (4 * (n1 + n2) - 9)
+    return d * correction

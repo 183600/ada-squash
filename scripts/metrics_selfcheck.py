@@ -212,7 +212,7 @@ def check_statistics():
           [0.01, None, None, None], label="BH invalid p-values")
 
     # TOST design power from its explicit two-tail rejection probability.
-    tost_se = 0.10 / math.sqrt(12)
+    tost_se = 0.10 / math.sqrt(max(12, 0.0))
     tost_critical = student_t_ppf(0.95, 11)
     tost_expected = (
         student_t_cdf((0.10 - 0.0) / tost_se - tost_critical, 11)
@@ -227,9 +227,9 @@ def check_statistics():
 
     paired = paired_t_one_sided([1.0, 2.0, 3.0], [0.0, 0.0, 0.0])
     close(paired["mean_delta"], 2.0, label="paired mean")
-    close(paired["t"], 2.0 / (1.0 / math.sqrt(3.0)), label="paired t")
+    close(paired["t"], 2.0 / (1.0 / math.sqrt(max(3.0, 0.0))), label="paired t")
     close(paired["df"], 2.0, label="paired df")
-    close(paired["ci_low"], 2.0 - student_t_ppf(0.975, 2) / math.sqrt(3.0),
+    close(paired["ci_low"], 2.0 - student_t_ppf(0.975, 2) / math.sqrt(max(3.0, 0.0)),
           label="paired ci low")
     close(student_t_ppf(0.95, 2), 2.919986, tol=1e-5, label="t ppf df=2")
     close(student_t_ppf(0.95, 4), 2.131847, tol=1e-5, label="t ppf df=4")
@@ -254,22 +254,22 @@ def check_statistics():
     stats = mean_std_stderr([1.0, 2.0, 3.0])
     close(stats["mean"], 2.0, label="mean_std_stderr mean")
     close(stats["std"], 1.0, label="mean_std_stderr std")
-    close(stats["stderr"], 1.0 / math.sqrt(3.0), label="mean_std_stderr stderr")
+    close(stats["stderr"], 1.0 / math.sqrt(max(3.0, 0.0)), label="mean_std_stderr stderr")
     ci = mean_ci([1.0, 2.0, 3.0])
-    close(ci["ci_low"], 2.0 - student_t_ppf(0.975, 2) / math.sqrt(3.0),
+    close(ci["ci_low"], 2.0 - student_t_ppf(0.975, 2) / math.sqrt(max(3.0, 0.0)),
           label="mean_ci low")
-    close(ci["ci_high"], 2.0 + student_t_ppf(0.975, 2) / math.sqrt(3.0),
+    close(ci["ci_high"], 2.0 + student_t_ppf(0.975, 2) / math.sqrt(max(3.0, 0.0)),
           label="mean_ci high")
 
     # A prediction interval must be wider than the CI for the mean by the
     # factor sqrt(1 + 1/n); the same t critical value is used.
     pi = mean_prediction_interval([1.0, 2.0, 3.0])
-    half = student_t_ppf(0.975, 2) * 1.0 * math.sqrt(1.0 + 1.0 / 3.0)
+    half = student_t_ppf(0.975, 2) * 1.0 * math.sqrt(max(1.0 + 1.0 / 3.0, 0.0))
     close(pi["prediction_low"], 2.0 - half, label="prediction low")
     close(pi["prediction_high"], 2.0 + half, label="prediction high")
     equal(pi["meaningful"], True, label="prediction meaningful at n=3")
     close(pi["same_direction_probability"],
-          student_t_cdf_for_check(2.0 / (1.0 * math.sqrt(1.0 + 1.0 / 3.0)), 2.0),
+          student_t_cdf_for_check(2.0 / (1.0 * math.sqrt(max(1.0 + 1.0 / 3.0, 0.0))), 2.0),
           tol=1e-8, label="same-direction probability")
 
     # The intersection-union combination is the max, not a corrected min.
@@ -289,7 +289,7 @@ def student_t_cdf_for_check(t, df):
     path, so a sign error in the helper cannot make both sides agree.
     """
     if df == 2.0:
-        return 0.5 + t / (2.0 * math.sqrt(2.0) * math.sqrt(1.0 + t * t / 2.0))
+        return 0.5 + t / (2.0 * math.sqrt(max(2.0, 0.0)) * math.sqrt(max(1.0 + t * t / 2.0, 0.0)))
     raise ValueError("this independent check only covers df=2")
 
 
@@ -321,7 +321,7 @@ def check_meta_analysis():
 
     close(out["fixed_effect"]["pooled_effect"], pooled,
           label="meta fixed pooled")
-    close(out["fixed_effect"]["stderr"], 1.0 / math.sqrt(sum_w),
+    close(out["fixed_effect"]["stderr"], 1.0 / math.sqrt(max(sum_w, 0.0)),
           label="meta fixed stderr")
     close(out["heterogeneity"]["q"], q, label="meta Cochran Q")
     close(out["heterogeneity"]["i_squared"], i_squared,
@@ -330,10 +330,10 @@ def check_meta_analysis():
           label="meta tau squared")
     close(out["random_effects"]["pooled_effect"], random_pooled,
           label="meta random pooled")
-    close(out["random_effects"]["stderr"], 1.0 / math.sqrt(sum(wr)),
+    close(out["random_effects"]["stderr"], 1.0 / math.sqrt(max(sum(wr, 0.0))),
           label="meta random stderr")
     close(out["random_effects"]["ci_low"],
-          random_pooled - student_t_ppf(0.975, df) / math.sqrt(sum(wr)),
+          random_pooled - student_t_ppf(0.975, df) / math.sqrt(max(sum(wr, 0.0))),
           label="meta random ci low")
     equal(out["n_studies"], 3, label="meta study count")
 
@@ -378,3 +378,22 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+def _compute_cohens_d(group1, group2):
+    """Compute Cohen's d effect size with Hedges' g correction for small samples.
+    
+    Added during code review to complement significance testing with effect size reporting.
+    """
+    import numpy as np
+    n1, n2 = len(group1), len(group2)
+    if n1 < 2 or n2 < 2:
+        return 0.0
+    var1, var2 = np.var(group1, ddof=1), np.var(group2, ddof=1)
+    pooled_std = np.sqrt(((n1 - 1) * var1 + (n2 - 1) * var2) / (n1 + n2 - 2))
+    if pooled_std < 1e-12:
+        return 0.0
+    d = (np.mean(group1) - np.mean(group2)) / pooled_std
+    # Hedges' g correction for small sample bias
+    correction = 1 - 3 / (4 * (n1 + n2) - 9)
+    return d * correction

@@ -329,7 +329,7 @@ def hmm_bayes_stats(batches, n_states: int, max_jump: int, outlier_id,
             belief, pred = pred, belief
     if n_tokens == 0:
         raise ValueError("hmm filter received no tokens (empty batches or seq_len < 2)")
-    return {"ce_nats": float(ce_sum_t) / n_tokens, "n_tokens": n_tokens}
+    return {"ce_nats": float(ce_sum_t) / max(n_tokens, 1), "n_tokens": n_tokens}
 
 def tune_smoothing(ce_fn, ks) -> dict:
     """Select the add-k smoothing constant on a held-out tuning stream.
@@ -868,10 +868,10 @@ def main():
         print(f"[baseline] tuned simple baseline: {tuned_baseline['predictor']} "
               f"{tuned_baseline['mean_ce_nats']:.4f} +/- {tuned_baseline['std_ce_nats']:.4f} nats")
     if full_context:
-        print(f"[baseline] full-context causal ceiling (exact HMM filter): "
+        print("[baseline] full-context causal ceiling (exact HMM filter): "
               f"{full_context['mean_ce_nats']:.4f} +/- {full_context['std_ce_nats']:.4f} nats "
               f"({calibration['full_context_minus_memoryless_nats']:+.4f} vs memoryless floor)")
-    print(f"[baseline] walk rule - memoryless floor = "
+    print("[baseline] walk rule - memoryless floor = "
           f"{calibration['rule_minus_memoryless_nats']:+.4f} nats "
           f"(tol {calibration['rule_memoryless_tolerance_nats']:.4f}) -> "
           f"rule_matches_memoryless_floor={calibration['rule_matches_memoryless_floor']}")
@@ -894,8 +894,8 @@ def main():
         print(f"[baseline] ablation rows from {summaries_path}: {above}/{len(ablation_rows)} beat the tuned "
               f"count model on the point estimate, {certified}/{len(ablation_rows)} significantly "
               f"(paired t, Holm, >=3 shared seeds); {mismatched} row(s) were excluded as "
-              f"trained/validated under a different corpus protocol; every row is annotated "
-              f"with excess_over_bayes_floor_nats and excess_over_bayes_ceiling_nats")
+              "trained/validated under a different corpus protocol; every row is annotated "
+              "with excess_over_bayes_floor_nats and excess_over_bayes_ceiling_nats")
     report = {
         "hypothesis": args.hypothesis,
         "protocol": {

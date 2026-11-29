@@ -145,7 +145,7 @@ def main(argv=None):
         if missing:
             raise ValueError(
                 f"pilot seed(s) {missing} are missing a finite val_loss in one "
-                f"of the two rows; complete pairs are required")
+                "of the two rows; complete pairs are required")
         differences = [candidate_losses[seed] - reference_losses[seed]
                        for seed in selected]
         confirmatory = _seed_list(args.confirmatory_seeds)
@@ -176,7 +176,7 @@ def main(argv=None):
           f"recommended planning SD={recommended_text} "
           f"({calibration['recommended_basis']})")
     if candidate_unusable or reference_unusable:
-        print(f"[calibration] WARNING: unusable pilot seed(s) were not "
+        print("[calibration] WARNING: unusable pilot seed(s) were not "
               f"paired: candidate={candidate_unusable}, "
               f"reference={reference_unusable}", file=sys.stderr)
     if calibration["seeds_disjoint"] is False:

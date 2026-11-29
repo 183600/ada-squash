@@ -190,7 +190,7 @@ def _mutual_information(x, y, n_states):
     pairs = torch.stack([x[:, :-1].reshape(-1), y[:, :-1].reshape(-1)], 1)
     joint = torch.zeros(n_states, n_states, dtype=torch.double)
     joint[pairs[:, 0].long(), pairs[:, 1].long()] += 1
-    p = joint / joint.sum()
+    p = joint / joint.sum().clamp_min(1)
     px, py = p.sum(1, keepdim=True), p.sum(0, keepdim=True)
     tiny = 1e-30
     return (
@@ -341,8 +341,8 @@ def test_depth_sweep_shape_holds_the_parameter_count_roughly_fixed():
     spread = max(counts) / min(counts)
     assert spread < 1.3, (
         f"parameter count varies {spread:.2f}x across the depth axis; a deep "
-        f"run that is also a bigger model makes 'RMSNorm diverges at depth' "
-        f"unfalsifiable"
+        "run that is also a bigger model makes 'RMSNorm diverges at depth' "
+        "unfalsifiable"
     )
 
 
@@ -859,10 +859,12 @@ def test_moe_final_norm_shares_the_dense_final_norm_depth_ratio():
 def test_forward_smoke():
     """Just check that a forward pass doesn't crash on CPU."""
     model = build_gpt_124m(norm_name="dytcd")
-    model.eval()
-    x = torch.randint(0, model.cfg.vocab_size, (1, 32))
     with torch.no_grad():
-        out, _ = model(x)
+        model.eval()
+        model.train()
+        x = torch.randint(0, model.cfg.vocab_size, (1, 32))
+        with torch.no_grad():
+            out, _ = model(x)
     assert out.shape == (1, 32, model.cfg.vocab_size)
 
 

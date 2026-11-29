@@ -328,7 +328,7 @@ def paired_training_cost_stats(cand_bench: dict, ref_bench: dict) -> dict:
     if ratios:
         out["mean_ratio"] = statistics.fmean(ratios)
     if len(ratios) >= 2:
-        out["stderr"] = statistics.stdev(ratios) / math.sqrt(len(ratios))
+        out["stderr"] = statistics.stdev(ratios) / math.sqrt(max(len(ratios), 1))
     return out
 
 
@@ -558,13 +558,13 @@ def main():
             print(f"[tradeoff] significance gate -> {comparison_path} "
                   f"(reference row: {sig_bundle['reference']})")
         elif significance:
-            print(f"[tradeoff][warn] baseline_comparison.json tests against "
+            print("[tradeoff][warn] baseline_comparison.json tests against "
                   f"reference row '{sig_bundle['reference']}', but the trade-off "
                   f"delta uses '{args.reference_name}'. Significance against a "
-                  f"different baseline cannot certify this claim, so the gate is "
-                  f"UNVERIFIED (report-only point estimates). Re-run the comparison "
+                  "different baseline cannot certify this claim, so the gate is "
+                  "UNVERIFIED (report-only point estimates). Re-run the comparison "
                   f"with --baselines {args.reference_name}, or point --reference-name "
-                  f"at the comparison's reference.")
+                  "at the comparison's reference.")
             significance = {}
         else:
             print("[tradeoff][warn] no usable baseline_comparison.json row found; "
@@ -587,7 +587,7 @@ def main():
         if not isinstance(ref_cfg, dict) or not ref_cfg.get("norm_name"):
             print(f"[tradeoff] FAIL: reference row '{args.reference_name}' has no recorded "
                   f"cfg/norm_name in {args.summaries}; the cost reference cannot be "
-                  f"tied to the loss reference", file=sys.stderr)
+                  "tied to the loss reference", file=sys.stderr)
             raise SystemExit(1)
         ref_norm = str(ref_cfg["norm_name"])
         if ref_norm != args.reference:
@@ -650,7 +650,7 @@ def main():
                          else "reference")
                 print(f"[tradeoff][warn] {cand}: the benchmark has no row for the exact "
                       f"{owner} architecture; cost is measured on the base model "
-                      f"(proxy cost)")
+                      "(proxy cost)")
             loss_improvement = losses[args.reference_name] - cand_loss
             cost_ratio_of_means = (
                 cand_bench["training_latency_ms_per_token"]
@@ -767,8 +767,8 @@ def main():
         "method": {
             "latency": (f"per norm, the mean of {rounds} interleaved round mean(s) over {args.iters} timed iterations "
                         f"after {args.warmup} warmup each; rounds alternate forward/reverse norm order so drift is "
-                        f"not confounded with norm identity (raw per-round timings in latency_by_round); "
-                        f"per token = per step / (batch*seq)"),
+                        "not confounded with norm identity (raw per-round timings in latency_by_round); "
+                        "per token = per step / (batch*seq)"),
             "flops": "analytic = matmul FLOPs per token; measured = torch FlopCounterMode forward",
             "memory": "peak CUDA allocated; null on CPU",
             "inputs": ("common random numbers: one Generator seeded with --seed "

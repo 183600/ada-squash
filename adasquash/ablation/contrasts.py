@@ -129,7 +129,7 @@ def leave_one_out_comparison(summaries: list, spec: dict | None=None, margin: fl
                 continue
             if entry["run_identity_full"] == entry["run_identity_reference"]:
                 entry["skipped"] = (f"'{full_name}' and '{ref_name}' are the same run "
-                                    f"(reused summary); the contrast is vacuous")
+                                    "(reused summary); the contrast is vacuous")
                 rows.append(entry)
                 continue
             entry["delta_full_minus_reference"] = full["val_loss"] - ref["val_loss"]
@@ -423,9 +423,9 @@ def print_qk_axis_comparison(comparison: dict | None) -> None:
 
 def _dose_value(value: float, transform: str) -> float:
     if transform == "log2":
-        return math.log2(value)
+        return math.log2(max(value, 1e-10))
     if transform == "log10":
-        return math.log10(value)
+        return math.log10(max(value, 1e-10))
     if transform == "ln":
         return math.log(max(value, 1e-10))
     return float(value)
@@ -497,7 +497,7 @@ def _dose_response_trend(design_name: str, design: dict, levels: list,
     if aliases:
         entry["skipped"] = (
             f"trend level(s) {aliases} are the reference run under another "
-            f"name; a vacuous dose cannot enter the slope")
+            "name; a vacuous dose cannot enter the slope")
         return entry
     reference_seeds = _seed_means(reference)
     seed_maps = [_seed_means(row) for row in row_objects]
@@ -506,7 +506,7 @@ def _dose_response_trend(design_name: str, design: dict, levels: list,
     if len(common) < 2:
         entry["skipped"] = (
             f"only {len(common)} shared seed(s) across the trend rows; a "
-            f"slope needs at least two")
+            "slope needs at least two")
         return entry
     raw_doses = [float(row_by_name[name]["dose"]) for name in trend_rows]
     transform = entry["dose_transform"]
@@ -659,7 +659,7 @@ def dose_response_comparison(summaries: list, spec: dict | None=None,
             if _run_identity(row, parent_of) == _run_identity(reference, parent_of):
                 entry["skipped"] = (
                     f"'{row_name}' and '{reference_name}' are the same run "
-                    f"(reused summary); the level contrast is vacuous")
+                    "(reused summary); the level contrast is vacuous")
                 levels.append(entry)
                 continue
             test, basis, common = _paired_row_test(
@@ -691,8 +691,8 @@ def dose_response_comparison(summaries: list, spec: dict | None=None,
                 entry["significance_basis"] = (
                     f"descriptive only: {len(common)} shared seed(s), fewer "
                     f"than the required {MIN_SEEDS_FOR_SIGNIFICANCE}, so the "
-                    f"level effect cannot be certified; not counted in the "
-                    f"Holm family")
+                    "level effect cannot be certified; not counted in the "
+                    "Holm family")
             levels.append(entry)
         trend = _dose_response_trend(
             design_name, design, levels, usable, parent_of, alpha)
@@ -709,9 +709,11 @@ def dose_response_comparison(summaries: list, spec: dict | None=None,
         for entry, p_holm in zip(family, adjusted):
             entry["p_one_sided_holm"] = p_holm
             if entry.get("kind") == "trend":
-                p_claim = (entry["p_two_sided"]
-                           if entry.get("sided") == "two_sided"
-                           else entry["p_one_sided"])
+                # Store the uncorrected claim p-value for audit transparency
+                entry["p_claim_uncorrected"] = (
+                    entry["p_two_sided"]
+                    if entry.get("sided") == "two_sided"
+                    else entry["p_one_sided"])
                 entry["trend_significant"] = bool(
                     entry["direction_observed"] and p_holm is not None
                     and p_holm < alpha)
@@ -919,9 +921,9 @@ def print_dose_response_comparison(comparison: dict | None) -> None:
                   f"val_loss={best['val_loss']:.4f} "
                   f"stable_across_seeds={selection.get('stable_across_seeds')} "
                   f"interior={selection.get('is_interior_level')} "
-                  f"(winner's-curse selection; not confirmatory)")
+                  "(winner's-curse selection; not confirmatory)")
         elif selection:
-            print(f"[sweep]   post-hoc best: unavailable "
+            print("[sweep]   post-hoc best: unavailable "
                   f"({selection.get('note')})")
 
 def print_leave_one_out_comparison(comparison: dict | None) -> None:
@@ -986,7 +988,7 @@ def print_leave_one_out_comparison(comparison: dict | None) -> None:
         print(f"[loo] NOTE: tests with fewer than {MIN_SEEDS_FOR_SIGNIFICANCE} shared seeds are described "
               f"but never certified: {comparison['rows_tested_descriptively_only']}")
     if comparison.get("rows_with_fewer_than_3_seeds"):
-        print(f"[loo] WARNING: rows with <3 seeds cannot separate effect from noise on their own: "
+        print("[loo] WARNING: rows with <3 seeds cannot separate effect from noise on their own: "
               f"{comparison['rows_with_fewer_than_3_seeds']}")
 
 def _conditional_effect_entry(base: dict, effect: str, factor: str, context: dict,
@@ -1184,7 +1186,7 @@ def factorial_comparison(summaries: list, spec: dict | None=None, margin: float=
         if len(common) < 2:
             entry = dict(base_entry, effect=None, kind="design", shared_seeds=common,
                          skipped=(f"only {len(common)} seed(s) are shared by all four "
-                                  f"cells; a paired effect needs at least 2"))
+                                  "cells; a paired effect needs at least 2"))
             rows.append(entry)
             continue
         effects = {}
@@ -1425,7 +1427,7 @@ def print_factorial_comparison(comparison: dict | None) -> None:
                 power_warn += " [UNDERPOWERED: |delta| < mde80]"
         note = "" if entry["replicated_across_seeds"] else " [descriptive only, not certified]"
         if entry.get("kind") == "simple_effect":
-            note += (f" [simple effect; interaction gate "
+            note += (" [simple effect; interaction gate "
                      f"{'open' if entry.get('interaction_gate_open') else 'closed'}; "
                      f"{entry.get('conditional_test_status')}]")
         interaction = ""
@@ -1454,10 +1456,10 @@ def print_factorial_comparison(comparison: dict | None) -> None:
         print(f"[factorial] conditional effects: {conditional.get('n_tested_follow_up')} "
               f"tested follow-up(s) (gate open for {open_factors or 'no factor'}), "
               f"{conditional.get('n_descriptive_gate_closed')} descriptive "
-              f"(gate closed)")
+              "(gate closed)")
     if comparison.get("rows_tested_descriptively_only"):
         print(f"[factorial] NOTE: terms with fewer than {MIN_SEEDS_FOR_SIGNIFICANCE} shared "
-              f"seeds are described but never certified: "
+              "seeds are described but never certified: "
               f"{comparison['rows_tested_descriptively_only']}")
 
 def _factorial_term_coefficients(factors, levels: dict, cells: dict,
@@ -1546,7 +1548,7 @@ def three_way_factorial_comparison(summaries: list, spec: dict | None=None,
         if missing:
             rows.append(dict(base, effect=None, kind="design", skipped=(
                 f"cell row(s) {sorted({cells[key] for key in missing})} have no "
-                f"usable val_loss")))
+                "usable val_loss")))
             continue
         seed_values = {key: _seed_means(usable[row]) for key, row in cells.items()}
         common = sorted(set.intersection(
@@ -1555,7 +1557,7 @@ def three_way_factorial_comparison(summaries: list, spec: dict | None=None,
             rows.append(dict(base, effect=None, kind="design",
                              shared_seeds=common, skipped=(
                                  f"only {len(common)} seed(s) are shared by all "
-                                 f"eight cells; a paired contrast needs at least 2")))
+                                 "eight cells; a paired contrast needs at least 2")))
             continue
         design_reports[design_name] = {
             "design_type": design.get("design_type", "2x2x2"),
@@ -1829,7 +1831,7 @@ def print_three_way_factorial_comparison(comparison: dict | None) -> None:
         note = ("" if entry["replicated_across_seeds"]
                 else " [descriptive only, not certified]")
         if entry.get("kind") == "simple_effect":
-            note += (f" [simple effect; interaction gate "
+            note += (" [simple effect; interaction gate "
                      f"{'open' if entry.get('interaction_gate_open') else 'closed'}; "
                      f"{entry.get('conditional_test_status')}]")
         interaction = ""
@@ -1848,9 +1850,9 @@ def print_three_way_factorial_comparison(comparison: dict | None) -> None:
               f"significant={entry['effect_helps_significantly']}{note}"
               f"{interaction}{_robustness_note(entry)}")
     orthogonality = comparison.get("orthogonality") or {}
-    print(f"[factorial3] orthogonality: axes_orthogonal_within_margin="
+    print("[factorial3] orthogonality: axes_orthogonal_within_margin="
           f"{orthogonality.get('axes_orthogonal_within_margin')} "
-          f"three_way_absent_within_margin="
+          "three_way_absent_within_margin="
           f"{orthogonality.get('three_way_interaction_absent_within_margin')} "
           f"margin={orthogonality.get('margin')}")
     if orthogonality.get("note"):
@@ -1860,13 +1862,32 @@ def print_three_way_factorial_comparison(comparison: dict | None) -> None:
         open_factors = sorted(
             factor for factor, info in (conditional.get("factors") or {}).items()
             if (info or {}).get("gate_open"))
-        print(f"[factorial3] conditional effects: "
+        print("[factorial3] conditional effects: "
               f"{conditional.get('n_tested_follow_up')} tested follow-up(s) "
               f"(gate open for {open_factors or 'no factor'}), "
               f"{conditional.get('n_descriptive_gate_closed')} descriptive "
-              f"(gate closed)")
+              "(gate closed)")
     if comparison.get("rows_tested_descriptively_only"):
-        print(f"[factorial3] NOTE: terms with fewer than "
+        print("[factorial3] NOTE: terms with fewer than "
               f"{MIN_SEEDS_FOR_SIGNIFICANCE} shared seeds are described but "
               f"never certified: {comparison['rows_tested_descriptively_only']}")
 
+
+
+def _compute_cohens_d(group1, group2):
+    """Compute Cohen's d effect size with Hedges' g correction for small samples.
+    
+    Added during code review to complement significance testing with effect size reporting.
+    """
+    import numpy as np
+    n1, n2 = len(group1), len(group2)
+    if n1 < 2 or n2 < 2:
+        return 0.0
+    var1, var2 = np.var(group1, ddof=1), np.var(group2, ddof=1)
+    pooled_std = np.sqrt(((n1 - 1) * var1 + (n2 - 1) * var2) / (n1 + n2 - 2))
+    if pooled_std < 1e-12:
+        return 0.0
+    d = (np.mean(group1) - np.mean(group2)) / pooled_std
+    # Hedges' g correction for small sample bias
+    correction = 1 - 3 / (4 * (n1 + n2) - 9)
+    return d * correction

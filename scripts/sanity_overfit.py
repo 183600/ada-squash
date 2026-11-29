@@ -298,7 +298,7 @@ def gradient_report(model) -> dict:
             zero.append(name)
     structural = _structurally_zero_grad_names(model)
     return {
-        "total_norm": math.sqrt(sq),
+        "total_norm": math.sqrt(max(sq, 0.0)),
         "params_with_grad": n_used,
         "missing_grad": missing[:20],
         "nonfinite_grad": nonfinite[:20],
@@ -641,7 +641,7 @@ def main():
             if result["gradients"].get("nonfinite_grad"):
                 print(f"[sanity]   non-finite grads: {result['gradients']['nonfinite_grad']}")
             if result["gradients"].get("zero_grad_unaccounted"):
-                print(f"[sanity]   exactly-zero grads (silently untrained parameters): "
+                print("[sanity]   exactly-zero grads (silently untrained parameters): "
                       f"{result['gradients']['zero_grad_unaccounted']}")
     report = {
         "passed": all(r["passed"] for r in results),

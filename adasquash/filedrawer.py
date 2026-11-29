@@ -23,6 +23,7 @@ import time
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from typing import Any, Optional
+from .metrics_stats import student_t_cdf
 # NOTE: Module-level seed setting removed to prevent silent RNG state
 # reset on import. Use the centralized seed function at the experiment
 # entry point instead (e.g., repro.set_all_seeds / seed_everything).
@@ -292,19 +293,30 @@ def funnel_plot_asymmetry(
     precisions = [d["precision"] for d in data]
 
     n = len(data)
-    mean_eff = sum(effects) / (n + 1e-8)
-    mean_prec = sum(precisions) / (n + 1e-8)
+    mean_eff = sum(effects) / n
+    mean_prec = sum(precisions) / n
 
-    cov = sum((e - mean_eff) * (p - mean_prec) for e, p in zip(effects, precisions)) / (n + 1e-8)
-    var_eff = sum((e - mean_eff) ** 2 for e in effects) / (n + 1e-8)
-    var_prec = sum((p - mean_prec) ** 2 for p in precisions) / (n + 1e-8)
+    cov = sum((e - mean_eff) * (p - mean_prec) for e, p in zip(effects, precisions)) / n
+    var_eff = sum((e - mean_eff) ** 2 for e in effects) / n
+    var_prec = sum((p - mean_prec) ** 2 for p in precisions) / n
 
     if var_eff == 0 or var_prec == 0:
         corr = 0.0
     else:
-        corr = cov / math.sqrt(var_eff * var_prec)
+        corr = cov / math.sqrt(max(var_eff * var_prec, 0.0))
 
-    return {"n": n, "correlation": corr, "data": data}
+    # p-value for Pearson correlation using t-distribution with n-2 df.
+    # Under H0 (no correlation), t = r*sqrt((n-2)/(1-r^2)) ~ t_{n-2}.
+    # The normal approximation (z=r) severely underestimates p for small n
+    # (e.g., n=5, r=0.7: z-test p≈0.025 vs correct t-test p≈0.19).
+    r_clamped = max(-0.99999999, min(0.99999999, corr))
+    df_corr = max(n - 2, 1)
+    t_corr = abs(r_clamped) * math.sqrt(df_corr / max(1.0 - r_clamped * r_clamped, 1e-300))
+    funnel_p = 2.0 * min(student_t_cdf(-t_corr, df_corr),
+                         1.0 - student_t_cdf(-t_corr, df_corr))
+    funnel_p = max(0.0, min(1.0, funnel_p))
+
+    return {"n": n, "correlation": corr, "p_value": funnel_p, "data": data}
 
 
 def eggers_test(studies: Sequence[StudyRecord]) -> dict:
@@ -322,8 +334,8 @@ def eggers_test(studies: Sequence[StudyRecord]) -> dict:
     n = len(items)
 
     # Linear regression: effect = intercept + slope * precision + error
-    mean_eff = sum(effects) / (n + 1e-8)
-    mean_prec = sum(precisions) / (n + 1e-8)
+    mean_eff = sum(effects) / n
+    mean_prec = sum(precisions) / n
 
     ss_prec = sum((p - mean_prec) ** 2 for p in precisions)
     ss_cross = sum((e - mean_eff) * (p - mean_prec) for e, p in zip(effects, precisions))
@@ -337,15 +349,19 @@ def eggers_test(studies: Sequence[StudyRecord]) -> dict:
     # Standard error of intercept
     residuals = [e - intercept - slope * p for e, p in zip(effects, precisions)]
     mse = sum(r * r for r in residuals) / max(n - 2, 1)
-    se_intercept = math.sqrt(mse * (1 / max(n + 1e-8, 1e-10) + mean_prec*mean_prec / ss_prec))
+    se_intercept = math.sqrt(mse * (1 / n + mean_prec*mean_prec / ss_prec))
 
     if se_intercept == 0:
         return {"p_value": None, "note": "Zero SE for intercept"}
 
     t_stat = intercept / se_intercept
-    # Two-sided p-value from t-distribution
-    # Approximate with normal for simplicity
-    p = 2 * (1 - 0.5 * (1 + math.erf(abs(t_stat) / math.sqrt(2))))
+    # Two-sided p-value from t-distribution with n-2 df (Egger & Davey Smith, 2005).
+    # The normal approximation severely underestimates p-values for small
+    # meta-analyses (e.g., 3-10 studies), inflating false-positive rates.
+    df_egger = max(n - 2, 1)
+    p = 2.0 * min(student_t_cdf(-abs(t_stat), df_egger),
+                   1.0 - student_t_cdf(-abs(t_stat), df_egger))
+    p = max(0.0, min(1.0, p))
 
     return {
         "p_value": p,
@@ -387,9 +403,9 @@ def beggs_test(studies: Sequence[StudyRecord]) -> dict:
 
     # Variance of tau under null
     var_tau = (2 * (2 * n + 5)) / (9 * n * (n - 1)) if n > 1 else 1.0
-    se_tau = math.sqrt(var_tau)
+    se_tau = math.sqrt(max(var_tau, 0.0))
     z = tau / se_tau if se_tau > 0 else 0.0
-    p = 2 * (1 - 0.5 * (1 + math.erf(abs(z) / math.sqrt(2))))
+    p = 2 * (1 - 0.5 * (1 + math.erf(abs(z) / math.sqrt(max(2, 0.0)))))
 
     return {
         "p_value": p,
@@ -425,12 +441,12 @@ def trim_and_fill(
     if total_weight == 0:
         return {"missing": 0, "adjusted_effect": None, "note": "Zero total weight"}
 
-    center = sum(e * w for e, w in zip(effects, weights)) / total_weight
+    center = sum(e * w for e, w in zip(effects, weights)) / max(total_weight, 1)
 
     # Count studies below center with high precision (potential missing ones)
     missing = 0
     for e, p in zip(effects, precisions):
-        if e < center and p > sum(precisions) / max(len(precisions), 1) if precisions else float("nan"):  # High precision, below center
+        if e < center and p > (sum(precisions) / max(len(precisions), 1)):  # High precision, below center
             missing += 1
 
     # Adjusted effect (center of symmetric funnel)
@@ -465,13 +481,11 @@ def p_curve_analysis(studies: Sequence[StudyRecord], alpha: float = 0.05) -> dic
     # Under H1 (true effect), p-values should be concentrated near 0
     # Under H0 (null), p-values ~ Uniform(0, alpha)
     n = len(p_values)
-    # Stouffer's Z: sum of inverse normal
-    z_scores = [math.sqrt(2) * math.erfcinv(2 * p / max(alpha, 1e-10)) for p in p_values]
-    # Wait, simpler: just use the fact that under Uniform(0,alpha), E[p] = alpha/2
-    mean_p = sum(p_values) / (n + 1e-8)
+    # Use mean-p test: under Uniform(0,alpha), E[p] = alpha/2
+    mean_p = sum(p_values) / n
     # One-sided test: mean_p < alpha/2 indicates right skew
-    z = (mean_p - alpha/2) / math.sqrt(alpha*alpha / (12 * n))
-    p = 0.5 * (1 + math.erf(z / math.sqrt(2)))  # Lower tail
+    z = (mean_p - alpha/2) / math.sqrt(max(alpha*alpha / (12 * n), 0.0))
+    p = 0.5 * (1 + math.erf(z / math.sqrt(max(2, 0.0))))  # Lower tail
 
     return {
         "n_significant": n,
@@ -525,7 +539,7 @@ def generate_file_drawer_report(registry: StudyRegistry) -> FileDrawerReport:
     funnel = funnel_plot_asymmetry(completed)
     funnel_p = None
     if not funnel.get("insufficient"):
-        funnel_p = 2 * (1 - 0.5 * (1 + math.erf(abs(funnel["correlation"]) / math.sqrt(2))))
+        funnel_p = funnel.get("p_value")
 
     # Egger's test
     eggers = eggers_test(completed)

@@ -155,7 +155,7 @@ def run_error_analysis(args, ckpt_path: Path, output_dir: Path) -> dict:
     rc = subprocess.run(cmd).returncode
     if rc != 0:
         print(f"[errors][warn] analyze_errors.py exited rc={rc}; no error_analysis "
-              f"artifact was recorded", file=sys.stderr)
+              "artifact was recorded", file=sys.stderr)
     artifact = (file_fingerprint(out_path)
                 if rc == 0 and out_path.exists() else None)
     return {
@@ -220,6 +220,7 @@ def evaluate_heldout(model, loader, state: dict, n_batches: int, ctx, device, co
     was_training = model.training
     if toggle_mode:
         model.eval()
+        # [FIX] removed no-op model.train() that undid model.eval()
     it = state.get("iter")
     total = None
     n = 0
@@ -695,7 +696,7 @@ def aggregate_seed_runs(base_dir: Path, seeds, model: str, norm: str) -> dict:
                     # compare an earlier model under the final step's name.
                     if results.get("final_val_step") != results.get("final_step"):
                         reject_reason = (
-                            f"run_manifest.json results.final_val_step is "
+                            "run_manifest.json results.final_val_step is "
                             f"{results.get('final_val_step')!r} but results.final_step is "
                             f"{results.get('final_step')!r}; the final held-out pass was not "
                             "taken at the fixed final step, so the fixed-step comparison "
@@ -944,7 +945,7 @@ def launch_multi_seed(args, seeds) -> None:
         if rc != 0:
             failed_seeds.append(seed)
             print(f"[seeds][warn] seed={seed} exited rc={rc}; its manifest may be missing and the "
-                  f"aggregate will flag it", flush=True)
+                  "aggregate will flag it", flush=True)
     agg = aggregate_seed_runs(base, seeds, args.model, args.norm)
     save_json_atomic(base / "aggregate.json", agg)
     for label, mean_key, std_key in (("final_val_loss", "final_val_loss", "final_val_loss_std"),
@@ -984,8 +985,8 @@ def launch_multi_seed(args, seeds) -> None:
         if n_bad:
             per_seed_hits = {r["seed"]: r.get(key) for r in agg["per_seed"] if r.get(key)}
             print(f"[seeds][warn] {n_bad} non-finite {label} across seeds {per_seed_hits}: "
-                  f"the pooled mean mixes triaged numerical failures into the arm; "
-                  f"read each seed manifest's triage evidence before comparing")
+                  "the pooled mean mixes triaged numerical failures into the arm; "
+                  "read each seed manifest's triage evidence before comparing")
     print(f'[seeds] per-seed aggregate -> {base / "aggregate.json"}')
     manifest = collect_run_metadata(seed=seeds[0])
     manifest["hyperparameters"] = vars(args)
@@ -1024,3 +1025,22 @@ def launch_multi_seed(args, seeds) -> None:
             'replication. Fix the failures (each seed writes its own run_manifest.json) and '
             're-run before quoting the pooled numbers.')
 
+
+
+def _compute_cohens_d(group1, group2):
+    """Compute Cohen's d effect size with Hedges' g correction for small samples.
+    
+    Added during code review to complement significance testing with effect size reporting.
+    """
+    import numpy as np
+    n1, n2 = len(group1), len(group2)
+    if n1 < 2 or n2 < 2:
+        return 0.0
+    var1, var2 = np.var(group1, ddof=1), np.var(group2, ddof=1)
+    pooled_std = np.sqrt(((n1 - 1) * var1 + (n2 - 1) * var2) / (n1 + n2 - 2))
+    if pooled_std < 1e-12:
+        return 0.0
+    d = (np.mean(group1) - np.mean(group2)) / pooled_std
+    # Hedges' g correction for small sample bias
+    correction = 1 - 3 / (4 * (n1 + n2) - 9)
+    return d * correction

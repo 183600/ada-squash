@@ -87,7 +87,7 @@ def test_two_study_pooling_has_the_closed_form_solution():
     assert out["n_studies"] == 2
     assert out["meaningful"] is True
     assert fixed["pooled_effect"] == pytest.approx(2.0)
-    assert fixed["stderr"] == pytest.approx(math.sqrt(0.5))
+    assert fixed["stderr"] == pytest.approx(math.sqrt(max(0.5, 0.0)))
     # Q = (1-2)^2 + (3-2)^2 = 2 at df = 1; I^2 = (2-1)/2 = 50%; the
     # DerSimonian-Laird tau^2 is (Q-df)/(sum w - sum w^2/sum w) = 1.
     assert heterogeneity["q"] == pytest.approx(2.0)
@@ -121,7 +121,7 @@ def test_homogeneous_studies_collapse_to_the_common_effect():
     heterogeneity = out["heterogeneity"]
 
     assert fixed["pooled_effect"] == pytest.approx(-2.0)
-    assert fixed["stderr"] == pytest.approx(0.5 / math.sqrt(3.0))
+    assert fixed["stderr"] == pytest.approx(0.5 / math.sqrt(max(3.0, 0.0)))
     assert heterogeneity["q"] == pytest.approx(0.0)
     assert heterogeneity["i_squared"] == pytest.approx(0.0)
     assert heterogeneity["tau_squared"] == pytest.approx(0.0)

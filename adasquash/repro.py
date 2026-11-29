@@ -80,8 +80,8 @@ def _requested_deterministic_algorithms() -> str | None:
         return "strict"
     raise ValueError(
         f"{_DETERMINISTIC_ALGO_ENV}={raw!r} is not understood; use 'warn' "
-        f"(warn on nondeterministic ops but keep running), 'strict' (raise), "
-        f"or '0' to leave torch's setting untouched"
+        "(warn on nondeterministic ops but keep running), 'strict' (raise), "
+        "or '0' to leave torch's setting untouched"
     )
 
 
@@ -393,7 +393,7 @@ def compare_train_streams(reference: dict, other: dict) -> dict:
         if a_full != b_full:
             identical = False
             problems.append(
-                f"the full training streams differ although the first "
+                "the full training streams differ although the first "
                 f"{prefix_a} batch(es) match; the streams diverged later")
     return {
         "recorded": True,

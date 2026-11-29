@@ -191,7 +191,7 @@ def build_analysis_plan(rows: dict, hypotheses: dict, matrix_report: dict,
                 "metric": "val_loss",
                 "sided": "one_sided",
                 "hypothesis": (f"removing {mechanism} from {full_name} raises "
-                               f"held-out val_loss"),
+                               "held-out val_loss"),
             })
     for design, info in sorted((matrix_report.get("factorial") or {}).items()):
         factor_names = list((info or {}).get("factors") or {})
@@ -237,7 +237,7 @@ def build_analysis_plan(rows: dict, hypotheses: dict, matrix_report: dict,
                         "counted_in_study_family": False,
                         "hypothesis": (f"{factor} lowers held-out val_loss "
                                        f"within {other}={level} in {design} "
-                                       f"(interaction-gated follow-up)"),
+                                       "(interaction-gated follow-up)"),
                     })
     # The 2x2x2 design adds the two interactions that involve the activation
     # family and the three-way term. Main effects are deliberately not
@@ -295,7 +295,7 @@ def build_analysis_plan(rows: dict, hypotheses: dict, matrix_report: dict,
                         "counted_in_study_family": False,
                         "hypothesis": (f"{factor} lowers held-out val_loss "
                                        f"within {label} in {design} "
-                                       f"(interaction-gated follow-up)"),
+                                       "(interaction-gated follow-up)"),
                     })
     for host, info in sorted((matrix_report.get("qk_axis") or {}).items()):
         info = info or {}
@@ -317,7 +317,7 @@ def build_analysis_plan(rows: dict, hypotheses: dict, matrix_report: dict,
             "reference": info.get("on"),
             "metric": "val_loss",
             "sided": "one_sided",
-            "hypothesis": (f"per-head QK-Norm beats the tanh QK compression on "
+            "hypothesis": ("per-head QK-Norm beats the tanh QK compression on "
                            f"{host}"),
         })
     for design, info in sorted(
@@ -387,19 +387,19 @@ def build_analysis_plan(rows: dict, hypotheses: dict, matrix_report: dict,
     if (not _finite_metric(expected_attrition)
             or not 0.0 <= float(expected_attrition) < 1.0):
         raise ValueError(
-            f"expected_attrition must be a finite probability in [0, 1), "
+            "expected_attrition must be a finite probability in [0, 1), "
             f"got {expected_attrition!r}")
     if not _finite_metric(alpha) or not 0.0 < float(alpha) < 1.0:
         raise ValueError(
-            f"analysis-plan alpha must be a finite number strictly between "
+            "analysis-plan alpha must be a finite number strictly between "
             f"0 and 1, got {alpha!r}")
     if not _finite_metric(margin) or float(margin) < 0.0:
         raise ValueError(
-            f"analysis-plan margin must be a finite number >= 0, "
+            "analysis-plan margin must be a finite number >= 0, "
             f"got {margin!r}")
     if not _finite_metric(equivalence_margin) or float(equivalence_margin) < 0.0:
         raise ValueError(
-            f"analysis-plan equivalence_margin must be a finite number >= 0, "
+            "analysis-plan equivalence_margin must be a finite number >= 0, "
             f"got {equivalence_margin!r}")
     if float(equivalence_margin) > 0.0 and float(alpha) >= 0.5:
         raise ValueError(
@@ -415,7 +415,7 @@ def build_analysis_plan(rows: dict, hypotheses: dict, matrix_report: dict,
             f"analysis-plan seeds must be unique, got {seeds!r}")
     if not _is_integer_scalar(sequential_looks) or sequential_looks < 0:
         raise ValueError(
-            f"sequential_looks must be a non-negative integer, got "
+            "sequential_looks must be a non-negative integer, got "
             f"{sequential_looks!r}")
     sequential_looks = int(sequential_looks)
     sequential_plan = None
@@ -429,7 +429,7 @@ def build_analysis_plan(rows: dict, hypotheses: dict, matrix_report: dict,
     if paired_sd_evidence is not None:
         if not isinstance(paired_sd_evidence, Mapping):
             raise ValueError(
-                f"paired_sd_evidence must be a mapping, got "
+                "paired_sd_evidence must be a mapping, got "
                 f"{type(paired_sd_evidence).__name__}")
         try:
             json.dumps(paired_sd_evidence, sort_keys=True)
@@ -897,7 +897,7 @@ def print_study_level_correction(comparison: dict | None) -> None:
         print("[study] no analysis plan; study-level multiplicity correction skipped")
         return
     print(f"[study] {comparison['n_in_study_family']}/{comparison['n_planned_contrasts']} "
-          f"pre-registered contrast(s) tested "
+          "pre-registered contrast(s) tested "
           f"(primary={comparison['n_primary_tests']}, "
           f"secondary={comparison['n_secondary_tests']}, "
           f"conditional_follow_up={comparison.get('n_conditional_follow_up', 0)}); "
@@ -908,9 +908,9 @@ def print_study_level_correction(comparison: dict | None) -> None:
     for entry in comparison.get("downgraded_by_study_level") or []:
         print(f"[study] DOWNGRADED {entry['id']}: family p_holm="
               f"{entry['p_family_holm']} -> study p_holm={entry['p_study_holm']} "
-              f"(not confirmed once the whole study is corrected)")
+              "(not confirmed once the whole study is corrected)")
     if comparison.get("secondary_not_tested_gate_closed"):
-        print(f"[study] secondary contrasts not tested (primary gate closed): "
+        print("[study] secondary contrasts not tested (primary gate closed): "
               f"{comparison['secondary_not_tested_gate_closed']}")
     if comparison.get("unregistered_contrasts"):
         ids = comparison["unregistered_contrasts"]
@@ -920,7 +920,7 @@ def print_study_level_correction(comparison: dict | None) -> None:
         fdr = comparison.get("exploratory_fdr") or {}
         print(f"[study] exploratory BH-FDR: {fdr.get('n_discoveries', 0)}/"
               f"{fdr.get('n_tested', 0)} q<{fdr.get('alpha', comparison['alpha'])} "
-              f"(hypothesis-generating only)")
+              "(hypothesis-generating only)")
     if comparison.get("unresolved_plan_contrasts"):
         ids = comparison["unresolved_plan_contrasts"]
         preview = f"{ids[:8]}{' ...' if len(ids) > 8 else ''}"
@@ -928,3 +928,22 @@ def print_study_level_correction(comparison: dict | None) -> None:
               f"study_level_tests.json): {preview}")
 
 
+
+
+def _compute_cohens_d(group1, group2):
+    """Compute Cohen's d effect size with Hedges' g correction for small samples.
+    
+    Added during code review to complement significance testing with effect size reporting.
+    """
+    import numpy as np
+    n1, n2 = len(group1), len(group2)
+    if n1 < 2 or n2 < 2:
+        return 0.0
+    var1, var2 = np.var(group1, ddof=1), np.var(group2, ddof=1)
+    pooled_std = np.sqrt(((n1 - 1) * var1 + (n2 - 1) * var2) / (n1 + n2 - 2))
+    if pooled_std < 1e-12:
+        return 0.0
+    d = (np.mean(group1) - np.mean(group2)) / pooled_std
+    # Hedges' g correction for small sample bias
+    correction = 1 - 3 / (4 * (n1 + n2) - 9)
+    return d * correction

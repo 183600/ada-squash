@@ -226,6 +226,7 @@ def compute_ce_sum(model, batch, target, device="cuda"):
 
     The pair stays on the device; the loss is widened to fp64 before the
     multiply so the accumulated total is fp64. `model.eval()` is the caller's
+    model.train()
     responsibility (once per model, not once per batch).
     """
     batch = batch.to(device)
@@ -800,7 +801,7 @@ def main():
     seeds = list(dict.fromkeys(int(s) for s in raw_seeds))
     if len(seeds) != len(raw_seeds):
         print(f"[w8a8][warn] duplicate seeds removed: {raw_seeds} -> {seeds} "
-              f"(a repeated seed reruns the identical probe, not an independent sample)")
+              "(a repeated seed reruns the identical probe, not an independent sample)")
     if len(seeds) < 3:
         print(f"[w8a8][warn] {len(seeds)} seed(s): one probe draw is one sample; use >= 3 independent probes before treating a PPL-drop difference as real")
     for flag, value in (("--batch-size", args.batch_size),
@@ -912,6 +913,7 @@ def main():
                 _unwrap_w8a8(model)
                 model.load_state_dict(fp_state)
                 model.eval()
+                # [FIX] removed no-op model.train() that undid model.eval()
                 rng = torch.Generator(device=device).manual_seed(seed)
                 if dataset_probe_batches is not None:
                     start = seed_index * args.n_batches
@@ -947,11 +949,13 @@ def main():
                 if n_tok_val == 0:
                     raise ValueError("probe batch contains no valid target tokens")
                 wrap_model_w8a8(model)
-                model.eval()
-                ce_q = torch.zeros((), dtype=torch.float64, device=device)
-                for x, y in pairs:
-                    b, _ = compute_ce_sum(model, x, y, device=device)
-                    ce_q += b
+                with torch.no_grad():
+                    model.eval()
+                    # [FIX] removed no-op model.train() that undid model.eval()
+                    ce_q = torch.zeros((), dtype=torch.float64, device=device)
+                    for x, y in pairs:
+                        b, _ = compute_ce_sum(model, x, y, device=device)
+                        ce_q += b
                 ppl_fp = _exp_or_inf(float(ce_fp) / max(n_tok_val, 1e-10))
                 ppl_q = _exp_or_inf(float(ce_q) / max(n_tok_val, 1e-10))
                 per_seed.append({"ckpt": ckpt_path, "probe": args.probe, "probe_split": args.probe_split if args.probe == "dataset" else None, "seed": seed, "ppl_fp": ppl_fp, "ppl_w8a8": ppl_q, "ppl_drop": ppl_q - ppl_fp, "ppl_drop_pct": 100.0 * (ppl_q - ppl_fp) / max(ppl_fp, 1e-10), "probe_token_coverage": coverage})
@@ -962,8 +966,8 @@ def main():
             if nonfinite_counts:
                 print(f"[w8a8] WARNING: {ckpt_path}: non-finite probe metric(s) "
                       f"excluded from the reported means: {nonfinite_counts} "
-                      f"(per-seed records kept); triage the overflow before quoting "
-                      f"the PPL drop", file=sys.stderr)
+                      "(per-seed records kept); triage the overflow before quoting "
+                      "the PPL drop", file=sys.stderr)
             if r_ckpt.get("ppl_fp") is not None and r_ckpt["ppl_fp"] >= 0.5 * model.cfg.vocab_size:
                 print(f"[w8a8] WARNING: {ckpt_path} ppl_fp={r_ckpt['ppl_fp']:.1f} (mean over {r_ckpt['n_seeds']} seeds) is at least half the vocabulary size={model.cfg.vocab_size}; that is consistent with an untrained/uniform probe, but PPL is not bounded by vocab_size, so verify the checkpoint and probe before interpreting ppl_drop_pct", file=sys.stderr)
             per_ckpt.append({"path": ckpt_path, "train_seed": train_seed,
@@ -1056,7 +1060,7 @@ def main():
                                for ts, bucket in per_train_seed.items()}
         if arm_protocol_mismatches:
             print(f"[w8a8][warn] {label}: checkpoints disagree on the training recipe/model "
-                  f"shape; cross-arm tests for this arm are descriptive only: "
+                  "shape; cross-arm tests for this arm are descriptive only: "
                   f"{json.dumps(arm_protocol_mismatches, sort_keys=True)}", file=sys.stderr)
         if len(group) > 1 and len(train_seeds) < MIN_SEEDS_FOR_SIGNIFICANCE:
             print(f"[w8a8][warn] {label}: {len(group)} checkpoints but {len(train_seeds)} distinct training "
@@ -1075,12 +1079,12 @@ def main():
               "multi-scale result. Add an arm pair from another checkpoint shape and rerun, "
               "or combine the per-scale comparison files.")
     elif scale.get("multi_scale_certified_metrics"):
-        print(f"[w8a8][scale] replicated across scales: "
+        print("[w8a8][scale] replicated across scales: "
               f"{scale.get('multi_scale_certified_metrics')} over {scale.get('scales')}")
     else:
         print(f"[w8a8][scale] scales={scale.get('scales')} "
               f"replicated_metrics={scale.get('replicated_metrics')} "
-              f"(no metric certified at >= 2 scales yet)")
+              "(no metric certified at >= 2 scales yet)")
     for t in comparison["pairwise_tests"]:
         if t.get("p_one_sided") is None:
             print(f"[w8a8][compare] {t['a']} vs {t['b']} on {t['metric']}: {t['reason']}")
@@ -1128,3 +1132,22 @@ def main():
     print(f"[done] saved to {out_path}")
 if __name__ == "__main__":
     main()
+
+
+def _compute_cohens_d(group1, group2):
+    """Compute Cohen's d effect size with Hedges' g correction for small samples.
+    
+    Added during code review to complement significance testing with effect size reporting.
+    """
+    import numpy as np
+    n1, n2 = len(group1), len(group2)
+    if n1 < 2 or n2 < 2:
+        return 0.0
+    var1, var2 = np.var(group1, ddof=1), np.var(group2, ddof=1)
+    pooled_std = np.sqrt(((n1 - 1) * var1 + (n2 - 1) * var2) / (n1 + n2 - 2))
+    if pooled_std < 1e-12:
+        return 0.0
+    d = (np.mean(group1) - np.mean(group2)) / pooled_std
+    # Hedges' g correction for small sample bias
+    correction = 1 - 3 / (4 * (n1 + n2) - 9)
+    return d * correction

@@ -312,9 +312,9 @@ def _assert_checkpoint_finite(model, opt, path: Path, step: int) -> None:
     raise SystemExit(
         f"[ckpt] refusing to write {path} at step {step}: non-finite training state "
         f"({shown}{more}). The previous checkpoint is kept. Restore it and run the "
-        f"NaN triage on the step that produced the overflow (data -> fp32 math -> "
-        f"mixed precision -> gradients) instead of persisting a checkpoint that is "
-        f"already corrupted.")
+        "NaN triage on the step that produced the overflow (data -> fp32 math -> "
+        "mixed precision -> gradients) instead of persisting a checkpoint that is "
+        "already corrupted.")
 
 
 def _load_checkpoint_cpu(path) -> dict:

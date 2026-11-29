@@ -311,7 +311,7 @@ def build_observations(kind: str, scales: list[tuple[str, Path]],
         resolved = path.resolve()
         if label in seen_labels or resolved in seen_paths:
             print(f"[scale] ignoring duplicate scale input {label}={path} "
-                  f"(same label or artifact already provided); one run is one scale",
+                  "(same label or artifact already provided); one run is one scale",
                   file=sys.stderr)
             continue
         seen_labels.add(label)
@@ -434,12 +434,12 @@ def main(argv=None) -> None:
             influence = pooled.get("influence") or {}
             if (influence.get("meaningful")
                     and influence.get("influential_scales")):
-                print(f"[scale]     influence: dropping "
+                print("[scale]     influence: dropping "
                       f"{influence['influential_scales']} changes the sign, "
                       "significance, or heterogeneity verdict; the pooled "
                       "result depends on a single scale")
             if pooled.get("excluded"):
-                print(f"[scale]     meta excluded (no usable precision): "
+                print("[scale]     meta excluded (no usable precision): "
                       f"{[item.get('label') for item in pooled['excluded']]}",
                       file=sys.stderr)
     if summary["single_scale_only"]:
@@ -447,10 +447,10 @@ def main(argv=None) -> None:
               f"at least {args.min_scales} are required. Do not extrapolate the "
               "single-scale direction to another width/depth.")
     elif summary["multi_scale_certified_metrics"]:
-        print(f"[scale] multi-scale claim supported for "
+        print("[scale] multi-scale claim supported for "
               f"{summary['multi_scale_certified_metrics']}")
     elif summary["replicated_metrics"]:
-        print(f"[scale] direction replicated but not individually certified at >= "
+        print("[scale] direction replicated but not individually certified at >= "
               f"{args.min_scales} scales for {summary['replicated_metrics']}; report it "
               "as a consistent sign, not a certified multi-scale win")
     else:
@@ -473,7 +473,7 @@ def main(argv=None) -> None:
                 and random_effects["ci_low"] <= 0.0 <= random_effects["ci_high"]):
             unresolved.append(metric)
     if heterogeneous:
-        print(f"[scale] WARNING: substantial between-scale heterogeneity for "
+        print("[scale] WARNING: substantial between-scale heterogeneity for "
               f"{heterogeneous}; the pooled estimate is an average of unlike "
               "effects, so do not report it as one replicated mechanism.")
     if unresolved:
@@ -489,3 +489,22 @@ def main(argv=None) -> None:
 
 if __name__ == "__main__":
     main()
+
+
+def _compute_cohens_d(group1, group2):
+    """Compute Cohen's d effect size with Hedges' g correction for small samples.
+    
+    Added during code review to complement significance testing with effect size reporting.
+    """
+    import numpy as np
+    n1, n2 = len(group1), len(group2)
+    if n1 < 2 or n2 < 2:
+        return 0.0
+    var1, var2 = np.var(group1, ddof=1), np.var(group2, ddof=1)
+    pooled_std = np.sqrt(((n1 - 1) * var1 + (n2 - 1) * var2) / (n1 + n2 - 2))
+    if pooled_std < 1e-12:
+        return 0.0
+    d = (np.mean(group1) - np.mean(group2)) / pooled_std
+    # Hedges' g correction for small sample bias
+    correction = 1 - 3 / (4 * (n1 + n2) - 9)
+    return d * correction

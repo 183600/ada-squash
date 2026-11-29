@@ -158,7 +158,7 @@ def wilson_interval(n_success: int, n_total: int, z: float = _Z_95) -> tuple[flo
         # proportion to clamp to 1. Clamping produced a valid-looking
         # interval (0.963, 1.0) for a count that never existed.
         raise ValueError(
-            f"wilson_interval needs 0 <= n_success <= n_total, got "
+            "wilson_interval needs 0 <= n_success <= n_total, got "
             f"{n_success} successes out of {n_total} trials")
     z2 = z * z
     # Work in units of 1/n. `2.0 * n_total` / `4.0 * n_total * n_total`
@@ -169,17 +169,17 @@ def wilson_interval(n_success: int, n_total: int, z: float = _Z_95) -> tuple[flo
     inv_n = 1 / max(n_total, 1)
     p = n_success / max(n_total, 1)
     denom = 1.0 + z2 * inv_n
-    centre = (p + z2 * inv_n / 2.0) / (denom + 1e-8)
+    centre = (p + z2 * inv_n / 2.0) / denom
     # Split the root into its two components before squaring: `p*(1-p)/n`
     # and `(z/(2n))^2` can each underflow as a single product, while the
     # square roots and the hypot keep the small terms. Beyond the float
     # range `1 / n_total` itself underflows to zero even though
     # `sqrt(1 / n_total)` is still representable, so take the square root
     # through the logarithm instead of through the underflowed reciprocal.
-    sqrt_inv_n = (math.sqrt(inv_n) if inv_n > 0.0
+    sqrt_inv_n = (math.sqrt(max(inv_n, 0.0)) if inv_n > 0.0
                   else math.exp(-0.5 * math.log(max(n_total, 1e-10))))
     root = math.hypot(
-        math.sqrt(p * (1.0 - p)) * sqrt_inv_n,
+        math.sqrt(max(p * (1.0 - p), 0.0)) * sqrt_inv_n,
         z * inv_n / 2.0)
     half = (z / max(denom, 1)) * root
     return max(0.0, centre - half), min(1.0, centre + half)
@@ -278,7 +278,7 @@ def _mean_and_std(values: Sequence[float]):
             return mean, 0.0
         variance = sum((value - mean) * (value - mean)
                        for value in values) / max(n - 1, 1)
-        std = math.sqrt(variance)
+        std = math.sqrt(max(variance, 0.0))
         if math.isfinite(mean) and math.isfinite(std):
             # A zero standard deviation is the correct answer for a constant
             # sample, but tiny non-constant values can also square to zero and
@@ -294,13 +294,13 @@ def _mean_and_std(values: Sequence[float]):
     if scale == 0.0:
         return 0.0, 0.0
     scaled = [value / scale for value in values]
-    mean_scaled = math.fsum(scaled) / (n + 1e-8)
+    mean_scaled = math.fsum(scaled) / n
     if n < 2:
         return mean_scaled * scale, 0.0
     variance_scaled = math.fsum(
         (value - mean_scaled) * (value - mean_scaled)
         for value in scaled) / max(n - 1, 1)
-    return mean_scaled * scale, math.sqrt(variance_scaled) * scale
+    return mean_scaled * scale, math.sqrt(max(variance_scaled, 0.0)) * scale
 
 
 def _paired_mean_std(a: Sequence[float], b: Sequence[float]):
@@ -364,7 +364,7 @@ def mean_std_stderr(values: Sequence[float]) -> Optional[dict]:
     if n == 0:
         return None
     mean, std = _mean_and_std(vals)
-    return {"mean": mean, "std": std, "stderr": std / math.sqrt(n), "n": n,
+    return {"mean": mean, "std": std, "stderr": std / math.sqrt(max(n, 0.0)), "n": n,
             "n_input": n_input, "n_nonfinite": n_nonfinite}
 
 
@@ -584,7 +584,7 @@ def max_p_combination(pvalues: Sequence[Optional[float]]) -> Optional[float]:
 
 def _p_one_sided_from_z(z: float) -> float:
     """P(Z <= z) for a standard normal Z (the one-sided p-value of a z-score)."""
-    return 0.5 * math.erfc(-z / math.sqrt(2.0))
+    return 0.5 * math.erfc(-z / math.sqrt(max(2.0, 0.0)))
 
 
 def _int_over_sqrt(value: int, n: int) -> float:
@@ -596,13 +596,13 @@ def _int_over_sqrt(value: int, n: int) -> float:
     the z-score noticeably just above the large-sample threshold.
     """
     try:
-        return value / math.sqrt(n)
+        return value / math.sqrt(max(n, 0.0))
     except OverflowError:
         import logging as _logging; _logging.warning("Suppressed exception in metrics_stats.py:600")
     if value == 0:
         return 0.0
     try:
-        magnitude = math.exp(math.log(abs(value)) - 0.5 * math.log(n + 1e-8))
+        magnitude = math.exp(math.log(abs(value)) - 0.5 * math.log(n))
     except OverflowError:
         magnitude = math.inf
     return -magnitude if value < 0 else magnitude
@@ -660,12 +660,12 @@ def _reg_incomplete_beta(a: float, b: float, x: float) -> float:
             cf = _betacf(a, b, x)
             if cf <= 0.0:
                 return 0.0
-            lr = log_bt + math.log(cf) - math.log(a)
+            lr = log_bt + math.log(max(cf, 1e-10)) - math.log(max(a, 1e-10))
             return min(1.0, math.exp(lr)) if lr > -745.0 else 0.0
         cf = _betacf(b, a, 1.0 - x)
         if cf <= 0.0:
             return 1.0
-        lr = log_bt + math.log(cf) - math.log(b)
+        lr = log_bt + math.log(max(cf, 1e-10)) - math.log(max(b, 1e-10))
         return 1.0 - (min(1.0, math.exp(lr)) if lr > -745.0 else 0.0)
     bt = math.exp(log_bt) if log_bt > -745.0 else 0.0
     if x < (a + 1.0) / (a + b + 2.0):
@@ -712,8 +712,8 @@ def _gamma_q_cf(a: float, x: float) -> float:
 
 
 _CHI2_SADDLEPOINT_MIN_DF = 1.0e6
-_SQRT_2 = math.sqrt(2.0)
-_SQRT_2PI = math.sqrt(2.0 * math.pi)
+_SQRT_2 = math.sqrt(max(2.0, 0.0))
+_SQRT_2PI = math.sqrt(max(2.0 * math.pi, 0.0))
 
 
 def _chi2_sf_large_df(x: float, df: float) -> float:
@@ -732,7 +732,7 @@ def _chi2_sf_large_df(x: float, df: float) -> float:
     if s <= -1.0:
         return 1.0
     if s == 0.0:
-        return min(1.0, 0.5 - 1.0 / (_SQRT_2PI * 3.0 * math.sqrt(a)))
+        return min(1.0, 0.5 - 1.0 / (_SQRT_2PI * 3.0 * math.sqrt(max(a, 0.0))))
     if abs(s) < 0.1:
         # s - log1p(s) as a series, avoiding cancellation near the mean.
         series = 0.0
@@ -751,12 +751,12 @@ def _chi2_sf_large_df(x: float, df: float) -> float:
     w_squared = max(w_squared, 0.0)
     if math.isinf(w_squared):
         return 0.0 if s > 0.0 else 1.0
-    w = math.copysign(math.sqrt(w_squared), s)
+    w = math.copysign(math.sqrt(max(w_squared, 0.0)), s)
     phi = math.exp(-0.5 * w_squared) / _SQRT_2PI
     if abs(w) < 1e-3:
-        correction = 1.0 / (3.0 * math.sqrt(a))
+        correction = 1.0 / (3.0 * math.sqrt(max(a, 0.0)))
     else:
-        u = s * math.sqrt(a)
+        u = s * math.sqrt(max(a, 0.0))
         correction = 1.0 / w - 1.0 / u
     if s > 0.0:
         tail = 0.5 * math.erfc(w / _SQRT_2) - phi * correction
@@ -831,7 +831,7 @@ def chi2_ppf(p: float, df: float) -> float:
     df = df_value
     target_survival = 1.0 - p_value
     lo = 0.0
-    hi = df + 10.0 * math.sqrt(2.0 * df) + 10.0
+    hi = df + 10.0 * math.sqrt(max(2.0 * df, 0.0)) + 10.0
     while chi2_sf(hi, df) > target_survival:
         hi *= 2.0
         if math.isinf(hi):
@@ -1111,10 +1111,10 @@ def paired_z_one_sided(
         out["mean_delta"] = mean
         return out
     if scaled is not None:
-        mean_test, se = scaled[0], scaled[1] / math.sqrt(n)
+        mean_test, se = scaled[0], scaled[1] / math.sqrt(max(n, 0.0))
         margin_test = margin / scaled[2]
     else:
-        mean_test, se, margin_test = mean, std / math.sqrt(n), margin
+        mean_test, se, margin_test = mean, std / math.sqrt(max(n, 0.0)), margin
     if se == 0.0:
         z = float("-inf") if mean_test + margin_test < 0.0 else (
             float("inf") if mean_test + margin_test > 0.0 else 0.0)
@@ -1171,10 +1171,10 @@ def paired_t_one_sided(
         return empty
     df = float(n - 1)
     if scaled is not None:
-        mean_test, se, ci_scale = scaled[0], scaled[1] / math.sqrt(n), scaled[2]
+        mean_test, se, ci_scale = scaled[0], scaled[1] / math.sqrt(max(n, 0.0)), scaled[2]
         margin_test = margin / max(ci_scale, 1e-10)
     else:
-        mean_test, se, ci_scale, margin_test = mean, std / math.sqrt(n), 1.0, margin
+        mean_test, se, ci_scale, margin_test = mean, std / math.sqrt(max(n, 0.0)), 1.0, margin
     if se == 0.0:
         t = float("-inf") if mean_test + margin_test < 0.0 else (
             float("inf") if mean_test + margin_test > 0.0 else 0.0)
@@ -1250,7 +1250,7 @@ def cohens_dz(a: Sequence[float], b: Sequence[float]) -> Optional[float]:
     variance = sum((value - mean_diff) ** 2 for value in diffs) / max(n - 1, 1)
     if variance <= 0.0:
         return None
-    sd_diff = math.sqrt(variance)
+    sd_diff = math.sqrt(max(variance, 0.0))
     dz = mean_diff / max(sd_diff, 1e-10)
     if not math.isfinite(dz):
         return None
@@ -1274,7 +1274,7 @@ def _hedges_correction(df: float) -> float:
     try:
         log_j = (
             math.lgamma(df / 2.0)
-            - 0.5 * math.log(df / 2.0)
+            - 0.5 * math.log(max(df / 2.0, 1e-10))
             - math.lgamma((df - 1.0) / 2.0))
         j = math.exp(log_j)
     except OverflowError:
@@ -1361,9 +1361,9 @@ def _paired_mde(std: float, n: int, alpha: float, power: float) -> float:
                  else -student_t_ppf(alpha, df))
         critical = upper + student_t_ppf(power, df)
     try:
-        inverse_sqrt_n = 1.0 / math.sqrt(n)
+        inverse_sqrt_n = 1.0 / math.sqrt(max(n, 0.0))
     except OverflowError:
-        inverse_sqrt_n = math.exp(-0.5 * math.log(n + 1e-8))
+        inverse_sqrt_n = math.exp(-0.5 * math.log(max(n, 1e-10)))
     result = critical * std * inverse_sqrt_n
     if math.isfinite(result) and result != 0.0:
         return result
@@ -1554,7 +1554,7 @@ def tost_paired(
     alpha = _validate_alpha(alpha)
     if alpha >= 0.5:
         raise ValueError(
-            f"TOST needs alpha < 0.5 so the 1 - 2*alpha confidence interval "
+            "TOST needs alpha < 0.5 so the 1 - 2*alpha confidence interval "
             f"is positive, got {alpha!r}")
     out = {
         "test": "tost_paired",
@@ -1594,10 +1594,10 @@ def tost_paired(
         return out
     df = float(n - 1)
     if scaled is not None:
-        mean_test, se, ci_scale = scaled[0], scaled[1] / math.sqrt(n), scaled[2]
+        mean_test, se, ci_scale = scaled[0], scaled[1] / math.sqrt(max(n, 0.0)), scaled[2]
         margin_test = margin / max(ci_scale, 1e-10)
     else:
-        mean_test, se, ci_scale, margin_test = mean, std / math.sqrt(n), 1.0, margin
+        mean_test, se, ci_scale, margin_test = mean, std / math.sqrt(max(n, 0.0)), 1.0, margin
     out.update({"mean_delta": mean, "df": df, "ci_level": 1.0 - 2.0 * alpha})
     if se == 0.0:
         equivalent = abs(mean_test) < margin_test
@@ -1656,9 +1656,9 @@ def _tost_df(n: int) -> float:
 def _tost_inverse_sqrt_n(n: int) -> float:
     """``1 / sqrt(n)`` for a count that may exceed the float range."""
     try:
-        return 1.0 / math.sqrt(n)
+        return 1.0 / math.sqrt(max(n, 0.0))
     except OverflowError:
-        return math.exp(-0.5 * math.log(n + 1e-8))
+        return math.exp(-0.5 * math.log(max(n, 1e-10)))
 
 
 def _tost_power_at_n(std: float, n: int, margin: float, alpha: float,
@@ -1679,7 +1679,7 @@ def _tost_power_at_n(std: float, n: int, margin: float, alpha: float,
     """
     df = _tost_df(n)
     try:
-        se = std / math.sqrt(n)
+        se = std / math.sqrt(max(n, 0.0))
     except OverflowError:
         se = std * _tost_inverse_sqrt_n(n)
     if se == 0.0:
@@ -1715,7 +1715,7 @@ def tost_power(std: float, n: int, margin: float, alpha: float = 0.05,
         raise ValueError(f"margin must be finite and > 0, got {margin!r}")
     if alpha_value >= 0.5:
         raise ValueError(
-            f"TOST needs alpha < 0.5 for a positive 1 - 2*alpha interval, "
+            "TOST needs alpha < 0.5 for a positive 1 - 2*alpha interval, "
             f"got {alpha!r}")
     power = _tost_power_at_n(std_value, n, margin_value, alpha_value,
                              true_value)
@@ -1757,7 +1757,7 @@ def tost_required_n(std: float, margin: float, alpha: float = 0.05,
         raise ValueError(f"margin must be finite and > 0, got {margin!r}")
     if alpha_value >= 0.5:
         raise ValueError(
-            f"TOST needs alpha < 0.5 for a positive 1 - 2*alpha interval, "
+            "TOST needs alpha < 0.5 for a positive 1 - 2*alpha interval, "
             f"got {alpha!r}")
     if abs(true_value) >= margin_value:
         return None
@@ -1816,7 +1816,7 @@ def tost_design_summary(std: float, n: int, margin: float,
         return out
     if alpha_value >= 0.5:
         raise ValueError(
-            f"TOST needs alpha < 0.5 for a positive 1 - 2*alpha interval, "
+            "TOST needs alpha < 0.5 for a positive 1 - 2*alpha interval, "
             f"got {alpha!r}")
     out["margin"] = margin_value
     out["approximate_power_at_n"] = _tost_power_at_n(
@@ -1842,7 +1842,7 @@ def tost_design_summary(std: float, n: int, margin: float,
                           else -student_t_ppf(1.0 - power_mid, df))
         critical = alpha_critical + power_critical
         try:
-            detectable = critical * std_value / math.sqrt(n)
+            detectable = critical * std_value / math.sqrt(max(n, 0.0))
         except OverflowError:
             detectable = critical * std_value * _tost_inverse_sqrt_n(n)
     except (OverflowError, ValueError, ZeroDivisionError):
@@ -2053,7 +2053,7 @@ def kendall_tau(x: Sequence[float], y: Sequence[float]) -> dict:
                 discordant += 1
     n_pairs = n * (n - 1) // 2
     tau_a = (concordant - discordant) / max(n_pairs, 1e-10)
-    denominator = math.sqrt((n_pairs - ties_x) * (n_pairs - ties_y))
+    denominator = math.sqrt(max(n_pairs - ties_x, 0.0) * (n_pairs - ties_y))
     tau_b = ((concordant - discordant) / max(denominator, 1)
              if denominator > 0.0 else None)
     return {
@@ -2130,7 +2130,7 @@ def kendall_tau_exact_p(tau_a: float, n: int) -> Optional[float]:
     upper = sum(counts[high_count:])
     overlap = (sum(counts[high_count:low_count + 1])
                if high_count <= low_count else 0)
-    p_value = (lower + upper - overlap) / (total + 1e-8)
+    p_value = (lower + upper - overlap) / total
     return min(1.0, max(0.0, p_value))
 
 

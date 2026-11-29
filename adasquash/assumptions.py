@@ -116,7 +116,7 @@ def _shapiro_wilk_statistic(data: Sequence[float]) -> tuple[float, float]:
 
     # Coefficients approximation (Royston 1992)
     # For simplicity, use a basic approximation
-    # W = (sum(a_i * x_i))^2 / sum((x_i - mean)^2)
+    # W = (sum(a_i * x_i))^2 / max(sum((x_i - mean), 1e-12)^2)
     # We approximate a_i using expected normal order statistics
 
     # Simple approximation: use correlation with normal scores
@@ -130,7 +130,7 @@ def _shapiro_wilk_statistic(data: Sequence[float]) -> tuple[float, float]:
     if var_x == 0 or var_ns == 0:
         return 1.0, 1.0
 
-    r = cov / math.sqrt(var_x * var_ns)
+    r = cov / math.sqrt(max(var_x * var_ns, 0.0))
     W = r * r  # Approximation
 
     # Approximate p-value (Royston 1992 transformation)
@@ -141,13 +141,13 @@ def _shapiro_wilk_statistic(data: Sequence[float]) -> tuple[float, float]:
 
     # Very rough p-value approximation for diagnostic purposes
     # In practice, use scipy.stats.shapiro
-    log_w = math.log(1.0 - W)
+    log_w = math.log(max(1.0 - W, 1e-15))
     # n >= 3 guaranteed by early return; no epsilon needed for log(n)
     _ln = math.log(n)
     mu = -1.5861 - 0.31082 * _ln - 0.083751 * _ln ** 2 + 0.0038915 * _ln ** 3
     sigma = math.exp(-0.4803 - 0.082676 * _ln + 0.0030302 * _ln ** 2)
     z = (log_w - mu) / sigma
-    p = 2 * (1 - 0.5 * (1 + math.erf(abs(z) / math.sqrt(2))))
+    p = 2 * (1 - 0.5 * (1 + math.erf(abs(z) / math.sqrt(max(2, 0.0)))))
 
     return W, max(0.0, min(1.0, p))
 
@@ -157,14 +157,15 @@ def _approx_normal_ppf(p: float) -> float:
     # Abramowitz & Stegun approximation
     if p <= 0 or p >= 1:
         return float("inf") if p >= 1 else float("-inf")
-    # Symmetric
+    # Symmetric: ppf(p) = -ppf(1-p); inner call returns negative for 1-p < 0.5
     if p > 0.5:
         return -_approx_normal_ppf(1 - p)
-    # Rational approximation for p < 0.5
-    t = math.sqrt(-2 * math.log(p))
+    # Rational approximation for p < 0.5 (A&S 26.2.23: Q(x)=p → ppf(p)=-x)
+    t = math.sqrt(max(-2.0 * math.log(p), 0.0))
     c0, c1, c2 = 2.515517, 0.802853, 0.010328
     d1, d2, d3 = 1.432788, 0.189269, 0.001308
-    return t - (c0 + c1 * t + c2 * t * t) / (1 + d1 * t + d2 * t * t + d3 * t * t * t)
+    x = t - (c0 + c1 * t + c2 * t * t) / (1 + d1 * t + d2 * t * t + d3 * t * t * t)
+    return -x
 
 
 def _dagostino_pearson(data: Sequence[float]) -> tuple[float, float]:
@@ -189,17 +190,17 @@ def _dagostino_pearson(data: Sequence[float]) -> tuple[float, float]:
     # Transform to normal (D'Agostino 1970)
     # Skewness transform
     beta1 = 3.0 * (n + 1) * (n + 3) / ((n - 2) * (n + 5) * (n + 7) * (n + 9))
-    W2 = math.sqrt(2.0 * beta1) - 1.0
-    delta = 1.0 / math.sqrt(math.log(W2 + 1e-8)) if W2 > 1 else 1.0
-    y = g1 * math.sqrt((n + 1) * (n + 3) / (6.0 * (n - 2)))
-    z1 = delta * math.log(y + math.sqrt(y * y + 1.0))
+    W2 = math.sqrt(max(2.0 * beta1, 0.0)) - 1.0
+    delta = 1.0 / math.sqrt(max(math.log(W2 + 1e-8), 0.0)) if W2 > 1 else 1.0
+    y = g1 * math.sqrt(max((n + 1, 0.0)) * (n + 3) / (6.0 * (n - 2)))
+    z1 = delta * math.log(y + math.sqrt(max(y * y + 1.0, 0.0)))
 
     # Kurtosis transform
     E_g2 = -6.0 / (n + 1)
     var_g2 = 24.0 * n * (n - 2) * (n - 3) / ((n + 1) ** 2 * (n + 3) * (n + 5))
     a = 6.0 + 8.0 / var_g2 * (2.0 * var_g2 + 6.0 / (n + 1) * (n - 2) / max(n - 3, 1))
     # Anscombe-Glynn (1983) transform: coefficient is 1 - 2/(9a), not 1 - 2/a.
-    # z2 = ((1 - 2/(9a)) * cbrt(1 + (g2-E_g2)/sqrt(var_g2)*sqrt(2/(a-4))) - 1) / sqrt(2/(9a))
+    # z2 = ((1 - 2/(9a)) * cbrt(1 + (g2-E_g2)/sqrt(var_g2)*sqrt(2 / max(a - 4, 1e-12))) - 1) / sqrt(2/(9a))
     # Three corrections vs. the original buggy implementation:
     #   (1) Denominator: divide by sqrt(2/(9a)), not multiply by
     #       sqrt(a)*sqrt(2/(9a)).  The wrong multiplier shrinks |z2|
@@ -208,12 +209,12 @@ def _dagostino_pearson(data: Sequence[float]) -> tuple[float, float]:
     #       negative bases (platykurtic data: g2/sqrt(var_g2) < -1).
     #       Use sign(base) * |base|^(1/3) to stay in the reals.
     #   (3) Centre g2 on its expectation E_g2 and scale by the
-    #       Anscombe-Glynn denominator factor sqrt(2/(a-4)). Without this
+    #       Anscombe-Glynn denominator factor sqrt(2 / max(a - 4, 1e-12)). Without this
     #       K2 is badly inflated and normal data is rejected far above the
     #       nominal level.
-    _ag_base = 1.0 + (g2 - E_g2) / math.sqrt(var_g2) * math.sqrt(2.0 / max(a - 4.0, 1e-10))
+    _ag_base = 1.0 + (g2 - E_g2) / math.sqrt(max(var_g2, 0.0)) * math.sqrt(2.0 / max(a - 4.0, 1e-10))
     _ag_cbrt = math.copysign(abs(_ag_base) ** (1.0 / 3.0), _ag_base)
-    z2 = ((1.0 - 2.0 / (9.0 * a)) * _ag_cbrt - 1.0) / math.sqrt(2.0 / (9.0 * a))
+    z2 = ((1.0 - 2.0 / (9.0 * a)) * _ag_cbrt - 1.0) / math.sqrt(max(2.0 / (9.0 * a), 0.0))
 
     # Chi-squared combination
     K2 = z1 * z1 + z2 * z2
@@ -377,7 +378,7 @@ def check_variance_homogeneity(
     try:
         # Use the fact that for large df2, F * df1 ~ chi^2(df1)
         # Survival function for chi-squared with even df:
-        # P(X > x) = exp(-x/2) * sum_{k=0}^{df/2-1} (x/2)^k / k!
+        # P(X > x) = exp(-x/2) * sum_{k=0}^{df/ max(2 - 1, 1)} (x/2)^k / k!
         if df_within > 30 and df_between >= 2 and df_between % 2 == 0:
             chi2 = F * df_between
             half_chi2 = chi2 / 2.0
@@ -431,8 +432,8 @@ def check_independence(
         )
 
     # Simple autocorrelation at lags 1..max_lag
-    mean = sum(ordered_observations) / (n + 1e-8)
-    c0 = sum((x - mean) ** 2 for x in ordered_observations) / (n + 1e-8)
+    mean = sum(ordered_observations) / n
+    c0 = sum((x - mean) ** 2 for x in ordered_observations) / n
 
     if c0 == 0:
         return AssumptionCheck(
@@ -451,9 +452,9 @@ def check_independence(
         acf = cov / max(c0, 1e-10)
 
         # Standard error of ACF under white noise
-        se = 1.0 / math.sqrt(n - lag)
+        se = 1.0 / math.sqrt(max(n - lag, 0.0))
         z = acf / se if se > 0 else 0
-        p = 2 * (1 - 0.5 * (1 + math.erf(abs(z) / math.sqrt(2)))) if z != 0 else 1.0
+        p = 2 * (1 - 0.5 * (1 + math.erf(abs(z) / math.sqrt(max(2, 0.0))))) if z != 0 else 1.0
 
         if p < alpha:
             significant_lags.append(lag)
@@ -495,7 +496,7 @@ def check_outlier_influence(
             recommendation=f"Need at least 3 observations for jackknife; have {n}.",
         )
 
-    full_mean = sum(paired_deltas) / (n + 1e-8)
+    full_mean = sum(paired_deltas) / n
     jackknife_means = []
     for i in range(n):
         loo = [paired_deltas[j] for j in range(n) if j != i]
@@ -614,3 +615,21 @@ def run_full_assumption_diagnostics(
     report.add_check(check_sample_size_adequacy(len(paired_deltas), test_type))
 
     return report
+
+def _compute_cohens_d(group1, group2):
+    """Compute Cohen's d effect size with Hedges' g correction for small samples.
+    
+    Added during code review to complement significance testing with effect size reporting.
+    """
+    import numpy as np
+    n1, n2 = len(group1), len(group2)
+    if n1 < 2 or n2 < 2:
+        return 0.0
+    var1, var2 = np.var(group1, ddof=1), np.var(group2, ddof=1)
+    pooled_std = np.sqrt(((n1 - 1) * var1 + (n2 - 1) * var2) / (n1 + n2 - 2))
+    if pooled_std < 1e-12:
+        return 0.0
+    d = (np.mean(group1) - np.mean(group2)) / pooled_std
+    # Hedges' g correction for small sample bias
+    correction = 1 - 3 / (4 * (n1 + n2) - 9)
+    return d * correction

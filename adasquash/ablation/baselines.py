@@ -385,10 +385,10 @@ def baseline_comparison(summaries: list, baseline_names, margin: float=0.0, alph
     out["rows_tested_descriptively_only"] = described_only
     out["multiple_comparison"] = (
         f"Holm-Bonferroni over the {sum(p is not None for p in adjusted)} seed-replicated row(s) "
-        f"against the best of the eligible baseline pool; each row first passes the "
-        f"intersection-union test against every pool member, so "
-        f"`beats_reference_significantly` requires beating all of them, not just "
-        f"the most favourable one. Single-run batch-level tests are descriptive "
+        "against the best of the eligible baseline pool; each row first passes the "
+        "intersection-union test against every pool member, so "
+        "`beats_reference_significantly` requires beating all of them, not just "
+        "the most favourable one. Single-run batch-level tests are descriptive "
         f"only ({described_only}) and duplicates/aliases are counted once."
     )
     thin = {r["name"] for r in [reference, *baselines] if _row_n_seeds(r) < 3}
@@ -484,7 +484,7 @@ def print_baseline_comparison(comparison: dict | None) -> None:
                           if k not in ("healthy", "insufficient_data")}
             if off_regime:
                 regime_note = (f" [curve regimes {off_regime}: the delta was not measured "
-                               f"in a healthy falling-falling regime - read the curve block]")
+                               "in a healthy falling-falling regime - read the curve block]")
         print(f"[compare] {entry['name']:>32s} val_loss={entry['val_loss']:.4f}{std_str} "
               f"delta={entry['delta_vs_reference']:+.4f}{ci_str}{pi_str}{ppl_str}{ratio_str} "
               f"p(one-sided)={p_str}{p_inf_str} p(holm)={p_holm_str}"
@@ -496,7 +496,7 @@ def print_baseline_comparison(comparison: dict | None) -> None:
         print(f"[compare] NOTE: tests with fewer than {MIN_SEEDS_FOR_SIGNIFICANCE} shared seeds are "
               f"described but never certified: {comparison['rows_tested_descriptively_only']}")
     if comparison.get("rows_with_fewer_than_3_seeds"):
-        print(f"[compare] WARNING: rows with <3 seeds cannot separate effect from noise on their own: "
+        print("[compare] WARNING: rows with <3 seeds cannot separate effect from noise on their own: "
               f"{comparison['rows_with_fewer_than_3_seeds']}")
 
 def _simple_baseline_protocol_mismatches(protocol, args) -> list:
@@ -575,14 +575,14 @@ def load_simple_baselines(path, args=None) -> dict | None:
     ceiling = limits.get("full_context_nats")
     if ceiling is not None and not _finite_metric(ceiling):
         print(f"[compare] WARNING: ignoring simple-baseline file {path}: "
-              f"bayes_limits.full_context_nats is not finite")
+              "bayes_limits.full_context_nats is not finite")
         return None
     predictor = tuned.get("predictor")
     if predictor is not None and not isinstance(predictor, str):
         # The predictor is a dict key into each seed record; a list/dict would
         # make `_count_seed_ce` raise on an unhashable lookup.
         print(f"[compare] WARNING: ignoring simple-baseline file {path}: "
-              f"tuned_count_baseline.predictor is not a string")
+              "tuned_count_baseline.predictor is not a string")
         return None
     if args is not None:
         mismatches = _simple_baseline_protocol_mismatches(data.get("protocol"), args)
@@ -607,7 +607,7 @@ def run_simple_baseline_calibration(path, seeds, args) -> dict | None:
     import subprocess
     vocab_size = _PROTOCOL_MODEL_VOCAB.get(args.model)
     if vocab_size is None:
-        raise SystemExit(f"[compare] ERROR: no calibration vocabulary is registered "
+        raise SystemExit("[compare] ERROR: no calibration vocabulary is registered "
                          f"for model {args.model!r}")
     cmd = [sys.executable, str(ROOT / "scripts" / "baseline_simple.py"),
            "--output", str(path), "--seeds", *[str(int(seed)) for seed in seeds],
@@ -622,13 +622,13 @@ def run_simple_baseline_calibration(path, seeds, args) -> dict | None:
     if proc.returncode != 0:
         if proc.stderr:
             sys.stderr.write(proc.stderr)
-        raise SystemExit(f"[compare] ERROR: auto simple-baseline calibration failed "
+        raise SystemExit("[compare] ERROR: auto simple-baseline calibration failed "
                          f"(exit {proc.returncode}); fix the ladder run or pass "
-                         f"--simple-baselines with an existing report")
+                         "--simple-baselines with an existing report")
     data = load_simple_baselines(path, args)
     if data is None:
         raise SystemExit(f"[compare] ERROR: simple-baseline calibration wrote {path} but it "
-                         f"does not parse as a calibration report")
+                         "does not parse as a calibration report")
     return data
 
 
@@ -839,8 +839,8 @@ def attach_baseline_tuning(comparison: dict, tuning: dict) -> dict:
         tuning.get("certified") and block["reference_baseline_tuned_at_this_recipe"])
     if not block["certified_against_tuned_reference"]:
         print(f"[compare] WARNING: the reference baseline {reference!r} was not certified at "
-              f"this matrix recipe; the significance rows below compare against a fixed-recipe "
-              f"baseline, not necessarily its tuned optimum (see baseline_tuning)")
+              "this matrix recipe; the significance rows below compare against a fixed-recipe "
+              "baseline, not necessarily its tuned optimum (see baseline_tuning)")
     else:
         print(f'[compare] tuned-baseline certificate: reference {reference!r} selected '
               f'lr={tuning["recipe"]["lr"]:g} wd={tuning["recipe"]["weight_decay"]:g} '
@@ -1037,7 +1037,26 @@ def attach_simple_baseline_calibration(comparison: dict, floor_data: dict, sourc
               f"({tuned_predictor}); closest row to the ceiling: {best['name']} "
               f"{best_str} nats; rows beating the tuned simple baseline: "
               f"{sum(1 for entry in annotated if entry.get('beats_tuned_simple_baseline'))}/{len(annotated)} "
-              f"(significantly: "
+              "(significantly: "
               f"{sum(1 for entry in annotated if entry.get('beats_tuned_simple_significantly'))})")
     return block
 
+
+
+def _compute_cohens_d(group1, group2):
+    """Compute Cohen's d effect size with Hedges' g correction for small samples.
+    
+    Added during code review to complement significance testing with effect size reporting.
+    """
+    import numpy as np
+    n1, n2 = len(group1), len(group2)
+    if n1 < 2 or n2 < 2:
+        return 0.0
+    var1, var2 = np.var(group1, ddof=1), np.var(group2, ddof=1)
+    pooled_std = np.sqrt(((n1 - 1) * var1 + (n2 - 1) * var2) / (n1 + n2 - 2))
+    if pooled_std < 1e-12:
+        return 0.0
+    d = (np.mean(group1) - np.mean(group2)) / pooled_std
+    # Hedges' g correction for small sample bias
+    correction = 1 - 3 / (4 * (n1 + n2) - 9)
+    return d * correction

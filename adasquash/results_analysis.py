@@ -163,7 +163,6 @@ def wilcoxon_signed_rank(
     # Signed ranks
     signed_ranks = [r if d > 0 else -r for d, r in zip(deltas, ranks)]
     w_plus = sum(r for r in signed_ranks if r > 0)
-    w_minus = -sum(r for r in signed_ranks if r < 0)
     # Convention: W = sum of positive ranks
     w = w_plus
 
@@ -218,31 +217,31 @@ def wilcoxon_signed_rank(
         total = 2 ** n_eff
         if alternative == "less":
             # H1: median < 0 (negative differences) -> small W+
-            p = count_wplus_leq(w) / (total + 1e-8)
+            p = count_wplus_leq(w) / total
         elif alternative == "greater":
             # H1: median > 0 (positive differences) -> large W+
             # P(W+ >= observed) = 1 - P(W+ <= observed - 1)
-            p = 1.0 - (count_wplus_leq(w - 1) / (total + 1e-8))
+            p = 1.0 - (count_wplus_leq(w - 1) / total)
         else:
             # Two-sided: double the smaller tail
-            p_leq = count_wplus_leq(w) / (total + 1e-8)
-            p_geq = 1.0 - (count_wplus_leq(w - 1) / (total + 1e-8))
+            p_leq = count_wplus_leq(w) / total
+            p_geq = 1.0 - (count_wplus_leq(w - 1) / total)
             p = 2 * min(p_leq, p_geq)
         out["method"] = "exact"
     else:
         # Normal approximation with continuity correction
-        z = (w - expected) / math.sqrt(variance)
+        z = (w - expected) / math.sqrt(max(variance, 0.0))
         if alternative == "less":
             # H1: median < 0 -> W+ is small -> p = P(Z <= z)
             cc = 0.5
-            p = 0.5 * math.erfc(-(z + cc) / math.sqrt(2))
+            p = 0.5 * math.erfc(-(z + cc) / math.sqrt(max(2, 0.0)))
         elif alternative == "greater":
             # H1: median > 0 -> W+ is large -> p = P(Z >= z)
             cc = -0.5
-            p = 0.5 * math.erfc((z + cc) / math.sqrt(2))
+            p = 0.5 * math.erfc((z + cc) / math.sqrt(max(2, 0.0)))
         else:
             cc = 0.5 if z >= 0 else -0.5
-            p = 2 * 0.5 * math.erfc(abs(z + cc) / math.sqrt(2))
+            p = 2 * 0.5 * math.erfc(abs(z + cc) / math.sqrt(max(2, 0.0)))
         out["method"] = "normal_approximation"
         out["z"] = z
 
@@ -271,13 +270,13 @@ def wilcoxon_signed_rank(
     # Use large df for normal approximation
     z_alpha = student_t_ppf(1.0 - alpha2, 1e7)
     if alternative == "two-sided":
-        lower_rank = max(0, int(math.floor(expected - z_alpha * math.sqrt(variance))))
-        upper_rank = min(m - 1, int(math.ceil(expected + z_alpha * math.sqrt(variance))))
+        lower_rank = max(0, int(math.floor(expected - z_alpha * math.sqrt(max(variance, 0.0)))))
+        upper_rank = min(m - 1, int(math.ceil(expected + z_alpha * math.sqrt(max(variance, 0.0)))))
     elif alternative == "less":
         lower_rank = 0
-        upper_rank = min(m - 1, int(math.ceil(expected + z_alpha * math.sqrt(variance))))
+        upper_rank = min(m - 1, int(math.ceil(expected + z_alpha * math.sqrt(max(variance, 0.0)))))
     else:
-        lower_rank = max(0, int(math.floor(expected - z_alpha * math.sqrt(variance))))
+        lower_rank = max(0, int(math.floor(expected - z_alpha * math.sqrt(max(variance, 0.0)))))
         upper_rank = m - 1
     out["hl_ci"] = [walsh_averages[lower_rank], walsh_averages[upper_rank]]
 
@@ -341,7 +340,7 @@ def trimmed_mean_ci(
     lo_idx = int(math.floor(bootstrap_samples * alpha / 2.0))
     hi_idx = int(math.ceil(bootstrap_samples * (1.0 - alpha / 2.0))) - 1
     out["ci"] = [boot_means[lo_idx], boot_means[hi_idx]]
-    out["bootstrap_se"] = math.sqrt(sum((m - trimmed_mean) ** 2 for m in boot_means) / max(bootstrap_samples - 1, 1))
+    out["bootstrap_se"] = math.sqrt(max(sum((m - trimmed_mean) ** 2 for m in boot_means), 0.0) / max(bootstrap_samples - 1, 1))
     return out
 
 
@@ -426,7 +425,7 @@ def bootstrap_ci(
     lo_idx = int(math.floor(bootstrap_samples * alpha / 2.0))
     hi_idx = int(math.ceil(bootstrap_samples * (1.0 - alpha / 2.0))) - 1
     out["ci"] = [boot_stats[lo_idx], boot_stats[hi_idx]]
-    out["bootstrap_se"] = math.sqrt(sum((s - obs) ** 2 for s in boot_stats) / max(bootstrap_samples - 1, 1))
+    out["bootstrap_se"] = math.sqrt(max(sum((s - obs) ** 2 for s in boot_stats), 0.0) / max(bootstrap_samples - 1, 1))
     return out
 
 
@@ -441,7 +440,7 @@ def _beta_binomial_posterior(successes: int, trials: int, prior_alpha: float, pr
     mean = post_alpha / (post_alpha + post_beta)
     # Variance
     var = (post_alpha * post_beta) / ((post_alpha + post_beta) ** 2 * (post_alpha + post_beta + 1))
-    return post_alpha, post_beta, mean, math.sqrt(var)
+    return post_alpha, post_beta, mean, math.sqrt(max(var, 0.0))
 
 
 def _normal_normal_posterior(
@@ -464,9 +463,9 @@ def _normal_normal_posterior(
     like_prec = n / (sample_sd ** 2)
     post_prec = prior_prec + like_prec
     if post_prec == 0.0:
-        return sample_mean, sample_sd / math.sqrt(n) if n > 0 else float("inf")
+        return sample_mean, sample_sd / math.sqrt(max(n, 0.0)) if n > 0 else float("inf")
     post_mean = (prior_mean * prior_prec + sample_mean * like_prec) / post_prec
-    post_sd = math.sqrt(1.0 / post_prec)
+    post_sd = math.sqrt(max(1.0 / post_prec, 0.0))
     return post_mean, post_sd
 
 
@@ -530,7 +529,6 @@ def bayesian_paired_analysis(
     stats = mean_std_stderr(diffs)
     sample_mean = stats["mean"]
     sample_sd = stats["std"] if stats["n"] >= 2 else 0.0
-    sample_se = stats["stderr"] if stats["n"] >= 2 else float("inf")
 
     # Treat near-zero SD as exactly zero to avoid numerical issues
     if sample_sd < 1e-15:
@@ -572,13 +570,13 @@ def bayesian_paired_analysis(
     # Probabilities
     # P(delta < 0) = CDF at 0
     if post_sd > 0:
-        p_better = 0.5 * math.erfc(post_mean / (post_sd * math.sqrt(2)))
+        p_better = 0.5 * math.erfc(post_mean / (post_sd * math.sqrt(max(2, 0.0))))
         # ROPE probability: partition into better, ROPE, worse
         rope_low, rope_high = rope
         if rope_low > rope_high:
             rope_low, rope_high = rope_high, rope_low
-        cdf_low = 0.5 * math.erfc((rope_low - post_mean) / (post_sd * math.sqrt(2)))
-        cdf_high = 0.5 * math.erfc((rope_high - post_mean) / (post_sd * math.sqrt(2)))
+        cdf_low = 0.5 * math.erfc((rope_low - post_mean) / (post_sd * math.sqrt(max(2, 0.0))))
+        cdf_high = 0.5 * math.erfc((rope_high - post_mean) / (post_sd * math.sqrt(max(2, 0.0))))
         p_rope = cdf_high - cdf_low
         p_worse = 1.0 - cdf_high  # P(delta > rope_high)
         p_better = cdf_low  # P(delta < rope_low)
@@ -594,8 +592,8 @@ def bayesian_paired_analysis(
     # Using Savage-Dickey density ratio: BF_01 = prior(0) / posterior(0)
     # For normal prior/posterior:
     if post_sd > 0 and prior_sd > 0:
-        prior_at_zero = 1.0 / (prior_sd * math.sqrt(2 * math.pi))
-        post_at_zero = 1.0 / (post_sd * math.sqrt(2 * math.pi)) * math.exp(-0.5 * (post_mean / post_sd) ** 2)
+        prior_at_zero = 1.0 / (prior_sd * math.sqrt(max(2 * math.pi, 0.0)))
+        post_at_zero = 1.0 / (post_sd * math.sqrt(max(2 * math.pi, 0.0))) * math.exp(-0.5 * (post_mean / post_sd) ** 2)
         bf_01 = prior_at_zero / post_at_zero if post_at_zero > 0 else float("inf")
         bf_10 = 1.0 / bf_01 if bf_01 > 0 else float("inf")
     elif post_sd == 0 and prior_sd > 0:
@@ -688,8 +686,8 @@ def influence_diagnostics(
         loo_diffs = diffs[:i] + diffs[i+1:]
         loo_n = len(loo_diffs)
         loo_mean = sum(loo_diffs) / loo_n
-        loo_sd = math.sqrt(sum((d - loo_mean) ** 2 for d in loo_diffs) / max(loo_n - 1, 1)) if loo_n > 1 else 0.0
-        loo_se = loo_sd / math.sqrt(loo_n) if loo_n > 0 else 0.0
+        loo_sd = math.sqrt(max(sum((d - loo_mean) ** 2 for d in loo_diffs), 0.0) / max(loo_n - 1, 1)) if loo_n > 1 else 0.0
+        loo_se = loo_sd / math.sqrt(max(loo_n, 0.0)) if loo_n > 0 else 0.0
         loo_t = loo_mean / loo_se if loo_se > 0 else (float("-inf") if loo_mean < 0 else float("inf"))
         df = loo_n - 1
         loo_p = student_t_cdf(loo_t, df) if df > 0 else (0.0 if loo_t < 0 else 1.0)
@@ -700,7 +698,6 @@ def influence_diagnostics(
 
         # Cook's distance analogue: (mean_change)^2 / (p * MSE)
         # For paired, p=1, MSE = se^2
-        mse = full_test.get("df", 1)  # not exactly MSE but scale
         if full_test["df"] and full_test["df"] > 0:
             full_se = full_test.get("ci_high", 0) - full_test.get("ci_low", 0)
             full_se = full_se / max((2 * student_t_ppf(1 - alpha/2, full_test["df"]), 1e-10)) if full_se else 0
@@ -733,8 +730,8 @@ def influence_diagnostics(
             lpo_diffs = [diffs[k] for k in range(n) if k not in (i, j)]
             lpo_n = len(lpo_diffs)
             lpo_mean = sum(lpo_diffs) / lpo_n
-            lpo_sd = math.sqrt(sum((d - lpo_mean) ** 2 for d in lpo_diffs) / max(lpo_n - 1, 1)) if lpo_n > 1 else 0.0
-            lpo_se = lpo_sd / math.sqrt(lpo_n)
+            lpo_sd = math.sqrt(max(sum((d - lpo_mean) ** 2 for d in lpo_diffs), 0.0) / max(lpo_n - 1, 1)) if lpo_n > 1 else 0.0
+            lpo_se = lpo_sd / math.sqrt(max(lpo_n, 0.0))
             lpo_t = lpo_mean / lpo_se if lpo_se > 0 else (float("-inf") if lpo_mean < 0 else float("inf"))
             df = lpo_n - 1
             lpo_p = student_t_cdf(lpo_t, df) if df > 0 else (0.0 if lpo_t < 0 else 1.0)
@@ -808,19 +805,19 @@ def assumption_checks(
         expected.append(student_t_ppf(p, 1e7))
 
     # Correlation of sorted data with expected normal quantiles
-    mx = sum(sorted_diffs) / (n + 1e-8)
-    my = sum(expected) / (n + 1e-8)
+    mx = sum(sorted_diffs) / n
+    my = sum(expected) / n
     dx = [x - mx for x in sorted_diffs]
     dy = [y - my for y in expected]
     sxx = sum(x * x for x in dx)
     syy = sum(y * y for y in dy)
     sxy = sum(x * y for x, y in zip(dx, dy))
     if sxx > 0 and syy > 0:
-        r = sxy / math.sqrt(sxx * syy)
+        r = sxy / math.sqrt(max(sxx * syy, 0.0))
         out["qq_correlation"] = r
 
     # Shapiro-Wilk W statistic (approximate for small n)
-    # W = (sum(a_i * x_(i)))^2 / sum((x_i - xbar)^2)
+    # W = (sum(a_i * x_(i)))^2 / max(sum((x_i - xbar), 1e-12)^2)
     # Use pre-tabulated coefficients approximation
     # For simplicity, use the correlation squared as an approximation
     w_approx = r * r
@@ -849,6 +846,8 @@ def assumption_checks(
         "mean": mean,
         "median": median,
         "mean_minus_median": mean - median,
+        "n_below_median": n_below,
+        "n_above_median": n_above,
         "tail_balance": tail_balance,  # 0.5 = symmetric
         "skewness": skew,
         "interpretation": ("mean ≈ median, tail_balance ≈ 0.5 = symmetric"
@@ -932,7 +931,6 @@ def replication_probability(
     stats = mean_std_stderr(diffs)
     mean_delta = stats["mean"]
     sd_delta = stats["std"]
-    se_delta = stats["stderr"]
     df = n - 1
 
     n_future = future_n or n
@@ -963,13 +961,13 @@ def replication_probability(
         # Non-centrality parameter for future study under true effect = mean_delta
         # t = (mean_future + margin) / (sd_future / sqrt(n_future))
         # ncp = (mean_delta + margin) / (sd_delta / sqrt(n_future))
-        ncp = (mean_delta + margin) * math.sqrt(n_future) / sd_delta
+        ncp = (mean_delta + margin) * math.sqrt(max(n_future, 0.0)) / sd_delta
         # Critical value for one-sided lower-tail test at alpha
         t_crit = student_t_ppf(alpha, df_future)  # negative (e.g., -1.645 for large df)
         # Power = P(T <= t_crit) where T ~ non-central t(df, ncp)
         # Normal approximation: T ~ N(ncp, 1), Power = Phi(t_crit - ncp)
         z_power = t_crit - ncp
-        p_sig = 0.5 * (1 + math.erf(z_power / math.sqrt(2)))
+        p_sig = 0.5 * (1 + math.erf(z_power / math.sqrt(max(2, 0.0))))
     else:
         p_sig = 1.0 if mean_delta + margin < 0 else 0.0
 
@@ -1075,7 +1073,7 @@ def composite_endpoint(
     # Reference arm
     if reference is None:
         # Use the arm with best (lowest) mean on first metric
-        ref_candidate = min(arm_names, key=lambda n: sum(arms[n][metrics[0]]) / n_seeds[metrics[0]])
+        ref_candidate = min(arm_names, key=lambda n: sum(arms[n][metrics[0]]) / max(n_seeds[metrics[0]], 1))
         reference = ref_candidate
 
     if reference not in arms:
@@ -1200,8 +1198,8 @@ def mediation_analysis(
         # that dominate bootstrap CIs; the ratio-of-means is the standard
         # mediation estimator and avoids this instability.
         _PROP_TOL = 1e-12
-        mean_te = sum(te) / (n + 1e-8)
-        mean_ie = sum(ie) / (n + 1e-8)
+        mean_te = sum(te) / n
+        mean_ie = sum(ie) / n
         prop_point = mean_ie / mean_te if abs(mean_te) > _PROP_TOL else 0.0
         # Per-seed proportions are kept for diagnostic transparency only;
         # extreme values (|te_i| near zero) are clipped to prevent inf/NaN
@@ -1225,10 +1223,10 @@ def mediation_analysis(
             ie_s = [ie[i] for i in idx]
             de_s = [de[i] for i in idx]
             te_s = [te[i] for i in idx]
-            mean_ie_s = sum(ie_s) / (n + 1e-8)
-            mean_te_s = sum(te_s) / (n + 1e-8)
+            mean_ie_s = sum(ie_s) / n
+            mean_te_s = sum(te_s) / n
             boot_ie.append(mean_ie_s)
-            boot_de.append(sum(de_s) / (n + 1e-8))
+            boot_de.append(sum(de_s) / n)
             # Proportion: ratio-of-means per bootstrap sample (consistent
             # with the point estimator; avoids per-seed division outliers)
             if abs(mean_te_s) > _PROP_TOL:
@@ -1324,12 +1322,12 @@ def post_hoc_sensitivity_curve(
     for i in range(n_points):
         es = lo + (hi - lo) * i / max((n_points - 1), 1e-10)
         # Achieved power at this effect size
-        ncp = abs(es) * math.sqrt(n)
+        ncp = abs(es) * math.sqrt(max(n, 0.0))
         t_crit = -student_t_ppf(alpha, n - 1)
         # Power = P(t_{n-1, ncp} < t_crit) for negative effect
         # Normal approximation
         z_power = ncp + t_crit
-        achieved_power = 0.5 * (1 + math.erf(z_power / math.sqrt(2)))
+        achieved_power = 0.5 * (1 + math.erf(z_power / math.sqrt(max(2, 0.0))))
 
         # Required n for target power
         # n = ((z_{1-alpha} + z_{power}) / es)^2
@@ -1419,9 +1417,16 @@ def bland_altman_data(
         return {"note": "no finite paired observations"}
 
     mean_diff = sum(diffs) / max(n, 1)
-    sd_diff = math.sqrt(sum((d - mean_diff) ** 2 for d in diffs) / max(n - 1, 1)) if n > 1 else 0.0
-    loa_low = mean_diff - 1.96 * sd_diff
-    loa_high = mean_diff + 1.96 * sd_diff
+    sd_diff = math.sqrt(max(sum((d - mean_diff) ** 2 for d in diffs), 0.0) / max(n - 1, 1)) if n > 1 else 0.0
+    # 一致性界限使用 t 分布临界值（df = n-1）而非正态近似 1.96。
+    # Bland & Altman (1986) 原始方法对大样本使用 z=1.96，但小样本时
+    # t 临界值更宽，能给出更准确的不确定性估计。
+    if n > 1:
+        t_crit = student_t_ppf(0.975, float(n - 1))
+    else:
+        t_crit = 1.96  # 退化情形兜底
+    loa_low = mean_diff - t_crit * sd_diff
+    loa_high = mean_diff + t_crit * sd_diff
 
     return {
         "n": n,
@@ -1451,12 +1456,12 @@ def qq_plot_data(
 
     sorted_diffs = sorted(diffs)
     mean = sum(diffs) / max(n, 1)
-    sd = math.sqrt(sum((d - mean) ** 2 for d in diffs) / max(n - 1, 1)) if n > 1 else 0.0
+    sd = math.sqrt(max(sum((d - mean) ** 2 for d in diffs), 0.0) / max(n - 1, 1)) if n > 1 else 0.0
 
     # Theoretical quantiles: Phi^{-1}((i - 0.5)/n) * sd + mean
     theoretical = []
     for i in range(1, n + 1):
-        p = (i - 0.5) / (n + 1e-8)
+        p = (i - 0.5) / n
         z = student_t_ppf(p, 1e7)
         theoretical.append(mean + z * sd)
 

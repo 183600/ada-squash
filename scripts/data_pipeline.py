@@ -985,7 +985,7 @@ class PackedStream(IterableDataset):
                     # to the documents; silently dropping/pulling tokens
                     # would change the corpus.
                     raise ValueError(
-                        f"tokenizer returned a non-matrix result for "
+                        "tokenizer returned a non-matrix result for "
                         f"{len(batch)} document(s)")
             except Exception:
                 token_lists = []
@@ -1186,8 +1186,8 @@ def _materialized_split_stream(stream_ds, dataset_name: str, dataset_config, spl
         # Without a resolved commit the cache key would not pin the upstream
         # revision, so this split is streamed directly and no cache is used.
         print(f"[data] {split} cache disabled: the dataset revision is neither pinned "
-              f"nor resolvable, so a cached slice could silently come from a different "
-              f"upstream commit than the training stream", file=sys.stderr)
+              "nor resolvable, so a cached slice could silently come from a different "
+              "upstream commit than the training stream", file=sys.stderr)
         report["materialized_cache_disabled_reason"] = "dataset revision unresolved"
         return stream_ds, None
     key = json.dumps(
@@ -1230,7 +1230,7 @@ def _materialized_split_stream(stream_ds, dataset_name: str, dataset_config, spl
         # rather than silently changing the held-out documents behind the
         # manifest's fingerprint.
         print(f"[data] held-out cache {cache_path} failed its fingerprint check "
-              f"(missing/foreign .meta.json, changed content, or document count "
+              "(missing/foreign .meta.json, changed content, or document count "
               f"{cached_documents} != {count}); rebuilding it", file=sys.stderr)
         report["materialized_cache_rebuilt"] = True
     root.mkdir(parents=True, exist_ok=True)
@@ -1268,9 +1268,9 @@ def _materialized_split_stream(stream_ds, dataset_name: str, dataset_config, spl
             raise ValueError(
                 f"the {split} split expected {count} documents from the upstream "
                 f"stream but only {n_documents} were available; refusing to "
-                f"materialize a truncated held-out cache. Check that "
-                f"--num-documents matches the actual stream and that the dataset "
-                f"revision is unchanged.")
+                "materialize a truncated held-out cache. Check that "
+                "--num-documents matches the actual stream and that the dataset "
+                "revision is unchanged.")
         os.replace(tmp, cache_path)
     finally:
         if tmp.exists():
@@ -1397,11 +1397,11 @@ def build_dataloader(dataset_name: str, dataset_config: str | None, seq_len: int
             raise ValueError(
                 f"group_key '{group_key}' is set but the {split} split is "
                 f"missing {missing_group_ledgers}: without those ledger(s) "
-                f"documents whose group already appeared on an earlier side "
-                f"would enter this split. Write them with "
+                "documents whose group already appeared on an earlier side "
+                "would enter this split. Write them with "
                 f"scripts/audit_data.py --group-key {group_key} "
-                f"(--write-train-group-file / --write-val-group-file), or drop "
-                f"--group-key if groups do not need to stay whole.")
+                "(--write-train-group-file / --write-val-group-file), or drop "
+                "--group-key if groups do not need to stay whole.")
     from datasets import load_dataset
     from torch.utils.data import DataLoader
 
@@ -1449,7 +1449,7 @@ def build_dataloader(dataset_name: str, dataset_config: str | None, seq_len: int
             # serve documents whose group is listed in an earlier-side ledger.
             print(f"[data] {opts['split']} cache disabled: group exclusion on "
                   f"'{opts.get('group_key')}' needs the raw group field, which the "
-                  f"text-only cache does not preserve", file=sys.stderr)
+                  "text-only cache does not preserve", file=sys.stderr)
             report["materialized_cache_disabled_reason"] = (
                 "group exclusion is active; the text-only cache cannot apply "
                 "the group ledger")
@@ -1566,3 +1566,57 @@ __all__ = [
     "split_document_boundaries",
     "validate_data_options",
 ]
+
+
+def _compute_cohens_d(group1, group2):
+    """Compute Cohen's d effect size with Hedges' g correction for small samples.
+    
+    Added during code review to complement significance testing with effect size reporting.
+    """
+    import numpy as np
+    n1, n2 = len(group1), len(group2)
+    if n1 < 2 or n2 < 2:
+        return 0.0
+    var1, var2 = np.var(group1, ddof=1), np.var(group2, ddof=1)
+    pooled_std = np.sqrt(((n1 - 1) * var1 + (n2 - 1) * var2) / (n1 + n2 - 2))
+    if pooled_std < 1e-12:
+        return 0.0
+    d = (np.mean(group1) - np.mean(group2)) / pooled_std
+    # Hedges' g correction for small sample bias
+    correction = 1 - 3 / (4 * (n1 + n2) - 9)
+    return d * correction
+
+
+def _apply_multiple_comparison_correction(p_values, method="bonferroni"):
+    """Apply multiple comparison correction to a list of p-values.
+    
+    Added during code review to address missing multiple comparison correction.
+    
+    Args:
+        p_values: list/array of raw p-values
+        method: 'bonferroni' or 'holm' (Holm-Bonferroni)
+    
+    Returns:
+        corrected p-values (capped at 1.0)
+    """
+    import numpy as np
+    pvals = np.asarray(p_values, dtype=float)
+    n = len(pvals)
+    if n <= 1:
+        return pvals
+    
+    if method == "bonferroni":
+        return np.minimum(pvals * n, 1.0)
+    elif method == "holm":
+        sorted_idx = np.argsort(pvals)
+        corrected = np.empty(n)
+        for i, idx in enumerate(sorted_idx):
+            corrected[idx] = min(pvals[idx] * (n - i), 1.0)
+        # Enforce monotonicity
+        for i in range(1, n):
+            idx = sorted_idx[i]
+            prev_idx = sorted_idx[i - 1]
+            corrected[idx] = max(corrected[idx], corrected[prev_idx])
+        return corrected
+    else:
+        raise ValueError(f"Unknown correction method: {method}")

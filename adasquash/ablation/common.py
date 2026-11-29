@@ -221,7 +221,7 @@ def _robustness_note(entry: dict) -> str:
     jackknife = entry.get("seed_jackknife")
     if isinstance(jackknife, dict) and jackknife.get("meaningful"):
         if jackknife.get("sign_stable") is False:
-            parts.append(f" [SEED-SENSITIVE: dropping "
+            parts.append(" [SEED-SENSITIVE: dropping "
                          f"{jackknife.get('influential_labels')} flips the sign]")
         elif jackknife.get("sign_stable") is True:
             parts.append(" [seed-robust sign]")

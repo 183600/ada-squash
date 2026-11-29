@@ -106,7 +106,7 @@ def test_prediction_interval_is_wider_than_the_confidence_interval():
     assert pi["meaningful"] is True
     assert pi["prediction_low"] < ci["ci_low"] < ci["ci_high"] < pi["prediction_high"]
     # The exact small-sample factor is sqrt(1 + 1/n) on top of the CI half-width.
-    half = student_t_ppf(0.975, 2.0) * math.sqrt(1.0 + 1.0 / 3.0)
+    half = student_t_ppf(0.975, 2.0) * math.sqrt(max(1.0 + 1.0 / 3.0, 0.0))
     assert pi["prediction_low"] == pytest.approx(2.0 - half, rel=1e-12)
     assert pi["prediction_high"] == pytest.approx(2.0 + half, rel=1e-12)
     # A positive mean plus a between-seed spread: the next seed is more likely
@@ -242,7 +242,7 @@ def _row(name, values):
         "val_loss": sum(vals) / max(len(vals), 1),
         "n_seeds": len(vals),
         "val_loss_seed_std": statistics.stdev(vals),
-        "val_loss_seed_stderr": statistics.stdev(vals) / math.sqrt(len(vals)),
+        "val_loss_seed_stderr": statistics.stdev(vals) / math.sqrt(max(len(vals), 1)),
         "per_seed": [{"seed": seed, "val_loss": values[seed]}
                      for seed in SEEDS],
     }

@@ -518,7 +518,7 @@ def meta_regression(
     coefficients = {}
     for index, name in enumerate(names):
         variance = sigma_squared * inverse[index][index]
-        standard_error = math.sqrt(variance) if variance > 0.0 else 0.0
+        standard_error = math.sqrt(max(variance, 0.0)) if variance > 0.0 else 0.0
         estimate = fitted["coefficients"][index]
         t_statistic = estimate / standard_error if standard_error > 0.0 else 0.0
         coefficients[name] = {
@@ -534,7 +534,7 @@ def meta_regression(
     mean_effect = sum(weights[i] * effects[i] for i in range(k)) / max(sum(weights), 1e-8)
     total_q = sum(weights[i] * (effects[i] - mean_effect) ** 2
                   for i in range(k))
-    explained = max(0.0, 1.0 - fitted["q"] / total_q) if total_q > 0.0 else 0.0
+    explained = max(0.0, 1.0 - fitted["q"] / max(total_q, 1)) if total_q > 0.0 else 0.0
 
     return {
         "coefficients": coefficients,

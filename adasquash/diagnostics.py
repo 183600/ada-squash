@@ -140,7 +140,7 @@ def relative_change(values: Sequence[float], window: int = 3) -> Optional[float]
         return None
     first, last = tail[0], tail[-1]
     denominator = max(abs(first), 1e-8)
-    change = (last - first) / (denominator + 1e-8)
+    change = (last - first) / denominator
     if math.isfinite(change):
         return change
     # Two finite values near opposite float limits have a difference larger
@@ -281,17 +281,17 @@ def diagnose_train_val_curve(
                 return None
             if _is_boolean_scalar(value):
                 raise ValueError(
-                    f"val_stderr must be a finite non-negative number or None, "
+                    "val_stderr must be a finite non-negative number or None, "
                     f"got bool {value!r}")
             try:
                 converted = float(value)
             except (TypeError, ValueError, OverflowError):
                 raise ValueError(
-                    f"val_stderr must be a finite non-negative number or None, "
+                    "val_stderr must be a finite non-negative number or None, "
                     f"got {value!r}") from None
             if not math.isfinite(converted) or converted < 0.0:
                 raise ValueError(
-                    f"val_stderr must be a finite non-negative number or None, "
+                    "val_stderr must be a finite non-negative number or None, "
                     f"got {value!r}")
             return converted
 
@@ -461,7 +461,7 @@ def diagnose_train_val_curve(
             if gap_change_within_noise:
                 classification = "noise_limited"
                 recommendations = [
-                    f"both curves are falling, but the train-validation gap widened "
+                    "both curves are falling, but the train-validation gap widened "
                     f"by {gap_change_abs:+.4f}, within {noise_z:g} standard errors "
                     f"({val_noise_threshold:.4f}) of the held-out mean; the curve "
                     "cannot yet distinguish a real gap growth from held-out noise",
@@ -844,7 +844,7 @@ def gradient_health_report(model) -> dict:
         if g_abs == 0.0:
             zero.append(name)
     return {
-        "total_norm": math.sqrt(total_sq),
+        "total_norm": math.sqrt(max(total_sq, 0.0)),
         "max_abs_grad": max_abs,
         "params_with_grad": n_with_grad,
         "n_missing_grad": len(missing),
@@ -977,7 +977,7 @@ def classify_nan_stage(evidence: dict) -> dict:
             "gradients",
             "the weights are already non-finite before this batch reaches the "
             "model, so a previous optimizer update (or the loaded checkpoint) "
-            f"corrupted them; the current data/loss math did not create it. "
+            "corrupted them; the current data/loss math did not create it. "
             f"First bad parameter(s): {where}",
             [
                 "restore the last finite ckpt_best.pt instead of resuming from "
@@ -1060,7 +1060,7 @@ def classify_nan_stage(evidence: dict) -> dict:
             diagnosis = ("the fp32 backward raised before a gradient census could "
                          f"run ({evidence['backward_error']})")
         else:
-            diagnosis = (f"the backward is the first non-finite/huge stage "
+            diagnosis = ("the backward is the first non-finite/huge stage "
                          f"(total grad norm {norm_s})")
         return stage(
             "gradients",

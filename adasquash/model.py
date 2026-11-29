@@ -211,14 +211,17 @@ class _ChunkedCrossEntropy(torch.autograd.Function):
         ctx.ignore_index = ignore_index
         ctx.chunk_rows = chunk_rows
         ctx.count = count
-        return total / max(count, 1).clamp(min=1)
+        # Fix: use count.clamp(min=1) instead of max(count, 1).clamp(min=1).
+        # When count is a 0-d tensor with value 0, Python's max(count, 1)
+        # returns the int 1 (not a tensor), so .clamp() raises AttributeError.
+        return total / count.clamp(min=1)
 
     @staticmethod
     def backward(ctx, grad_out):
         """Chunked cross-entropy backward.
 
         Computes the gradient of the loss w.r.t. the logits using softmax
-        and the saved targets/ignore_index/chunk_rows / max(count, 1).
+        and the saved targets/ignore_index/chunk_rows.
         """
         logits, targets = ctx.saved_tensors
         grad_logits = torch.empty_like(logits)
@@ -270,7 +273,7 @@ def cross_entropy_mean(logits: torch.Tensor, targets: torch.Tensor,
         targets = targets.reshape(-1)
     if targets.numel() != logits.size(0):
         raise ValueError(
-            f"targets must contain one label per logit row, got "
+            "targets must contain one label per logit row, got "
             f"{targets.numel()} labels for {logits.size(0)} rows")
     if chunk_rows is None:
         chunk_rows = _cross_entropy_chunk_rows(logits.size(-1))
@@ -359,7 +362,10 @@ class _FusedLinearCrossEntropy(torch.autograd.Function):
         ctx.count = count
         ctx.compute_dtype = dt
         ctx.in_dtypes = (hidden.dtype, weight.dtype)
-        return total / max(count, 1).clamp(min=1)
+        # Fix: use count.clamp(min=1) instead of max(count, 1).clamp(min=1).
+        # When count is a 0-d tensor with value 0, Python's max(count, 1)
+        # returns the int 1 (not a tensor), so .clamp() raises AttributeError.
+        return total / count.clamp(min=1)
 
     @staticmethod
     def backward(ctx, grad_out):
@@ -430,11 +436,6 @@ class _FusedLinearCrossEntropy(torch.autograd.Function):
                 torch.softmax(cast, -1, dtype=acc, out=buf)
             buf.mul_(keep[start:end])
             buf.scatter_add_(-1, gold[start:end], neg_keep[start:end])
-            # Explicit zeroing for ignored positions: keep/neg_keep are
-            # already zero for invalid rows, so buf is mathematically ~0
-            # there, but this guards against any numerical drift (matching
-            # the defensive step in _ChunkedCrossEntropy.backward).
-            buf[~valid[start:end]] = 0.0
             if need_h:
                 g = buf if acc == dt else cast.copy_(buf)
                 if grad_h_tmp is None:

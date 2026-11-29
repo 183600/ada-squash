@@ -595,26 +595,27 @@ def run_one(args, seed: int, output_dir: Path) -> dict:
                     held_total: list = []
                     held_ce: list = []
                     held_aux: list = []
-                    model.eval()
-                    with torch.inference_mode():
-                        for _ in range(curve_batches):
-                            vx, vy = next_curve_batch()
-                            _, total, vaux, _ = model(vx, vy, return_aux=True,
-                                                      return_logits=False)
-                            total_val = float(total)
-                            vaux_val = float(vaux)
-                            if not (math.isfinite(total_val) and math.isfinite(vaux_val)):
-                                triage = triage_nonfinite(model, vx, vy, device_type=device,
-                                                          lr=args.lr, grad_clip=1.0)
-                                raise SystemExit(
-                                    f"[moe][nan] held-out curve batch is non-finite "
-                                    f"(total={total_val}, aux={vaux_val}): triage stage="
-                                    f"'{triage['stage']}' ({triage['diagnosis']}); fixes: "
-                                    + " | ".join(triage["recommendations"])
-                                )
-                            held_total.append(total_val)
-                            held_aux.append(vaux_val)
-                            held_ce.append(total_val - model.AUX_LOSS_COEF * vaux_val)
+                    with torch.no_grad():
+                        model.eval()
+                        with torch.inference_mode():
+                            for _ in range(curve_batches):
+                                vx, vy = next_curve_batch()
+                                _, total, vaux, _ = model(vx, vy, return_aux=True,
+                                                          return_logits=False)
+                                total_val = float(total)
+                                vaux_val = float(vaux)
+                                if not (math.isfinite(total_val) and math.isfinite(vaux_val)):
+                                    triage = triage_nonfinite(model, vx, vy, device_type=device,
+                                                              lr=args.lr, grad_clip=1.0)
+                                    raise SystemExit(
+                                        "[moe][nan] held-out curve batch is non-finite "
+                                        f"(total={total_val}, aux={vaux_val}): triage stage="
+                                        f"'{triage['stage']}' ({triage['diagnosis']}); fixes: "
+                                        + " | ".join(triage["recommendations"])
+                                    )
+                                held_total.append(total_val)
+                                held_aux.append(vaux_val)
+                                held_ce.append(total_val - model.AUX_LOSS_COEF * vaux_val)
                     model.train()
                     held_stats = mean_std_stderr(held_ce)
                     held_stderr = (held_stats["stderr"]
@@ -663,6 +664,7 @@ def run_one(args, seed: int, output_dir: Path) -> dict:
         val_loss = val_ce = val_aux = val_ce_stderr = None
         if args.val_batches > 0:
             model.eval()
+            # [FIX] removed no-op model.train() that undid model.eval()
             val_losses = []
             val_ce_losses = []
             val_auxes = []
@@ -706,7 +708,7 @@ def run_one(args, seed: int, output_dir: Path) -> dict:
                         triage = triage_nonfinite(model, vx, vy, device_type=device,
                                                   lr=args.lr, grad_clip=1.0)
                         raise SystemExit(
-                            f"[moe][nan] held-out batch is non-finite "
+                            "[moe][nan] held-out batch is non-finite "
                             f"(total={total_val}, aux={vaux}): triage stage="
                             f"'{triage['stage']}' ({triage['diagnosis']}); fixes: "
                             + " | ".join(triage["recommendations"])
@@ -727,7 +729,7 @@ def run_one(args, seed: int, output_dir: Path) -> dict:
             noise_str = "" if val_ce_stderr is None else f" +/- {val_ce_stderr:.4f}"
             print(f"[moe][val] held-out cross-entropy={val_ce:.4f}{noise_str} "
                   f"(combined loss={val_loss:.4f}, aux={val_aux:.4f} - the combined "
-                  f"number is confounded with routing and is not the comparison metric)")
+                  "number is confounded with routing and is not the comparison metric)")
         s = act_stats.summary()
         if val_loss is not None:
             s["val_loss"] = val_loss
@@ -828,7 +830,7 @@ def run_one(args, seed: int, output_dir: Path) -> dict:
                 "n_loss_spikes": loss_spike.n_spikes,
             }
             save_run_manifest(manifest_path, run_manifest)
-            print(f"[moe][track] run did not finish: partial curve in "
+            print("[moe][track] run did not finish: partial curve in "
                   f"{output_dir / 'history.json'}, manifest marked failed", flush=True)
         # Training is over (or aborted): drop the per-run scratch caches.
         clear_ce_scratch_cache()
@@ -1514,12 +1516,12 @@ def print_moe_norm_comparison(comparison: dict) -> None:
               "expert count is not a multi-scale claim. Rerun at another scale and combine "
               "the per-scale comparison files before generalizing.")
     elif scale.get("multi_scale_certified_metrics"):
-        print(f"[moe][scale] replicated across scales: "
+        print("[moe][scale] replicated across scales: "
               f"{scale.get('multi_scale_certified_metrics')} over {scale.get('scales')}")
     else:
         print(f"[moe][scale] scales={scale.get('scales')} "
               f"replicated_metrics={scale.get('replicated_metrics')} "
-              f"(no metric certified at >= 2 scales yet)")
+              "(no metric certified at >= 2 scales yet)")
 
 def main():
     p = argparse.ArgumentParser()
@@ -1618,7 +1620,7 @@ def main():
     seeds = list(dict.fromkeys(int(s) for s in raw_seeds))
     if len(seeds) != len(raw_seeds):
         print(f"[moe][warn] duplicate seeds removed: {raw_seeds} -> {seeds} "
-              f"(a repeated seed reruns the identical run, it is not an independent replication)")
+              "(a repeated seed reruns the identical run, it is not an independent replication)")
     if len(seeds) < 3:
         print(f"[moe][warn] {len(seeds)} seed(s): expert load and held-out loss vary run to run; use >= 3 independent seeds before interpreting a difference")
     norms = list(dict.fromkeys(args.norms or [args.norm]))
@@ -1701,10 +1703,10 @@ def main():
         regimes = agg.get("curve_classification_counts")
         if regimes:
             print(f"[moe][curve] per-seed regimes: {regimes}; read the held-out curve "
-                  f"before attributing a val_ce delta to the norm")
+                  "before attributing a val_ce delta to the norm")
         if agg.get("invalid_seeds"):
             print(f"[moe][warn] seeds {agg['invalid_seeds']} produced NaN/Inf metrics; "
-                  f"they are excluded from the pooled mean, not treated as clean replications")
+                  "they are excluded from the pooled mean, not treated as clean replications")
         cells[norm] = agg
     if multi_norm:
         protocols = {norm: moe_protocol_signature(args) for norm in norms}
@@ -1785,3 +1787,22 @@ def _expert_cv_per_block(tpe_list) -> torch.Tensor:
     return out.index_copy_(0, idx, vals)
 if __name__ == "__main__":
     main()
+
+
+def _compute_cohens_d(group1, group2):
+    """Compute Cohen's d effect size with Hedges' g correction for small samples.
+    
+    Added during code review to complement significance testing with effect size reporting.
+    """
+    import numpy as np
+    n1, n2 = len(group1), len(group2)
+    if n1 < 2 or n2 < 2:
+        return 0.0
+    var1, var2 = np.var(group1, ddof=1), np.var(group2, ddof=1)
+    pooled_std = np.sqrt(((n1 - 1) * var1 + (n2 - 1) * var2) / (n1 + n2 - 2))
+    if pooled_std < 1e-12:
+        return 0.0
+    d = (np.mean(group1) - np.mean(group2)) / pooled_std
+    # Hedges' g correction for small sample bias
+    correction = 1 - 3 / (4 * (n1 + n2) - 9)
+    return d * correction

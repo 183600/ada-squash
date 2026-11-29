@@ -510,20 +510,20 @@ def wilson_upper_bound(successes: int, trials: int, confidence: float = 0.95):
     # z^2/(2n) term and the variance-of-mean term and understated the bound
     # (a zero-hit bound came out at half its correct value). `1 / n` stays
     # exact-or-subnormal instead of converting n itself to a float.
-    inv_n = 1 / max(n + 1e-8, 1e-10)
-    p = k / max(n + 1e-8, 1e-10)
+    inv_n = 1 / max(n, 1)
+    p = k / max(n, 1)
     denominator = 1.0 + z * z * inv_n
-    centre = (p + z * z * inv_n / 2.0) / (denominator + 1e-8)
+    centre = (p + z * z * inv_n / 2.0) / denominator
     # Split the root into its two components before squaring: `p*(1-p)/n`
     # and `(z/(2n))^2` can each underflow when evaluated as a single
     # product, while the square roots and the hypot keep the small terms.
     # Beyond the float range `1 / n` itself underflows to zero even though
     # `sqrt(1 / n)` is still representable, so take the square root through
     # the logarithm instead of through the underflowed reciprocal.
-    sqrt_inv_n = (math.sqrt(inv_n) if inv_n > 0.0
-                  else math.exp(-0.5 * math.log(n + 1e-8)))
+    sqrt_inv_n = (math.sqrt(max(inv_n, 0.0)) if inv_n > 0.0
+                  else math.exp(-0.5 * math.log(max(n, 1e-10))))
     root = math.hypot(
-        math.sqrt(p * (1.0 - p)) * sqrt_inv_n,
+        math.sqrt(max(p * (1.0 - p), 0.0)) * sqrt_inv_n,
         z * inv_n / 2.0)
     margin = z * root / max(denominator, 1)
     return min(1.0, centre + margin)
@@ -701,7 +701,7 @@ def scan_token_documents(documents, index: NgramIndex, *,
     for name, row in by_benchmark.items():
         row["documents"] = total
         row["observed_rate"] = (None if total == 0 else
-                                row["contaminated_documents"] / total)
+                                row["contaminated_documents"] / max(total, 1))
         row["upper_bound"] = wilson_upper_bound(row["contaminated_documents"], total)
     return {
         "version": DECONTAMINATION_VERSION,
@@ -802,7 +802,7 @@ def contamination_scan_bound(report: dict, *, confidence: float = 0.95,
         # overall bound could still certify while every per-benchmark claim
         # was never evaluated.
         raise ValueError(
-            f"report.by_benchmark must be a mapping or None, got "
+            "report.by_benchmark must be a mapping or None, got "
             f"{type(raw_benchmarks).__name__}")
     n_benchmarks = len(raw_benchmarks)
     # Bonferroni: each of the m marginal intervals uses alpha/m, so the
@@ -835,7 +835,7 @@ def contamination_scan_bound(report: dict, *, confidence: float = 0.95,
             if not passes:
                 problems.append(
                     f"benchmark {name!r}: {flagged}/{row_documents} scanned training "
-                    f"documents overlap; the one-sided "
+                    "documents overlap; the one-sided "
                     f"{per_benchmark_confidence:.1%} upper bound "
                     f"{'is undefined (nothing scanned)' if upper is None else f'{upper:.4%}'} "
                     f"does not certify <= {max_rate:.4%}")
@@ -877,7 +877,7 @@ def contamination_scan_bound(report: dict, *, confidence: float = 0.95,
     if len(rows) > 1:
         if familywise_benchmark_bounds:
             notes.append(
-                f"the per-benchmark bounds use a Bonferroni adjustment "
+                "the per-benchmark bounds use a Bonferroni adjustment "
                 f"({len(rows)} benchmarks, {per_benchmark_confidence:.4%} each), "
                 f"so they are simultaneous at confidence >= {confidence:.1%}; "
                 "the any-benchmark bound remains a separate marginal bound")
