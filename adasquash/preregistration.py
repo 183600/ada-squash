@@ -24,6 +24,7 @@ This module provides:
 from __future__ import annotations
 
 import hashlib
+import logging
 import json
 import os
 import subprocess
@@ -351,8 +352,8 @@ class PreregistrationRegistry:
                     with open(filepath) as f:
                         prereg = Preregistration.from_json(f.read())
                     self._index[prereg.fingerprint] = prereg
-                except (json.JSONDecodeError, KeyError):
-                    pass  # Skip malformed files
+                except (json.JSONDecodeError, KeyError) as exc:
+                    logging.warning("Skipping malformed preregistration file %s: %s", filepath, exc)
 
     def add(self, prereg: Preregistration) -> str:
         """Add a pre-registration to the registry."""
