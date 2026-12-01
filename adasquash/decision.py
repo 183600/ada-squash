@@ -292,7 +292,7 @@ def value_of_information(
         }
 
         loss = expected_loss(decision_rule, future_evidence, loss_fn, truth_probs)
-        future_losses.append(loss)
+        future_losses.append(loss.detach())
 
     expected_future_loss = (sum(future_losses) / max(len(future_losses), 1)) if future_losses else float("nan")
     voi = current_loss - expected_future_loss
@@ -435,37 +435,3 @@ def run_decision_analysis(
         final_recommendation=final_recommendation,
         sensitivity=sensitivity,
     )
-
-def _apply_multiple_comparison_correction(p_values, method="bonferroni"):
-    """Apply multiple comparison correction to a list of p-values.
-    
-    Added during code review to address missing multiple comparison correction.
-    
-    Args:
-        p_values: list/array of raw p-values
-        method: 'bonferroni' or 'holm' (Holm-Bonferroni)
-    
-    Returns:
-        corrected p-values (capped at 1.0)
-    """
-    import numpy as np
-    pvals = np.asarray(p_values, dtype=float)
-    n = len(pvals)
-    if n <= 1:
-        return pvals
-    
-    if method == "bonferroni":
-        return np.minimum(pvals * n, 1.0)
-    elif method == "holm":
-        sorted_idx = np.argsort(pvals)
-        corrected = np.empty(n)
-        for i, idx in enumerate(sorted_idx):
-            corrected[idx] = min(pvals[idx] * (n - i), 1.0)
-        # Enforce monotonicity
-        for i in range(1, n):
-            idx = sorted_idx[i]
-            prev_idx = sorted_idx[i - 1]
-            corrected[idx] = max(corrected[idx], corrected[prev_idx])
-        return corrected
-    else:
-        raise ValueError(f"Unknown correction method: {method}")

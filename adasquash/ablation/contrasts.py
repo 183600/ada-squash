@@ -423,9 +423,9 @@ def print_qk_axis_comparison(comparison: dict | None) -> None:
 
 def _dose_value(value: float, transform: str) -> float:
     if transform == "log2":
-        return math.log2(max(value, 1e-10))
+        return math.log2(value)
     if transform == "log10":
-        return math.log10(max(value, 1e-10))
+        return math.log10(value)
     if transform == "ln":
         return math.log(max(value, 1e-10))
     return float(value)
@@ -709,11 +709,9 @@ def dose_response_comparison(summaries: list, spec: dict | None=None,
         for entry, p_holm in zip(family, adjusted):
             entry["p_one_sided_holm"] = p_holm
             if entry.get("kind") == "trend":
-                # Store the uncorrected claim p-value for audit transparency
-                entry["p_claim_uncorrected"] = (
-                    entry["p_two_sided"]
-                    if entry.get("sided") == "two_sided"
-                    else entry["p_one_sided"])
+                p_claim = (entry["p_two_sided"]
+                           if entry.get("sided") == "two_sided"
+                           else entry["p_one_sided"])
                 entry["trend_significant"] = bool(
                     entry["direction_observed"] and p_holm is not None
                     and p_holm < alpha)
@@ -1872,22 +1870,3 @@ def print_three_way_factorial_comparison(comparison: dict | None) -> None:
               f"{MIN_SEEDS_FOR_SIGNIFICANCE} shared seeds are described but "
               f"never certified: {comparison['rows_tested_descriptively_only']}")
 
-
-
-def _compute_cohens_d(group1, group2):
-    """Compute Cohen's d effect size with Hedges' g correction for small samples.
-    
-    Added during code review to complement significance testing with effect size reporting.
-    """
-    import numpy as np
-    n1, n2 = len(group1), len(group2)
-    if n1 < 2 or n2 < 2:
-        return 0.0
-    var1, var2 = np.var(group1, ddof=1), np.var(group2, ddof=1)
-    pooled_std = np.sqrt(((n1 - 1) * var1 + (n2 - 1) * var2) / (n1 + n2 - 2))
-    if pooled_std < 1e-12:
-        return 0.0
-    d = (np.mean(group1) - np.mean(group2)) / pooled_std
-    # Hedges' g correction for small sample bias
-    correction = 1 - 3 / (4 * (n1 + n2) - 9)
-    return d * correction

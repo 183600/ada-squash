@@ -660,12 +660,12 @@ def _reg_incomplete_beta(a: float, b: float, x: float) -> float:
             cf = _betacf(a, b, x)
             if cf <= 0.0:
                 return 0.0
-            lr = log_bt + math.log(max(cf, 1e-10)) - math.log(max(a, 1e-10))
+            lr = log_bt + math.log(cf) - math.log(a)
             return min(1.0, math.exp(lr)) if lr > -745.0 else 0.0
         cf = _betacf(b, a, 1.0 - x)
         if cf <= 0.0:
             return 1.0
-        lr = log_bt + math.log(max(cf, 1e-10)) - math.log(max(b, 1e-10))
+        lr = log_bt + math.log(cf) - math.log(b)
         return 1.0 - (min(1.0, math.exp(lr)) if lr > -745.0 else 0.0)
     bt = math.exp(log_bt) if log_bt > -745.0 else 0.0
     if x < (a + 1.0) / (a + b + 2.0):
@@ -1274,7 +1274,7 @@ def _hedges_correction(df: float) -> float:
     try:
         log_j = (
             math.lgamma(df / 2.0)
-            - 0.5 * math.log(max(df / 2.0, 1e-10))
+            - 0.5 * math.log(df / 2.0)
             - math.lgamma((df - 1.0) / 2.0))
         j = math.exp(log_j)
     except OverflowError:
@@ -1363,7 +1363,7 @@ def _paired_mde(std: float, n: int, alpha: float, power: float) -> float:
     try:
         inverse_sqrt_n = 1.0 / math.sqrt(max(n, 0.0))
     except OverflowError:
-        inverse_sqrt_n = math.exp(-0.5 * math.log(max(n, 1e-10)))
+        inverse_sqrt_n = math.exp(-0.5 * math.log(n))
     result = critical * std * inverse_sqrt_n
     if math.isfinite(result) and result != 0.0:
         return result
@@ -1658,7 +1658,7 @@ def _tost_inverse_sqrt_n(n: int) -> float:
     try:
         return 1.0 / math.sqrt(max(n, 0.0))
     except OverflowError:
-        return math.exp(-0.5 * math.log(max(n, 1e-10)))
+        return math.exp(-0.5 * math.log(n))
 
 
 def _tost_power_at_n(std: float, n: int, margin: float, alpha: float,
@@ -2053,7 +2053,7 @@ def kendall_tau(x: Sequence[float], y: Sequence[float]) -> dict:
                 discordant += 1
     n_pairs = n * (n - 1) // 2
     tau_a = (concordant - discordant) / max(n_pairs, 1e-10)
-    denominator = math.sqrt(max(n_pairs - ties_x, 0.0) * (n_pairs - ties_y))
+    denominator = math.sqrt(max((n_pairs - ties_x, 0.0)) * (n_pairs - ties_y))
     tau_b = ((concordant - discordant) / max(denominator, 1)
              if denominator > 0.0 else None)
     return {
@@ -2130,7 +2130,7 @@ def kendall_tau_exact_p(tau_a: float, n: int) -> Optional[float]:
     upper = sum(counts[high_count:])
     overlap = (sum(counts[high_count:low_count + 1])
                if high_count <= low_count else 0)
-    p_value = (lower + upper - overlap) / total
+    p_value = (lower + upper - overlap) / (total + 1e-8)
     return min(1.0, max(0.0, p_value))
 
 
