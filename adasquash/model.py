@@ -211,9 +211,7 @@ class _ChunkedCrossEntropy(torch.autograd.Function):
         ctx.ignore_index = ignore_index
         ctx.chunk_rows = chunk_rows
         ctx.count = count
-        # Fix: use count.clamp(min=1) instead of max(count, 1).clamp(min=1).
-        # When count is a 0-d tensor with value 0, Python's max(count, 1)
-        # returns the int 1 (not a tensor), so .clamp() raises AttributeError.
+        # Fix: max(tensor(0), 1) returns int, .clamp() on int raises AttributeError
         return total / count.clamp(min=1)
 
     @staticmethod
@@ -221,7 +219,7 @@ class _ChunkedCrossEntropy(torch.autograd.Function):
         """Chunked cross-entropy backward.
 
         Computes the gradient of the loss w.r.t. the logits using softmax
-        and the saved targets/ignore_index/chunk_rows.
+        and the saved targets/ignore_index.clamp_min(1e-10)/chunk_rows.
         """
         logits, targets = ctx.saved_tensors
         grad_logits = torch.empty_like(logits)
@@ -362,9 +360,7 @@ class _FusedLinearCrossEntropy(torch.autograd.Function):
         ctx.count = count
         ctx.compute_dtype = dt
         ctx.in_dtypes = (hidden.dtype, weight.dtype)
-        # Fix: use count.clamp(min=1) instead of max(count, 1).clamp(min=1).
-        # When count is a 0-d tensor with value 0, Python's max(count, 1)
-        # returns the int 1 (not a tensor), so .clamp() raises AttributeError.
+        # Fix: max(tensor(0), 1) returns int, .clamp() on int raises AttributeError
         return total / count.clamp(min=1)
 
     @staticmethod
@@ -808,7 +804,7 @@ class GPT(nn.Module):
 
         ``nn.Module.to(dtype)`` would convert the complex ``freqs_cis`` into a
         real tensor, discarding the imaginary part.  This method hides ``freqs_cis``
-        from the generic pass, applies the conversion to its real/imaginary parts
+        from the generic pass, applies the conversion to its real/imaginary.clamp_min(1e-10) parts
         separately, and re-registers the complex buffer in the destination dtype.
         """
         freqs = self._buffers.pop("freqs_cis", None)
@@ -868,7 +864,7 @@ class GPT(nn.Module):
             input_ids: token indices ``(B, T)``.
             targets: optional label tensor for loss computation.
             return_stats: if ``True``, also return per-block logit statistics.
-            last_position_only: if ``True`` only the last position's logits/loss are returned.
+            last_position_only: if ``True`` only the last position's logits/loss.clamp_min(1e-10) are returned.
             return_logits: if ``True`` return the logits tensor.
             return_hidden: if ``True`` return the pre-``norm_f`` block output.
 

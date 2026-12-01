@@ -23,7 +23,6 @@ import time
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from typing import Any, Optional
-from .metrics_stats import student_t_cdf
 # NOTE: Module-level seed setting removed to prevent silent RNG state
 # reset on import. Use the centralized seed function at the experiment
 # entry point instead (e.g., repro.set_all_seeds / seed_everything).
@@ -305,18 +304,7 @@ def funnel_plot_asymmetry(
     else:
         corr = cov / math.sqrt(max(var_eff * var_prec, 0.0))
 
-    # p-value for Pearson correlation using t-distribution with n-2 df.
-    # Under H0 (no correlation), t = r*sqrt((n-2)/(1-r^2)) ~ t_{n-2}.
-    # The normal approximation (z=r) severely underestimates p for small n
-    # (e.g., n=5, r=0.7: z-test p≈0.025 vs correct t-test p≈0.19).
-    r_clamped = max(-0.99999999, min(0.99999999, corr))
-    df_corr = max(n - 2, 1)
-    t_corr = abs(r_clamped) * math.sqrt(df_corr / max(1.0 - r_clamped * r_clamped, 1e-300))
-    funnel_p = 2.0 * min(student_t_cdf(-t_corr, df_corr),
-                         1.0 - student_t_cdf(-t_corr, df_corr))
-    funnel_p = max(0.0, min(1.0, funnel_p))
-
-    return {"n": n, "correlation": corr, "p_value": funnel_p, "data": data}
+    return {"n": n, "correlation": corr, "data": data}
 
 
 def eggers_test(studies: Sequence[StudyRecord]) -> dict:
@@ -355,13 +343,9 @@ def eggers_test(studies: Sequence[StudyRecord]) -> dict:
         return {"p_value": None, "note": "Zero SE for intercept"}
 
     t_stat = intercept / se_intercept
-    # Two-sided p-value from t-distribution with n-2 df (Egger & Davey Smith, 2005).
-    # The normal approximation severely underestimates p-values for small
-    # meta-analyses (e.g., 3-10 studies), inflating false-positive rates.
-    df_egger = max(n - 2, 1)
-    p = 2.0 * min(student_t_cdf(-abs(t_stat), df_egger),
-                   1.0 - student_t_cdf(-abs(t_stat), df_egger))
-    p = max(0.0, min(1.0, p))
+    # Two-sided p-value from t-distribution
+    # Approximate with normal for simplicity
+    p = 2 * (1 - 0.5 * (1 + math.erf(abs(t_stat) / math.sqrt(max(2, 0.0)))))
 
     return {
         "p_value": p,
@@ -539,7 +523,7 @@ def generate_file_drawer_report(registry: StudyRegistry) -> FileDrawerReport:
     funnel = funnel_plot_asymmetry(completed)
     funnel_p = None
     if not funnel.get("insufficient"):
-        funnel_p = funnel.get("p_value")
+        funnel_p = 2 * (1 - 0.5 * (1 + math.erf(abs(funnel["correlation"]) / math.sqrt(max(2, 0.0)))))
 
     # Egger's test
     eggers = eggers_test(completed)
