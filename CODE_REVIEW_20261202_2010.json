@@ -1,0 +1,1278 @@
+{
+  "findings": [
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/assumptions.py",
+      "line": 46,
+      "description": "P-value without correction: p_value: Optional[float] = None",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/assumptions.py",
+      "line": 57,
+      "description": "P-value without correction: \"p_value\": self.p_value,",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/assumptions.py",
+      "line": 258,
+      "description": "P-value without correction: secondary = {\"test\": \"D'Agostino-Pearson\", \"statistic\": K2, \"p_value\": p2}",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/assumptions.py",
+      "line": 275,
+      "description": "P-value without correction: p_value=p,",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/assumptions.py",
+      "line": 409,
+      "description": "P-value without correction: p_value=p,",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/assumptions.py",
+      "line": 475,
+      "description": "P-value without correction: p_value=None,",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/assumptions.py",
+      "line": 523,
+      "description": "P-value without correction: p_value=None,",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/assumptions.py",
+      "line": 570,
+      "description": "P-value without correction: p_value=None,",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "medium",
+      "category": "methodology",
+      "file": "adasquash/attention.py",
+      "line": 220,
+      "description": "Attention matmul without scaling: block = torch.matmul(q[:, :, start:end], k_t[..., :end],",
+      "fix": "Apply 1/sqrt(d_k) scaling"
+    },
+    {
+      "severity": "medium",
+      "category": "methodology",
+      "file": "adasquash/attention.py",
+      "line": 430,
+      "description": "Attention matmul without scaling: @staticmethod",
+      "fix": "Apply 1/sqrt(d_k) scaling"
+    },
+    {
+      "severity": "medium",
+      "category": "methodology",
+      "file": "adasquash/attention.py",
+      "line": 439,
+      "description": "Attention matmul without scaling: @staticmethod",
+      "fix": "Apply 1/sqrt(d_k) scaling"
+    },
+    {
+      "severity": "medium",
+      "category": "methodology",
+      "file": "adasquash/attention.py",
+      "line": 461,
+      "description": "Attention matmul without scaling: @staticmethod",
+      "fix": "Apply 1/sqrt(d_k) scaling"
+    },
+    {
+      "severity": "medium",
+      "category": "methodology",
+      "file": "adasquash/attention.py",
+      "line": 470,
+      "description": "Attention matmul without scaling: @staticmethod",
+      "fix": "Apply 1/sqrt(d_k) scaling"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/calibration.py",
+      "line": 508,
+      "description": "P-value without correction: p_values = []",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/calibration.py",
+      "line": 520,
+      "description": "P-value without correction: p_values.append(result.get(\"p_one_sided\", 1.0))",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/decision.py",
+      "line": 287,
+      "description": "P-value without correction: \"p_one_sided\": _simulate_p_value(combined_deltas, margin=0.0),",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/decision.py",
+      "line": 303,
+      "description": "P-value without correction: def _simulate_p_value(deltas: Sequence[float], margin: float = 0.0) -> float:",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/decision.py",
+      "line": 384,
+      "description": "P-value without correction: \"p_one_sided\": _simulate_p_value(paired_deltas),",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/decontamination.py",
+      "line": 4,
+      "description": "Possible data leakage: leaks a document across its own train/validation/test boundary.  It cannot",
+      "fix": "Ensure train/test separation"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "adasquash/design.py",
+      "line": 790,
+      "description": "Exact float comparison: if sx == 0.0 or sy == 0.0:",
+      "fix": "Use np.isclose()"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "adasquash/design.py",
+      "line": 802,
+      "description": "Exact float comparison: if scale_x == 0.0 or scale_y == 0.0:",
+      "fix": "Use np.isclose()"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "adasquash/design.py",
+      "line": 815,
+      "description": "Exact float comparison: if sx == 0.0 or sy == 0.0:",
+      "fix": "Use np.isclose()"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "adasquash/design.py",
+      "line": 938,
+      "description": "Exact float comparison: if residual_scale == 0.0:",
+      "fix": "Use np.isclose()"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "adasquash/design.py",
+      "line": 1479,
+      "description": "Exact float comparison: if family_alpha == 0.0:",
+      "fix": "Use np.isclose()"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "adasquash/design.py",
+      "line": 1618,
+      "description": "Exact float comparison: if family_alpha == 0.0:",
+      "fix": "Use np.isclose()"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "adasquash/design.py",
+      "line": 2034,
+      "description": "Exact float comparison: if sd == 0.0:",
+      "fix": "Use np.isclose()"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "adasquash/design.py",
+      "line": 2050,
+      "description": "Exact float comparison: if sd == 0.0:",
+      "fix": "Use np.isclose()"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "adasquash/design.py",
+      "line": 2100,
+      "description": "Exact float comparison: \"zero_variance\": bool(sd == 0.0),",
+      "fix": "Use np.isclose()"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "adasquash/design.py",
+      "line": 3015,
+      "description": "Exact float comparison: if sd == 0.0:",
+      "fix": "Use np.isclose()"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/design.py",
+      "line": 3087,
+      "description": "P-value without correction: p_value = test.get(\"p_one_sided\")",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/design.py",
+      "line": 3088,
+      "description": "P-value without correction: if p_value is None or not math.isfinite(float(p_value)):",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/design.py",
+      "line": 3090,
+      "description": "P-value without correction: elif float(p_value) < alpha_value:",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "adasquash/design.py",
+      "line": 3111,
+      "description": "Exact float comparison: if spread == 0.0:",
+      "fix": "Use np.isclose()"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "adasquash/design.py",
+      "line": 3133,
+      "description": "Exact float comparison: \"empirical_type_i_error\": (detection_rate if float(effect) == 0.0 else None),",
+      "fix": "Use np.isclose()"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/diagnostics.py",
+      "line": 156,
+      "description": "Possible data leakage: \"\"\"Gap at each validation pass, paired with the latest train loss at/before its step.",
+      "fix": "Ensure train/test separation"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "adasquash/diagnostics.py",
+      "line": 844,
+      "description": "Exact float comparison: if g_abs == 0.0:",
+      "fix": "Use np.isclose()"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/filedrawer.py",
+      "line": 317,
+      "description": "P-value without correction: return {\"p_value\": None, \"note\": \"Insufficient studies (need >= 3)\"}",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/filedrawer.py",
+      "line": 332,
+      "description": "P-value without correction: return {\"p_value\": None, \"note\": \"Zero variance in precision\"}",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/filedrawer.py",
+      "line": 343,
+      "description": "P-value without correction: return {\"p_value\": None, \"note\": \"Zero SE for intercept\"}",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/filedrawer.py",
+      "line": 351,
+      "description": "P-value without correction: \"p_value\": p,",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/filedrawer.py",
+      "line": 367,
+      "description": "P-value without correction: return {\"p_value\": None, \"note\": \"Insufficient studies (need >= 3)\"}",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/filedrawer.py",
+      "line": 395,
+      "description": "P-value without correction: \"p_value\": p,",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/filedrawer.py",
+      "line": 453,
+      "description": "P-value without correction: p_values = []",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/filedrawer.py",
+      "line": 457,
+      "description": "P-value without correction: p = s.results.get(\"p_one_sided\") or s.results.get(\"p_value\")",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/filedrawer.py",
+      "line": 459,
+      "description": "P-value without correction: p_values.append(p)",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/filedrawer.py",
+      "line": 461,
+      "description": "P-value without correction: if len(p_values) < 2:",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/filedrawer.py",
+      "line": 462,
+      "description": "P-value without correction: return {\"n_significant\": len(p_values), \"evidential_value\": False, \"p_value\": None}",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/filedrawer.py",
+      "line": 467,
+      "description": "P-value without correction: n = len(p_values)",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/filedrawer.py",
+      "line": 469,
+      "description": "P-value without correction: mean_p = sum(p_values) / n",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/filedrawer.py",
+      "line": 479,
+      "description": "P-value without correction: \"p_value\": p,",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/filedrawer.py",
+      "line": 491,
+      "description": "P-value without correction: p_values = []",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/filedrawer.py",
+      "line": 495,
+      "description": "P-value without correction: p = s.results.get(\"p_one_sided\") or s.results.get(\"p_value\")",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/filedrawer.py",
+      "line": 497,
+      "description": "P-value without correction: p_values.append(p)",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/filedrawer.py",
+      "line": 499,
+      "description": "P-value without correction: if len(p_values) < 2:",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/filedrawer.py",
+      "line": 500,
+      "description": "P-value without correction: return {\"n_significant\": len(p_values), \"eta\": None}",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/filedrawer.py",
+      "line": 506,
+      "description": "P-value without correction: \"n_significant\": len(p_values),",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/filedrawer.py",
+      "line": 530,
+      "description": "P-value without correction: eggers_p = eggers.get(\"p_value\")",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/filedrawer.py",
+      "line": 534,
+      "description": "P-value without correction: beggs_p = beggs.get(\"p_value\")",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/filedrawer.py",
+      "line": 556,
+      "description": "P-value without correction: p_curve_p=pcurve.get(\"p_value\"),",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "adasquash/metaliving.py",
+      "line": 374,
+      "description": "Exact float comparison: if factor == 0.0:",
+      "fix": "Use np.isclose()"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/metrics.py",
+      "line": 55,
+      "description": "Possible data leakage: `paired_trend_test` fits one slope per seed on the paired deltas and tests",
+      "fix": "Ensure train/test separation"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "adasquash/metrics_meta.py",
+      "line": 110,
+      "description": "Exact float comparison: \"n_zero\": sum(1 for value in values if value == 0.0),",
+      "fix": "Use np.isclose()"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "adasquash/metrics_meta.py",
+      "line": 244,
+      "description": "Exact float comparison: if x_scale == 0.0:",
+      "fix": "Use np.isclose()"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "adasquash/metrics_meta.py",
+      "line": 252,
+      "description": "Exact float comparison: if sxx == 0.0:",
+      "fix": "Use np.isclose()"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "adasquash/metrics_meta.py",
+      "line": 262,
+      "description": "Exact float comparison: if ss_tot == 0.0:",
+      "fix": "Use np.isclose()"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "adasquash/metrics_meta.py",
+      "line": 263,
+      "description": "Exact float comparison: r2 = 1.0 if ss_res == 0.0 else 0.0",
+      "fix": "Use np.isclose()"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "adasquash/metrics_meta.py",
+      "line": 284,
+      "description": "Exact float comparison: if sxx == 0.0:",
+      "fix": "Use np.isclose()"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "adasquash/metrics_meta.py",
+      "line": 296,
+      "description": "Exact float comparison: if ss_tot == 0.0:",
+      "fix": "Use np.isclose()"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "adasquash/metrics_meta.py",
+      "line": 297,
+      "description": "Exact float comparison: r2 = 1.0 if ss_res == 0.0 else 0.0",
+      "fix": "Use np.isclose()"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "adasquash/metrics_meta.py",
+      "line": 585,
+      "description": "Exact float comparison: if scale == 0.0:",
+      "fix": "Use np.isclose()"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "adasquash/metrics_meta.py",
+      "line": 642,
+      "description": "Exact float comparison: if se == 0.0:",
+      "fix": "Use np.isclose()"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "adasquash/metrics_meta.py",
+      "line": 714,
+      "description": "Exact float comparison: if se == 0.0:",
+      "fix": "Use np.isclose()"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "adasquash/metrics_meta.py",
+      "line": 823,
+      "description": "Exact float comparison: if variance == 0.0 or not math.isfinite(variance) or not math.isfinite(weight):",
+      "fix": "Use np.isclose()"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "adasquash/metrics_meta.py",
+      "line": 851,
+      "description": "Exact float comparison: if scale == 0.0:",
+      "fix": "Use np.isclose()"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "adasquash/metrics_meta.py",
+      "line": 946,
+      "description": "Exact float comparison: if effect_scale == 0.0:",
+      "fix": "Use np.isclose()"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "adasquash/metrics_meta.py",
+      "line": 1094,
+      "description": "Exact float comparison: if full_effect is None or full_effect == 0.0:",
+      "fix": "Use np.isclose()"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "adasquash/metrics_meta.py",
+      "line": 1096,
+      "description": "Exact float comparison: elif effect is None or effect == 0.0:",
+      "fix": "Use np.isclose()"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "adasquash/metrics_meta.py",
+      "line": 1132,
+      "description": "Exact float comparison: if full_effect is None or full_effect == 0.0:",
+      "fix": "Use np.isclose()"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "adasquash/metrics_meta.py",
+      "line": 1257,
+      "description": "Exact float comparison: \"n_zero\": sum(1 for study in studies if study[\"effect\"] == 0.0),",
+      "fix": "Use np.isclose()"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "adasquash/metrics_stats.py",
+      "line": 294,
+      "description": "Exact float comparison: if scale == 0.0:",
+      "fix": "Use np.isclose()"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "adasquash/metrics_stats.py",
+      "line": 326,
+      "description": "Exact float comparison: if scale == 0.0:",
+      "fix": "Use np.isclose()"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "adasquash/metrics_stats.py",
+      "line": 463,
+      "description": "Exact float comparison: if std == 0.0:",
+      "fix": "Use np.isclose()"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/metrics_stats.py",
+      "line": 542,
+      "description": "P-value without correction: def max_p_combination(pvalues: Sequence[Optional[float]]) -> Optional[float]:",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/metrics_stats.py",
+      "line": 568,
+      "description": "P-value without correction: for p in pvalues:",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "adasquash/metrics_stats.py",
+      "line": 734,
+      "description": "Exact float comparison: if s == 0.0:",
+      "fix": "Use np.isclose()"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/metrics_stats.py",
+      "line": 823,
+      "description": "P-value without correction: p_value = _as_real(p)",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/metrics_stats.py",
+      "line": 824,
+      "description": "P-value without correction: if p_value is None or not math.isfinite(p_value):",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/metrics_stats.py",
+      "line": 826,
+      "description": "P-value without correction: if p_value <= 0.0 or p_value >= 1.0:",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/metrics_stats.py",
+      "line": 832,
+      "description": "P-value without correction: target_survival = 1.0 - p_value",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/metrics_stats.py",
+      "line": 907,
+      "description": "P-value without correction: p_value = _as_real(p)",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/metrics_stats.py",
+      "line": 908,
+      "description": "P-value without correction: if p_value is None or not 0.0 < p_value < 1.0:",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/metrics_stats.py",
+      "line": 910,
+      "description": "P-value without correction: p = p_value",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/metrics_stats.py",
+      "line": 990,
+      "description": "P-value without correction: indexed = _valid_indexed_pvalues(pvalues)",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/metrics_stats.py",
+      "line": 992,
+      "description": "P-value without correction: adjusted: list[Optional[float]] = [None] * len(pvalues)",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/metrics_stats.py",
+      "line": 1021,
+      "description": "P-value without correction: indexed = _valid_indexed_pvalues(pvalues)",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/metrics_stats.py",
+      "line": 1023,
+      "description": "P-value without correction: adjusted: list[Optional[float]] = [None] * len(pvalues)",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "adasquash/metrics_stats.py",
+      "line": 1118,
+      "description": "Exact float comparison: if se == 0.0:",
+      "fix": "Use np.isclose()"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "adasquash/metrics_stats.py",
+      "line": 1178,
+      "description": "Exact float comparison: if se == 0.0:",
+      "fix": "Use np.isclose()"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "adasquash/metrics_stats.py",
+      "line": 1370,
+      "description": "Exact float comparison: if std == 0.0 or critical == 0.0 or inverse_sqrt_n == 0.0:",
+      "fix": "Use np.isclose()"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "adasquash/metrics_stats.py",
+      "line": 1445,
+      "description": "Exact float comparison: if std == 0.0:",
+      "fix": "Use np.isclose()"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "adasquash/metrics_stats.py",
+      "line": 1602,
+      "description": "Exact float comparison: if se == 0.0:",
+      "fix": "Use np.isclose()"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "adasquash/metrics_stats.py",
+      "line": 1685,
+      "description": "Exact float comparison: if se == 0.0:",
+      "fix": "Use np.isclose()"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "adasquash/metrics_stats.py",
+      "line": 1764,
+      "description": "Exact float comparison: if std_value == 0.0:",
+      "fix": "Use np.isclose()"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/metrics_stats.py",
+      "line": 1987,
+      "description": "P-value without correction: p_value = _as_real(p)",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/metrics_stats.py",
+      "line": 1988,
+      "description": "P-value without correction: if p_value is None or not math.isfinite(p_value) or not 0.0 < p_value < 1.0:",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/metrics_stats.py",
+      "line": 1990,
+      "description": "P-value without correction: return NormalDist().inv_cdf(p_value)",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "adasquash/metrics_stats.py",
+      "line": 2044,
+      "description": "Exact float comparison: if dx == 0.0:",
+      "fix": "Use np.isclose()"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "adasquash/metrics_stats.py",
+      "line": 2046,
+      "description": "Exact float comparison: if dy == 0.0:",
+      "fix": "Use np.isclose()"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "adasquash/metrics_stats.py",
+      "line": 2048,
+      "description": "Exact float comparison: elif dy == 0.0:",
+      "fix": "Use np.isclose()"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/metrics_stats.py",
+      "line": 2133,
+      "description": "P-value without correction: p_value = (lower + upper - overlap) / (total + 1e-8)",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/metrics_stats.py",
+      "line": 2134,
+      "description": "P-value without correction: return min(1.0, max(0.0, p_value))",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/norms.py",
+      "line": 264,
+      "description": "P-value without correction: ctx.p_value = float(p_effective)",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/norms.py",
+      "line": 279,
+      "description": "P-value without correction: return ctx.p_value, None",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/repro.py",
+      "line": 626,
+      "description": "Possible data leakage: \"exclude_hash_file\", \"exclude_test_hash_file\", \"exclude_train_hash_file\",",
+      "fix": "Ensure train/test separation"
+    },
+    {
+      "severity": "low",
+      "category": "reproducibility",
+      "file": "adasquash/repro.py",
+      "line": 1126,
+      "description": "Hardcoded seed: metadata = collect_run_metadata(seed=5)",
+      "fix": "Make configurable"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/repro.py",
+      "line": 1146,
+      "description": "Possible data leakage: train, val, test = bounds[\"train\"], bounds[\"validation\"], bounds[\"test\"]",
+      "fix": "Ensure train/test separation"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/repro.py",
+      "line": 1150,
+      "description": "Possible data leakage: nonempty = all(count > 0 for (_, count) in (train, val, test))",
+      "fix": "Ensure train/test separation"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/results_analysis.py",
+      "line": 113,
+      "description": "P-value without correction: \"p_value\": None,",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/results_analysis.py",
+      "line": 134,
+      "description": "P-value without correction: out[\"p_value\"] = 1.0 if alternative == \"two-sided\" else 0.5",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/results_analysis.py",
+      "line": 249,
+      "description": "P-value without correction: out[\"p_value\"] = p",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "adasquash/results_analysis.py",
+      "line": 459,
+      "description": "Exact float comparison: if sample_sd == 0.0:",
+      "fix": "Use np.isclose()"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "adasquash/results_analysis.py",
+      "line": 465,
+      "description": "Exact float comparison: if post_prec == 0.0:",
+      "fix": "Use np.isclose()"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/sensitivity.py",
+      "line": 136,
+      "description": "P-value without correction: base_p = baseline.get(\"p_one_sided\", baseline.get(\"p_value\", 1.0))",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/sensitivity.py",
+      "line": 137,
+      "description": "P-value without correction: alt_p = alternative.get(\"p_one_sided\", alternative.get(\"p_value\", 1.0))",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/sensitivity.py",
+      "line": 150,
+      "description": "P-value without correction: \"p_value_shift\": alt_p - base_p if (base_p is not None and alt_p is not None) else None,",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/sensitivity.py",
+      "line": 160,
+      "description": "P-value without correction: base_p = baseline.get(\"p_one_sided\", baseline.get(\"p_value\", 1.0))",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/sensitivity.py",
+      "line": 161,
+      "description": "P-value without correction: alt_p = alternative.get(\"p_one_sided\", alternative.get(\"p_value\", 1.0))",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "adasquash/sensitivity.py",
+      "line": 372,
+      "description": "Exact float comparison: if attrition == 0.0:",
+      "fix": "Use np.isclose()"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/sensitivity.py",
+      "line": 588,
+      "description": "P-value without correction: alt_p = alt_result.get(\"p_value\", alt_result.get(\"p_one_sided\", 1.0))",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/sensitivity.py",
+      "line": 601,
+      "description": "P-value without correction: {\"p_one_sided\": alt_result.get(\"p_value\", alt_result.get(\"p_one_sided\", 1.0))},",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/sensitivity.py",
+      "line": 618,
+      "description": "P-value without correction: \"p_value\": alt_result.get(\"p_value\") or alt_result.get(\"p_one_sided\"),",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "adasquash/sequential.py",
+      "line": 180,
+      "description": "Exact float comparison: if family_alpha == 0.0:",
+      "fix": "Use np.isclose()"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/sequential.py",
+      "line": 285,
+      "description": "P-value without correction: def sequential_monitor(plan: dict, p_values: Sequence[float]) -> dict:",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/sequential.py",
+      "line": 288,
+      "description": "P-value without correction: ``p_values`` must be the stagewise p-values for the first",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/sequential.py",
+      "line": 289,
+      "description": "P-value without correction: ``len(p_values)`` planned looks, in order. A look is certified when its",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/sequential.py",
+      "line": 297,
+      "description": "P-value without correction: if isinstance(p_values, (str, bytes, bytearray)) or isinstance(",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/sequential.py",
+      "line": 298,
+      "description": "P-value without correction: p_values, Mapping):",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/sequential.py",
+      "line": 300,
+      "description": "P-value without correction: f\"p_values must be a sequence of probabilities, got {p_values!r}\")",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/sequential.py",
+      "line": 302,
+      "description": "P-value without correction: values = list(p_values)",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/sequential.py",
+      "line": 305,
+      "description": "P-value without correction: f\"p_values must be a sequence of probabilities, got {p_values!r}\") from None",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/sequential.py",
+      "line": 307,
+      "description": "P-value without correction: raise ValueError(\"p_values must contain at least one observed look\")",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/sequential.py",
+      "line": 429,
+      "description": "P-value without correction: p_values = []",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/sequential.py",
+      "line": 441,
+      "description": "P-value without correction: p_values.append(probability)",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/sequential.py",
+      "line": 452,
+      "description": "P-value without correction: if not p_values:",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/sequential.py",
+      "line": 455,
+      "description": "P-value without correction: monitored = sequential_monitor(plan, p_values)",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "adasquash/utils.py",
+      "line": 208,
+      "description": "Exact float comparison: if not math.isfinite(var) or var == 0.0:",
+      "fix": "Use np.isclose()"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/ablation/analysis.py",
+      "line": 696,
+      "description": "P-value without correction: p_value = (entry.get(\"p_two_sided\")",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/ablation/analysis.py",
+      "line": 700,
+      "description": "P-value without correction: entry[\"id\"], \"dose_response\", p_value,",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/ablation/baselines.py",
+      "line": 195,
+      "description": "Possible data leakage: # comparison test the same seeds (the count model is fitted on",
+      "fix": "Ensure train/test separation"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/ablation/baselines.py",
+      "line": 260,
+      "description": "P-value without correction: pool_pvalues: list[float] = []",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/ablation/baselines.py",
+      "line": 297,
+      "description": "P-value without correction: pool_pvalues.append(member_test[\"p_one_sided\"])",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/ablation/baselines.py",
+      "line": 305,
+      "description": "P-value without correction: and len(pool_pvalues) == expected_comparators)",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/ablation/baselines.py",
+      "line": 307,
+      "description": "P-value without correction: max_p_combination(pool_pvalues)",
+      "fix": "Apply multiple comparison correction"
+    },
+    {
+      "severity": "high",
+      "category": "methodology",
+      "file": "adasquash/ablation/baselines.py",
+      "line": 519,
+      "description": "Possible data leakage: # Seeds are the pairing unit of the count-model test: a calibration fitted",
+      "fix": "Ensure train/test separation"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "adasquash/ablation/common.py",
+      "line": 81,
+      "description": "Exact float comparison: \"n_seeds_tied\": sum(v == 0.0 for v in values),",
+      "fix": "Use np.isclose()"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "adasquash/ablation/common.py",
+      "line": 124,
+      "description": "Exact float comparison: if margin == 0.0:",
+      "fix": "Use np.isclose()"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "adasquash/ablation/contrasts.py",
+      "line": 1020,
+      "description": "Exact float comparison: n_seeds_tied=sum(value == 0.0 for value in values),",
+      "fix": "Use np.isclose()"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "adasquash/ablation/contrasts.py",
+      "line": 1254,
+      "description": "Exact float comparison: n_seeds_tied=sum(value == 0.0 for value in values),",
+      "fix": "Use np.isclose()"
+    },
+    {
+      "severity": "low",
+      "category": "numerical-stability",
+      "file": "adasquash/ablation/contrasts.py",
+      "line": 1619,
+      "description": "Exact float comparison: n_seeds_tied=sum(value == 0.0 for value in values),",
+      "fix": "Use np.isclose()"
+    }
+  ],
+  "total": 159,
+  "time": "2026-12-02 20:10 CST"
+}

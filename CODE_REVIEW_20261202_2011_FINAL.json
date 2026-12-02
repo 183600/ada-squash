@@ -1,0 +1,553 @@
+{
+  "repo": "ada-squash",
+  "total_findings": 68,
+  "real_bugs": 68,
+  "methodology": 0,
+  "time": "2026-12-02T20:11:26.297854",
+  "findings": [
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/ada-squash/adasquash/costing.py",
+      "line": 399,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/ada-squash/adasquash/costing.py",
+      "line": 359,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/ada-squash/adasquash/costing.py",
+      "line": 403,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/ada-squash/adasquash/decision.py",
+      "line": 168,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/ada-squash/adasquash/decision.py",
+      "line": 206,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/ada-squash/adasquash/design.py",
+      "line": 2733,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/ada-squash/adasquash/design.py",
+      "line": 2749,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/ada-squash/adasquash/design.py",
+      "line": 3095,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "potential-bug",
+      "file": "/root/userdata/workspace/code-review/ada-squash/adasquash/design.py",
+      "line": 582,
+      "description": "Division by len() result - potential ZeroDivisionError if empty",
+      "fix": "Add zero-check before division: `if len(x) > 0:`"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/ada-squash/adasquash/design.py",
+      "line": 2736,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/ada-squash/adasquash/design.py",
+      "line": 2753,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "potential-bug",
+      "file": "/root/userdata/workspace/code-review/ada-squash/adasquash/design.py",
+      "line": 985,
+      "description": "Division by len() result - potential ZeroDivisionError if empty",
+      "fix": "Add zero-check before division: `if len(x) > 0:`"
+    },
+    {
+      "severity": "medium",
+      "category": "potential-bug",
+      "file": "/root/userdata/workspace/code-review/ada-squash/adasquash/design.py",
+      "line": 988,
+      "description": "Division by len() result - potential ZeroDivisionError if empty",
+      "fix": "Add zero-check before division: `if len(x) > 0:`"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/ada-squash/adasquash/design.py",
+      "line": 2569,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/ada-squash/adasquash/design.py",
+      "line": 2577,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/ada-squash/adasquash/design.py",
+      "line": 2663,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/ada-squash/adasquash/design.py",
+      "line": 2686,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/ada-squash/adasquash/design.py",
+      "line": 2671,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/ada-squash/adasquash/design.py",
+      "line": 2691,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/ada-squash/adasquash/design.py",
+      "line": 2523,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/ada-squash/adasquash/design.py",
+      "line": 2529,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/ada-squash/adasquash/diagnostics.py",
+      "line": 972,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/ada-squash/adasquash/diagnostics.py",
+      "line": 1166,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/ada-squash/adasquash/diagnostics.py",
+      "line": 936,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/ada-squash/adasquash/diagnostics.py",
+      "line": 937,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/ada-squash/adasquash/diagnostics.py",
+      "line": 993,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/ada-squash/adasquash/diagnostics.py",
+      "line": 997,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/ada-squash/adasquash/diagnostics.py",
+      "line": 998,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/ada-squash/adasquash/diagnostics.py",
+      "line": 1035,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/ada-squash/adasquash/diagnostics.py",
+      "line": 1054,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/ada-squash/adasquash/diagnostics.py",
+      "line": 1220,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/ada-squash/adasquash/diagnostics.py",
+      "line": 1238,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/ada-squash/adasquash/diagnostics.py",
+      "line": 1239,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/ada-squash/adasquash/diagnostics.py",
+      "line": 1240,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/ada-squash/adasquash/diagnostics.py",
+      "line": 938,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/ada-squash/adasquash/diagnostics.py",
+      "line": 939,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/ada-squash/adasquash/diagnostics.py",
+      "line": 940,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/ada-squash/adasquash/diagnostics.py",
+      "line": 941,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/ada-squash/adasquash/diagnostics.py",
+      "line": 942,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/ada-squash/adasquash/diagnostics.py",
+      "line": 943,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/ada-squash/adasquash/diagnostics.py",
+      "line": 947,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/ada-squash/adasquash/diagnostics.py",
+      "line": 948,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/ada-squash/adasquash/diagnostics.py",
+      "line": 1012,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/ada-squash/adasquash/efficiency.py",
+      "line": 573,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/ada-squash/adasquash/efficiency.py",
+      "line": 479,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/ada-squash/adasquash/efficiency.py",
+      "line": 561,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/ada-squash/adasquash/efficiency.py",
+      "line": 592,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/ada-squash/adasquash/efficiency.py",
+      "line": 350,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/ada-squash/adasquash/efficiency.py",
+      "line": 351,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/ada-squash/adasquash/metrics_meta.py",
+      "line": 226,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/ada-squash/adasquash/metrics_meta.py",
+      "line": 1118,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/ada-squash/adasquash/metrics_meta.py",
+      "line": 1135,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/ada-squash/adasquash/provenance.py",
+      "line": 160,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/ada-squash/adasquash/provenance.py",
+      "line": 392,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/ada-squash/adasquash/provenance.py",
+      "line": 398,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/ada-squash/adasquash/provenance.py",
+      "line": 517,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/ada-squash/adasquash/provenance.py",
+      "line": 395,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/ada-squash/adasquash/provenance.py",
+      "line": 408,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/ada-squash/adasquash/ablation/analysis.py",
+      "line": 369,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/ada-squash/adasquash/ablation/analysis.py",
+      "line": 751,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/ada-squash/adasquash/ablation/analysis.py",
+      "line": 759,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/ada-squash/adasquash/ablation/analysis.py",
+      "line": 824,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/ada-squash/adasquash/ablation/baselines.py",
+      "line": 722,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/ada-squash/adasquash/ablation/baselines.py",
+      "line": 380,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/ada-squash/adasquash/ablation/cli.py",
+      "line": 529,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/ada-squash/adasquash/ablation/common.py",
+      "line": 223,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/ada-squash/adasquash/ablation/common.py",
+      "line": 236,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    },
+    {
+      "severity": "medium",
+      "category": "python-bug",
+      "file": "/root/userdata/workspace/code-review/ada-squash/adasquash/ablation/common.py",
+      "line": 226,
+      "description": "Using 'is' for value comparison instead of '==' - may fail for cached integers",
+      "fix": "Use == for value comparison, 'is' only for None/identity checks"
+    }
+  ]
+}
