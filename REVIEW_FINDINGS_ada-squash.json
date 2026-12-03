@@ -1,0 +1,1173 @@
+{
+  "repo": "ada-squash",
+  "files_reviewed": 97,
+  "total_lines": 67005,
+  "total_issues": 144,
+  "severity_summary": {
+    "LOW": 133,
+    "HIGH": 1,
+    "MEDIUM": 10
+  },
+  "issue_types": {
+    "UNUSED_IMPORT": 95,
+    "NO_MULTIPLE_TESTING_CORRECTION": 1,
+    "MISSING_RANDOM_SEED": 1,
+    "UNJUSTIFIED_HYPERPARAMETER": 6,
+    "SWALLOWED_EXCEPTION": 9,
+    "UNDOCUMENTED_SEED": 32
+  },
+  "issues": [
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "adasquash/_caching.py",
+      "line": 14,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "adasquash/_validation.py",
+      "line": 1,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "adasquash/ablation/analysis.py",
+      "line": 1,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "adasquash/ablation/baselines.py",
+      "line": 1,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "adasquash/ablation/cli.py",
+      "line": 1,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "adasquash/ablation/common.py",
+      "line": 1,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "adasquash/ablation/contrasts.py",
+      "line": 1,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "adasquash/ablation/matrix.py",
+      "line": 1,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "adasquash/ablation/runner.py",
+      "line": 1,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "adasquash/metrics_classification.py",
+      "line": 1,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "adasquash/metrics_meta.py",
+      "line": 1,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "NO_MULTIPLE_TESTING_CORRECTION",
+      "severity": "HIGH",
+      "file": "adasquash/metrics_meta.py",
+      "line": 43,
+      "message": "Multiple comparisons without correction (Bonferroni/FDR/Holm)",
+      "detail": "can return ``p < 0.05`` from three consistent runs, while a"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "adasquash/metrics_stats.py",
+      "line": 1,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "adasquash/sequential.py",
+      "line": 50,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "ci_gate.py",
+      "line": 19,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "ci_gate.py",
+      "line": 134,
+      "message": "Potentially unused import: torch",
+      "detail": "import torch"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "scripts/__init__.py",
+      "line": 1,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "scripts/ablation.py",
+      "line": 1,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "scripts/analyze_errors.py",
+      "line": 1,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "scripts/audit_benchmark_contamination.py",
+      "line": 53,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "scripts/audit_data.py",
+      "line": 1,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "scripts/audit_data.py",
+      "line": 114,
+      "message": "Potentially unused import: minhash_signature",
+      "detail": "from scripts.audit_near_duplicate import minhash_signature"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "scripts/audit_data.py",
+      "line": 114,
+      "message": "Potentially unused import: token_shingles",
+      "detail": "from scripts.audit_near_duplicate import token_shingles"
+    },
+    {
+      "type": "MISSING_RANDOM_SEED",
+      "severity": "MEDIUM",
+      "file": "scripts/audit_data.py",
+      "line": 1,
+      "message": "Training/experiment code may be missing random seed initialization",
+      "detail": "Ensure reproducibility by setting seeds for all random sources"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "scripts/audit_near_duplicate.py",
+      "line": 1,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "scripts/audit_study.py",
+      "line": 13,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "scripts/audit_validation.py",
+      "line": 1,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "scripts/baseline_simple.py",
+      "line": 1,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "scripts/benchmark_efficiency.py",
+      "line": 1,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "scripts/calibrate_paired_sd.py",
+      "line": 1,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "scripts/check_fp8_stability.py",
+      "line": 1,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "scripts/check_scale_replication.py",
+      "line": 1,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "scripts/check_w8a8_ppl.py",
+      "line": 1,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "scripts/compare_arms.py",
+      "line": 1,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "scripts/compare_sealed_tests.py",
+      "line": 1,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "scripts/eval_downstream.py",
+      "line": 1,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "scripts/eval_downstream.py",
+      "line": 301,
+      "message": "Potentially unused import: lm_eval",
+      "detail": "import lm_eval"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "scripts/metrics_selfcheck.py",
+      "line": 10,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "scripts/moe_scale_sweep.py",
+      "line": 1,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "scripts/result_analysis_report.py",
+      "line": 9,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "scripts/run_needle.py",
+      "line": 1,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "scripts/sanity_overfit.py",
+      "line": 1,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "scripts/train_config.py",
+      "line": 1,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNJUSTIFIED_HYPERPARAMETER",
+      "severity": "LOW",
+      "file": "scripts/train_config.py",
+      "line": 346,
+      "message": "Learning rate set without justification/comment",
+      "detail": "AdamW([probe], lr=0.0, fused=True).step()"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "scripts/train_gpt2.py",
+      "line": 1,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "scripts/train_llama_depth_sweep.py",
+      "line": 1,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "scripts/train_moe_tiny.py",
+      "line": 22,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "scripts/train_runtime.py",
+      "line": 1,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "scripts/tune.py",
+      "line": 62,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_benchmark_decontamination.py",
+      "line": 17,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_config_contracts.py",
+      "line": 1,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "SWALLOWED_EXCEPTION",
+      "severity": "MEDIUM",
+      "file": "tests/test_config_contracts.py",
+      "line": 19,
+      "message": "Exception caught but silently ignored (pass)",
+      "detail": "At minimum, log the exception"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_data_audit_log.py",
+      "line": 4,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_data_methodology.py",
+      "line": 21,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_data_sensitivity.py",
+      "line": 4,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_data_shift_fine.py",
+      "line": 4,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_design_power_planning.py",
+      "line": 16,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_dose_response.py",
+      "line": 10,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_exclusion_policy.py",
+      "line": 21,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_exclusion_policy.py",
+      "line": 48,
+      "message": "Random seed set without documenting the reason",
+      "detail": "_np.random.seed(42)"
+    },
+    {
+      "type": "SWALLOWED_EXCEPTION",
+      "severity": "MEDIUM",
+      "file": "tests/test_exclusion_policy.py",
+      "line": 49,
+      "message": "Exception caught but silently ignored (pass)",
+      "detail": "At minimum, log the exception"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_execution_identity.py",
+      "line": 12,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_experimental_design.py",
+      "line": 16,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_factorial_power_planning.py",
+      "line": 17,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "SWALLOWED_EXCEPTION",
+      "severity": "MEDIUM",
+      "file": "tests/test_factorial_power_planning.py",
+      "line": 50,
+      "message": "Exception caught but silently ignored (pass)",
+      "detail": "At minimum, log the exception"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_meta_analysis.py",
+      "line": 27,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "SWALLOWED_EXCEPTION",
+      "severity": "MEDIUM",
+      "file": "tests/test_meta_analysis.py",
+      "line": 58,
+      "message": "Exception caught but silently ignored (pass)",
+      "detail": "At minimum, log the exception"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_methodology.py",
+      "line": 17,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_moe_init.py",
+      "line": 18,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_moe_init.py",
+      "line": 88,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(1234)"
+    },
+    {
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_moe_init.py",
+      "line": 93,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(9876)"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_norms.py",
+      "line": 28,
+      "message": "Potentially unused import: json",
+      "detail": "import json"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_norms.py",
+      "line": 33,
+      "message": "Potentially unused import: nn",
+      "detail": "from torch import nn"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_norms.py",
+      "line": 35,
+      "message": "Potentially unused import: DyTCDI",
+      "detail": "from adasquash import DyTCDI"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_norms.py",
+      "line": 35,
+      "message": "Potentially unused import: DyTDI",
+      "detail": "from adasquash import DyTDI"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_norms.py",
+      "line": 35,
+      "message": "Potentially unused import: KurtosisMeter",
+      "detail": "from adasquash import KurtosisMeter"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_norms.py",
+      "line": 35,
+      "message": "Potentially unused import: LossSpikeCounter",
+      "detail": "from adasquash import LossSpikeCounter"
+    },
+    {
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_norms.py",
+      "line": 124,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(0)"
+    },
+    {
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_norms.py",
+      "line": 212,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(0)"
+    },
+    {
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_norms.py",
+      "line": 237,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(0)"
+    },
+    {
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_norms.py",
+      "line": 335,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(0)"
+    },
+    {
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_norms.py",
+      "line": 349,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(0)"
+    },
+    {
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_norms.py",
+      "line": 360,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(0)"
+    },
+    {
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_norms.py",
+      "line": 440,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(0)"
+    },
+    {
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_norms.py",
+      "line": 596,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(0)"
+    },
+    {
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_norms.py",
+      "line": 623,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(0)"
+    },
+    {
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_norms.py",
+      "line": 643,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(1)"
+    },
+    {
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_norms.py",
+      "line": 692,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(0)"
+    },
+    {
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_norms.py",
+      "line": 708,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(0)"
+    },
+    {
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_norms.py",
+      "line": 725,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(0)"
+    },
+    {
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_norms.py",
+      "line": 747,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(0)"
+    },
+    {
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_norms.py",
+      "line": 775,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(0)"
+    },
+    {
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_norms.py",
+      "line": 808,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(0)"
+    },
+    {
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_norms.py",
+      "line": 837,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(0)"
+    },
+    {
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_norms.py",
+      "line": 864,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(0)"
+    },
+    {
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_norms.py",
+      "line": 891,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(0)"
+    },
+    {
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_norms.py",
+      "line": 943,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(0)"
+    },
+    {
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_norms.py",
+      "line": 981,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(0)"
+    },
+    {
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_norms.py",
+      "line": 1039,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(0)"
+    },
+    {
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_norms.py",
+      "line": 1059,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(0)"
+    },
+    {
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_norms.py",
+      "line": 1139,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(0)"
+    },
+    {
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_norms.py",
+      "line": 1165,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(0)"
+    },
+    {
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_norms.py",
+      "line": 1343,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(11)"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_norms_training.py",
+      "line": 35,
+      "message": "Potentially unused import: NORM_REGISTRY",
+      "detail": "from adasquash import NORM_REGISTRY"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_norms_training.py",
+      "line": 35,
+      "message": "Potentially unused import: DyTC",
+      "detail": "from adasquash import DyTC"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_norms_training.py",
+      "line": 35,
+      "message": "Potentially unused import: DyTCDI",
+      "detail": "from adasquash import DyTCDI"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_norms_training.py",
+      "line": 35,
+      "message": "Potentially unused import: DyTDI",
+      "detail": "from adasquash import DyTDI"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_norms_training.py",
+      "line": 35,
+      "message": "Potentially unused import: DyTP",
+      "detail": "from adasquash import DyTP"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_norms_training.py",
+      "line": 35,
+      "message": "Potentially unused import: DyTS",
+      "detail": "from adasquash import DyTS"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_norms_training.py",
+      "line": 35,
+      "message": "Potentially unused import: LayerNorm",
+      "detail": "from adasquash import LayerNorm"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_norms_training.py",
+      "line": 35,
+      "message": "Potentially unused import: RMSNorm",
+      "detail": "from adasquash import RMSNorm"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_norms_training.py",
+      "line": 35,
+      "message": "Potentially unused import: build_llama_tiny_1b",
+      "detail": "from adasquash import build_llama_tiny_1b"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_norms_training.py",
+      "line": 35,
+      "message": "Potentially unused import: count_parameters",
+      "detail": "from adasquash import count_parameters"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_norms_training.py",
+      "line": 35,
+      "message": "Potentially unused import: generalized_softsign",
+      "detail": "from adasquash import generalized_softsign"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_norms_training.py",
+      "line": 58,
+      "message": "Potentially unused import: apply_rope",
+      "detail": "from adasquash.attention import apply_rope"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_norms_training.py",
+      "line": 59,
+      "message": "Potentially unused import: cross_entropy_mean",
+      "detail": "from adasquash.model import cross_entropy_mean"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_norms_training.py",
+      "line": 60,
+      "message": "Potentially unused import: QKSquash",
+      "detail": "from adasquash.norms import QKSquash"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_norms_training.py",
+      "line": 1047,
+      "message": "Potentially unused import: lm_eval",
+      "detail": "import lm_eval"
+    },
+    {
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_norms_training.py",
+      "line": 67,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(0)"
+    },
+    {
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_norms_training.py",
+      "line": 125,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(0)"
+    },
+    {
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_norms_training.py",
+      "line": 162,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(0)"
+    },
+    {
+      "type": "UNJUSTIFIED_HYPERPARAMETER",
+      "severity": "LOW",
+      "file": "tests/test_norms_training.py",
+      "line": 401,
+      "message": "Learning rate set without justification/comment",
+      "detail": "opt = torch.optim.SGD([torch.nn.Parameter(torch.zeros(1))], lr=6e-4)"
+    },
+    {
+      "type": "UNJUSTIFIED_HYPERPARAMETER",
+      "severity": "LOW",
+      "file": "tests/test_norms_training.py",
+      "line": 421,
+      "message": "Learning rate set without justification/comment",
+      "detail": "ckpt_args = dict(max_steps=10000, warmup=500, min_lr_ratio=0.1, lr=6e-4,"
+    },
+    {
+      "type": "UNJUSTIFIED_HYPERPARAMETER",
+      "severity": "LOW",
+      "file": "tests/test_norms_training.py",
+      "line": 424,
+      "message": "Learning rate set without justification/comment",
+      "detail": "lr=6e-4, weight_decay=0.1, beta1=0.9, beta2=0.95,"
+    },
+    {
+      "type": "UNJUSTIFIED_HYPERPARAMETER",
+      "severity": "LOW",
+      "file": "tests/test_norms_training.py",
+      "line": 445,
+      "message": "Learning rate set without justification/comment",
+      "detail": "ckpt_args = dict(max_steps=10000, warmup=500, min_lr_ratio=0.1, lr=6e-4,"
+    },
+    {
+      "type": "UNJUSTIFIED_HYPERPARAMETER",
+      "severity": "LOW",
+      "file": "tests/test_norms_training.py",
+      "line": 448,
+      "message": "Learning rate set without justification/comment",
+      "detail": "lr=6e-4, weight_decay=0.1, beta1=0.9, beta2=0.95,"
+    },
+    {
+      "type": "SWALLOWED_EXCEPTION",
+      "severity": "MEDIUM",
+      "file": "tests/test_norms_training.py",
+      "line": 1049,
+      "message": "Exception caught but silently ignored (pass)",
+      "detail": "At minimum, log the exception"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_pilot_calibration.py",
+      "line": 14,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_power_analysis.py",
+      "line": 16,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_provenance.py",
+      "line": 9,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_randomization_inference.py",
+      "line": 10,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_randomization_inference.py",
+      "line": 12,
+      "message": "Potentially unused import: math",
+      "detail": "import math"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_reproducibility.py",
+      "line": 10,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "SWALLOWED_EXCEPTION",
+      "severity": "MEDIUM",
+      "file": "tests/test_reproducibility.py",
+      "line": 26,
+      "message": "Exception caught but silently ignored (pass)",
+      "detail": "At minimum, log the exception"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_results_analysis.py",
+      "line": 24,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_results_analysis_advanced.py",
+      "line": 3,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_results_analysis_advanced.py",
+      "line": 5,
+      "message": "Potentially unused import: math",
+      "detail": "import math"
+    },
+    {
+      "type": "SWALLOWED_EXCEPTION",
+      "severity": "MEDIUM",
+      "file": "tests/test_results_analysis_advanced.py",
+      "line": 43,
+      "message": "Exception caught but silently ignored (pass)",
+      "detail": "At minimum, log the exception"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_sequential_monitoring.py",
+      "line": 11,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "SWALLOWED_EXCEPTION",
+      "severity": "MEDIUM",
+      "file": "tests/test_sequential_monitoring.py",
+      "line": 41,
+      "message": "Exception caught but silently ignored (pass)",
+      "detail": "At minimum, log the exception"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_study_budget.py",
+      "line": 11,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "SWALLOWED_EXCEPTION",
+      "severity": "MEDIUM",
+      "file": "tests/test_study_budget.py",
+      "line": 39,
+      "message": "Exception caught but silently ignored (pass)",
+      "detail": "At minimum, log the exception"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_three_way_factorial.py",
+      "line": 18,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_three_way_factorial.py",
+      "line": 30,
+      "message": "Potentially unused import: THREE_WAY_FACTORIAL_SPEC",
+      "detail": "from scripts.ablation import THREE_WAY_FACTORIAL_SPEC"
+    }
+  ]
+}

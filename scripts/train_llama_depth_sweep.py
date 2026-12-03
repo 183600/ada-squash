@@ -868,7 +868,7 @@ def cross_depth_trend_analysis(comparison: dict, alpha: float = 0.05) -> dict:
             all_seeds - common, key=_seed_sort_key)
         if len(usable) >= 2 and common:
             depths = [float(row["depth"]) for row in usable]
-            doses = [math.log2(depth) for depth in depths]
+            doses = [math.log2(max(depth, 1e-12)) for depth in depths]
             per_seed_values = {
                 str(seed): [float(row["per_seed_delta"][seed])
                             for row in usable]
