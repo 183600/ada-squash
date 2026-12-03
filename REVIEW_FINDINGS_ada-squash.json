@@ -1,1202 +1,1173 @@
 {
   "repo": "ada-squash",
   "files_reviewed": 97,
-  "total_findings": 149,
-  "high": 28,
-  "medium": 88,
-  "low": 33,
-  "findings": [
+  "total_lines": 67005,
+  "total_issues": 144,
+  "severity_summary": {
+    "LOW": 133,
+    "HIGH": 1,
+    "MEDIUM": 10
+  },
+  "issue_types": {
+    "UNUSED_IMPORT": 95,
+    "NO_MULTIPLE_TESTING_CORRECTION": 1,
+    "MISSING_RANDOM_SEED": 1,
+    "UNJUSTIFIED_HYPERPARAMETER": 6,
+    "SWALLOWED_EXCEPTION": 9,
+    "UNDOCUMENTED_SEED": 32
+  },
+  "issues": [
     {
-      "file": "/root/userdata/workspace/ada-squash/adasquash/diagnostics.py",
-      "line": 1283,
-      "severity": "high",
-      "category": "gradient",
-      "description": ".item() called on tensor in loss computation - breaks gradient flow",
-      "suggestion": "Remove .item() call; use tensor directly for backpropagation"
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "adasquash/_caching.py",
+      "line": 14,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
     },
     {
-      "file": "/root/userdata/workspace/ada-squash/tests/test_norms.py",
-      "line": 341,
-      "severity": "high",
-      "category": "gradient",
-      "description": ".item() called on tensor in loss computation - breaks gradient flow",
-      "suggestion": "Remove .item() call; use tensor directly for backpropagation"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/tests/test_norms.py",
-      "line": 345,
-      "severity": "high",
-      "category": "gradient",
-      "description": ".item() called on tensor in loss computation - breaks gradient flow",
-      "suggestion": "Remove .item() call; use tensor directly for backpropagation"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/tests/test_norms.py",
-      "line": 342,
-      "severity": "high",
-      "category": "gradient",
-      "description": ".item() called on tensor in loss computation - breaks gradient flow",
-      "suggestion": "Remove .item() call; use tensor directly for backpropagation"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/adasquash/metrics_stats.py",
-      "line": 1277,
-      "severity": "high",
-      "category": "numerical",
-      "description": "log() call without zero-protection: - 0.5 * math.log(df / 2.0)",
-      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/adasquash/metrics_stats.py",
-      "line": 1277,
-      "severity": "high",
-      "category": "numerical",
-      "description": "log() call without zero-protection: - 0.5 * math.log(df / 2.0)",
-      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/adasquash/norms.py",
-      "line": 46,
-      "severity": "high",
-      "category": "numerical",
-      "description": "log() call without zero-protection: v = math.log(torch.finfo(dtype).tiny)",
-      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/adasquash/norms.py",
-      "line": 46,
-      "severity": "high",
-      "category": "numerical",
-      "description": "log() call without zero-protection: v = math.log(torch.finfo(dtype).tiny)",
-      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/scripts/baseline_simple.py",
-      "line": 207,
-      "severity": "high",
-      "category": "numerical",
-      "description": "log() call without zero-protection: return float(-unigram_probs(counts, n_symbols, k)[split[\"y\"]].log().mean())",
-      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/scripts/baseline_simple.py",
-      "line": 218,
-      "severity": "high",
-      "category": "numerical",
-      "description": "log() call without zero-protection: return float(-p.log().mean())",
-      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/scripts/baseline_simple.py",
-      "line": 231,
-      "severity": "high",
-      "category": "numerical",
-      "description": "log() call without zero-protection: return float(-p.log().mean())",
-      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/scripts/baseline_simple.py",
-      "line": 237,
-      "severity": "high",
-      "category": "numerical",
-      "description": "log() call without zero-protection: return float(-p.log().mean())",
-      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/scripts/baseline_simple.py",
-      "line": 258,
-      "severity": "high",
-      "category": "numerical",
-      "description": "log() call without zero-protection: return {\"ce_nats\": float(-p.log().mean()),",
-      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/scripts/baseline_simple.py",
-      "line": 374,
-      "severity": "high",
-      "category": "numerical",
-      "description": "log() call without zero-protection: record[\"predictors\"][\"uniform_vocab\"] = math.log(args.vocab_size)",
-      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/scripts/baseline_simple.py",
-      "line": 374,
-      "severity": "high",
-      "category": "numerical",
-      "description": "log() call without zero-protection: record[\"predictors\"][\"uniform_vocab\"] = math.log(args.vocab_size)",
-      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/scripts/baseline_simple.py",
-      "line": 375,
-      "severity": "high",
-      "category": "numerical",
-      "description": "log() call without zero-protection: record[\"predictors\"][\"uniform_targets\"] = math.log(args.n_states)",
-      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/scripts/baseline_simple.py",
-      "line": 375,
-      "severity": "high",
-      "category": "numerical",
-      "description": "log() call without zero-protection: record[\"predictors\"][\"uniform_targets\"] = math.log(args.n_states)",
-      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/scripts/baseline_simple.py",
-      "line": 848,
-      "severity": "high",
-      "category": "numerical",
-      "description": "log() call without zero-protection: f\"{math.log(args.vocab_size):.4f} nats; hypothesis: {args.hypothesis}\")",
-      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/scripts/baseline_simple.py",
-      "line": 848,
-      "severity": "high",
-      "category": "numerical",
-      "description": "log() call without zero-protection: f\"{math.log(args.vocab_size):.4f} nats; hypothesis: {args.hypothesis}\")",
-      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/scripts/baseline_simple.py",
-      "line": 886,
-      "severity": "high",
-      "category": "numerical",
-      "description": "log() call without zero-protection: math.log(args.vocab_size),",
-      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/scripts/baseline_simple.py",
-      "line": 886,
-      "severity": "high",
-      "category": "numerical",
-      "description": "log() call without zero-protection: math.log(args.vocab_size),",
-      "suggestion": "Use torch.log(x + 1e-8) or torch.log(x.clamp(min=1e-8))"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/adasquash/_validation.py",
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "adasquash/_validation.py",
       "line": 1,
-      "severity": "high",
-      "category": "runtime",
-      "description": "File uses torch but doesn't import it",
-      "suggestion": "Add 'import torch' at the top of the file"
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
     },
     {
-      "file": "/root/userdata/workspace/ada-squash/adasquash/data_audit_log.py",
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "adasquash/ablation/analysis.py",
       "line": 1,
-      "severity": "high",
-      "category": "runtime",
-      "description": "File uses torch but doesn't import it",
-      "suggestion": "Add 'import torch' at the top of the file"
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
     },
     {
-      "file": "/root/userdata/workspace/ada-squash/adasquash/efficiency.py",
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "adasquash/ablation/baselines.py",
       "line": 1,
-      "severity": "high",
-      "category": "runtime",
-      "description": "File uses torch but doesn't import it",
-      "suggestion": "Add 'import torch' at the top of the file"
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
     },
     {
-      "file": "/root/userdata/workspace/ada-squash/scripts/audit_data.py",
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "adasquash/ablation/cli.py",
       "line": 1,
-      "severity": "high",
-      "category": "runtime",
-      "description": "File uses torch but doesn't import it",
-      "suggestion": "Add 'import torch' at the top of the file"
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
     },
     {
-      "file": "/root/userdata/workspace/ada-squash/scripts/compare_arms.py",
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "adasquash/ablation/common.py",
       "line": 1,
-      "severity": "high",
-      "category": "runtime",
-      "description": "File uses torch but doesn't import it",
-      "suggestion": "Add 'import torch' at the top of the file"
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
     },
     {
-      "file": "/root/userdata/workspace/ada-squash/scripts/train_llama_depth_sweep.py",
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "adasquash/ablation/contrasts.py",
       "line": 1,
-      "severity": "high",
-      "category": "runtime",
-      "description": "File uses torch but doesn't import it",
-      "suggestion": "Add 'import torch' at the top of the file"
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
     },
     {
-      "file": "/root/userdata/workspace/ada-squash/tests/test_execution_identity.py",
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "adasquash/ablation/matrix.py",
       "line": 1,
-      "severity": "high",
-      "category": "runtime",
-      "description": "File uses torch but doesn't import it",
-      "suggestion": "Add 'import torch' at the top of the file"
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
     },
     {
-      "file": "/root/userdata/workspace/ada-squash/adasquash/diagnostics.py",
-      "line": 1217,
-      "severity": "medium",
-      "category": "logic",
-      "description": ".detach() called on already-scalar value - possible logic error",
-      "suggestion": "Check if detach is needed; the value may already be a Python scalar"
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "adasquash/ablation/runner.py",
+      "line": 1,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
     },
     {
-      "file": "/root/userdata/workspace/ada-squash/adasquash/diagnostics.py",
-      "line": 1283,
-      "severity": "medium",
-      "category": "logic",
-      "description": ".detach() called on already-scalar value - possible logic error",
-      "suggestion": "Check if detach is needed; the value may already be a Python scalar"
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "adasquash/metrics_classification.py",
+      "line": 1,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
     },
     {
-      "file": "/root/userdata/workspace/ada-squash/adasquash/diagnostics.py",
-      "line": 632,
-      "severity": "medium",
-      "category": "logic",
-      "description": ".detach() called on already-scalar value - possible logic error",
-      "suggestion": "Check if detach is needed; the value may already be a Python scalar"
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "adasquash/metrics_meta.py",
+      "line": 1,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
     },
     {
-      "file": "/root/userdata/workspace/ada-squash/scripts/analyze_errors.py",
-      "line": 622,
-      "severity": "medium",
-      "category": "logic",
-      "description": ".detach() called on already-scalar value - possible logic error",
-      "suggestion": "Check if detach is needed; the value may already be a Python scalar"
+      "type": "NO_MULTIPLE_TESTING_CORRECTION",
+      "severity": "HIGH",
+      "file": "adasquash/metrics_meta.py",
+      "line": 43,
+      "message": "Multiple comparisons without correction (Bonferroni/FDR/Holm)",
+      "detail": "can return ``p < 0.05`` from three consistent runs, while a"
     },
     {
-      "file": "/root/userdata/workspace/ada-squash/scripts/analyze_errors.py",
-      "line": 440,
-      "severity": "medium",
-      "category": "logic",
-      "description": ".detach() called on already-scalar value - possible logic error",
-      "suggestion": "Check if detach is needed; the value may already be a Python scalar"
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "adasquash/metrics_stats.py",
+      "line": 1,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
     },
     {
-      "file": "/root/userdata/workspace/ada-squash/scripts/sanity_overfit.py",
-      "line": 389,
-      "severity": "medium",
-      "category": "logic",
-      "description": ".detach() called on already-scalar value - possible logic error",
-      "suggestion": "Check if detach is needed; the value may already be a Python scalar"
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "adasquash/sequential.py",
+      "line": 50,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
     },
     {
-      "file": "/root/userdata/workspace/ada-squash/scripts/sanity_overfit.py",
-      "line": 412,
-      "severity": "medium",
-      "category": "logic",
-      "description": ".detach() called on already-scalar value - possible logic error",
-      "suggestion": "Check if detach is needed; the value may already be a Python scalar"
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "ci_gate.py",
+      "line": 19,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
     },
     {
-      "file": "/root/userdata/workspace/ada-squash/scripts/train_moe_tiny.py",
-      "line": 549,
-      "severity": "medium",
-      "category": "logic",
-      "description": ".detach() called on already-scalar value - possible logic error",
-      "suggestion": "Check if detach is needed; the value may already be a Python scalar"
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "ci_gate.py",
+      "line": 134,
+      "message": "Potentially unused import: torch",
+      "detail": "import torch"
     },
     {
-      "file": "/root/userdata/workspace/ada-squash/scripts/train_moe_tiny.py",
-      "line": 550,
-      "severity": "medium",
-      "category": "logic",
-      "description": ".detach() called on already-scalar value - possible logic error",
-      "suggestion": "Check if detach is needed; the value may already be a Python scalar"
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "scripts/__init__.py",
+      "line": 1,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
     },
     {
-      "file": "/root/userdata/workspace/ada-squash/scripts/train_moe_tiny.py",
-      "line": 659,
-      "severity": "medium",
-      "category": "logic",
-      "description": ".detach() called on already-scalar value - possible logic error",
-      "suggestion": "Check if detach is needed; the value may already be a Python scalar"
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "scripts/ablation.py",
+      "line": 1,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
     },
     {
-      "file": "/root/userdata/workspace/ada-squash/adasquash/ablation/runner.py",
-      "line": 99,
-      "severity": "medium",
-      "category": "logic",
-      "description": ".detach() called on already-scalar value - possible logic error",
-      "suggestion": "Check if detach is needed; the value may already be a Python scalar"
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "scripts/analyze_errors.py",
+      "line": 1,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
     },
     {
-      "file": "/root/userdata/workspace/ada-squash/adasquash/diagnostics.py",
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "scripts/audit_benchmark_contamination.py",
+      "line": 53,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "scripts/audit_data.py",
+      "line": 1,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "scripts/audit_data.py",
+      "line": 114,
+      "message": "Potentially unused import: minhash_signature",
+      "detail": "from scripts.audit_near_duplicate import minhash_signature"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "scripts/audit_data.py",
+      "line": 114,
+      "message": "Potentially unused import: token_shingles",
+      "detail": "from scripts.audit_near_duplicate import token_shingles"
+    },
+    {
+      "type": "MISSING_RANDOM_SEED",
+      "severity": "MEDIUM",
+      "file": "scripts/audit_data.py",
+      "line": 1,
+      "message": "Training/experiment code may be missing random seed initialization",
+      "detail": "Ensure reproducibility by setting seeds for all random sources"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "scripts/audit_near_duplicate.py",
+      "line": 1,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "scripts/audit_study.py",
+      "line": 13,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "scripts/audit_validation.py",
+      "line": 1,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "scripts/baseline_simple.py",
+      "line": 1,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "scripts/benchmark_efficiency.py",
+      "line": 1,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "scripts/calibrate_paired_sd.py",
+      "line": 1,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "scripts/check_fp8_stability.py",
+      "line": 1,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "scripts/check_scale_replication.py",
+      "line": 1,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "scripts/check_w8a8_ppl.py",
+      "line": 1,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "scripts/compare_arms.py",
+      "line": 1,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "scripts/compare_sealed_tests.py",
+      "line": 1,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "scripts/eval_downstream.py",
+      "line": 1,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "scripts/eval_downstream.py",
+      "line": 301,
+      "message": "Potentially unused import: lm_eval",
+      "detail": "import lm_eval"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "scripts/metrics_selfcheck.py",
+      "line": 10,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "scripts/moe_scale_sweep.py",
+      "line": 1,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "scripts/result_analysis_report.py",
+      "line": 9,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "scripts/run_needle.py",
+      "line": 1,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "scripts/sanity_overfit.py",
+      "line": 1,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "scripts/train_config.py",
+      "line": 1,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNJUSTIFIED_HYPERPARAMETER",
+      "severity": "LOW",
+      "file": "scripts/train_config.py",
+      "line": 346,
+      "message": "Learning rate set without justification/comment",
+      "detail": "AdamW([probe], lr=0.0, fused=True).step()"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "scripts/train_gpt2.py",
+      "line": 1,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "scripts/train_llama_depth_sweep.py",
+      "line": 1,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "scripts/train_moe_tiny.py",
+      "line": 22,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "scripts/train_runtime.py",
+      "line": 1,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "scripts/tune.py",
+      "line": 62,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_benchmark_decontamination.py",
+      "line": 17,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_config_contracts.py",
+      "line": 1,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "SWALLOWED_EXCEPTION",
+      "severity": "MEDIUM",
+      "file": "tests/test_config_contracts.py",
+      "line": 19,
+      "message": "Exception caught but silently ignored (pass)",
+      "detail": "At minimum, log the exception"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_data_audit_log.py",
+      "line": 4,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_data_methodology.py",
+      "line": 21,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_data_sensitivity.py",
+      "line": 4,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_data_shift_fine.py",
+      "line": 4,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_design_power_planning.py",
       "line": 16,
-      "severity": "medium",
-      "category": "methodology",
-      "description": "softmax without explicit dim parameter: ids, (2) fp32 forward / softmax / division pathologies, (3) mixed-precision",
-      "suggestion": "Add explicit dim parameter to softmax for reproducibility"
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
     },
     {
-      "file": "/root/userdata/workspace/ada-squash/adasquash/diagnostics.py",
-      "line": 602,
-      "severity": "medium",
-      "category": "methodology",
-      "description": "softmax without explicit dim parameter: (\"fp32_math\", \"the fp32 forward is already non-finite (log(0)/1/0/softmax overflow)\"),",
-      "suggestion": "Add explicit dim parameter to softmax for reproducibility"
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_dose_response.py",
+      "line": 10,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
     },
     {
-      "file": "/root/userdata/workspace/ada-squash/adasquash/diagnostics.py",
-      "line": 1018,
-      "severity": "medium",
-      "category": "methodology",
-      "description": "softmax without explicit dim parameter: diagnosis = (\"the fp32 forward is already non-finite (softmax/log/division \"",
-      "suggestion": "Add explicit dim parameter to softmax for reproducibility"
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_exclusion_policy.py",
+      "line": 21,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
     },
     {
-      "file": "/root/userdata/workspace/ada-squash/adasquash/diagnostics.py",
-      "line": 1024,
-      "severity": "medium",
-      "category": "methodology",
-      "description": "softmax without explicit dim parameter: \"if the named module computes log/softmax/division, check its \"",
-      "suggestion": "Add explicit dim parameter to softmax for reproducibility"
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_exclusion_policy.py",
+      "line": 48,
+      "message": "Random seed set without documenting the reason",
+      "detail": "_np.random.seed(42)"
     },
     {
-      "file": "/root/userdata/workspace/ada-squash/adasquash/diagnostics.py",
-      "line": 1117,
-      "severity": "medium",
-      "category": "methodology",
-      "description": "softmax without explicit dim parameter: goes bad (log/softmax.clamp_min(1e-10)/division.clamp_min(1e-10) pathologies live there);",
-      "suggestion": "Add explicit dim parameter to softmax for reproducibility"
+      "type": "SWALLOWED_EXCEPTION",
+      "severity": "MEDIUM",
+      "file": "tests/test_exclusion_policy.py",
+      "line": 49,
+      "message": "Exception caught but silently ignored (pass)",
+      "detail": "At minimum, log the exception"
     },
     {
-      "file": "/root/userdata/workspace/ada-squash/adasquash/efficiency.py",
-      "line": 129,
-      "severity": "medium",
-      "category": "methodology",
-      "description": "softmax without explicit dim parameter: context matmuls: ``Q @ K^T`` and ``softmax(QK^T) @ V`` contribute",
-      "suggestion": "Add explicit dim parameter to softmax for reproducibility"
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_execution_identity.py",
+      "line": 12,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
     },
     {
-      "file": "/root/userdata/workspace/ada-squash/adasquash/efficiency.py",
-      "line": 212,
-      "severity": "medium",
-      "category": "methodology",
-      "description": "softmax without explicit dim parameter: \"every cell). Elementwise ops (softsign/tanh, LayerScale, softmax, \"",
-      "suggestion": "Add explicit dim parameter to softmax for reproducibility"
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_experimental_design.py",
+      "line": 16,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
     },
     {
-      "file": "/root/userdata/workspace/ada-squash/adasquash/model.py",
-      "line": 194,
-      "severity": "medium",
-      "category": "methodology",
-      "description": "softmax without explicit dim parameter: ``log_softmax`` and ``nll_loss`` per block, and averages by valid",
-      "suggestion": "Add explicit dim parameter to softmax for reproducibility"
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_factorial_power_planning.py",
+      "line": 17,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
     },
     {
-      "file": "/root/userdata/workspace/ada-squash/adasquash/model.py",
-      "line": 221,
-      "severity": "medium",
-      "category": "methodology",
-      "description": "softmax without explicit dim parameter: Computes the gradient of the loss w.r.t. the logits using softmax",
-      "suggestion": "Add explicit dim parameter to softmax for reproducibility"
+      "type": "SWALLOWED_EXCEPTION",
+      "severity": "MEDIUM",
+      "file": "tests/test_factorial_power_planning.py",
+      "line": 50,
+      "message": "Exception caught but silently ignored (pass)",
+      "detail": "At minimum, log the exception"
     },
     {
-      "file": "/root/userdata/workspace/ada-squash/adasquash/model.py",
-      "line": 310,
-      "severity": "medium",
-      "category": "methodology",
-      "description": "softmax without explicit dim parameter: Performs ``log_softmax`` via a GEMM in the selected accumulator dtype,",
-      "suggestion": "Add explicit dim parameter to softmax for reproducibility"
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_meta_analysis.py",
+      "line": 27,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
     },
     {
-      "file": "/root/userdata/workspace/ada-squash/adasquash/model.py",
-      "line": 321,
-      "severity": "medium",
-      "category": "methodology",
-      "description": "softmax without explicit dim parameter: then ``log_softmax`` and ``nll_loss`` are applied in row blocks of",
-      "suggestion": "Add explicit dim parameter to softmax for reproducibility"
+      "type": "SWALLOWED_EXCEPTION",
+      "severity": "MEDIUM",
+      "file": "tests/test_meta_analysis.py",
+      "line": 58,
+      "message": "Exception caught but silently ignored (pass)",
+      "detail": "At minimum, log the exception"
     },
     {
-      "file": "/root/userdata/workspace/ada-squash/adasquash/model.py",
-      "line": 347,
-      "severity": "medium",
-      "category": "methodology",
-      "description": "softmax without explicit dim parameter: torch.log_softmax(buf, -1, out=buf)",
-      "suggestion": "Add explicit dim parameter to softmax for reproducibility"
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_methodology.py",
+      "line": 17,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
     },
     {
-      "file": "/root/userdata/workspace/ada-squash/adasquash/model.py",
-      "line": 351,
-      "severity": "medium",
-      "category": "methodology",
-      "description": "softmax without explicit dim parameter: torch.log_softmax(cast, -1, dtype=acc, out=buf)",
-      "suggestion": "Add explicit dim parameter to softmax for reproducibility"
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_moe_init.py",
+      "line": 18,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
     },
     {
-      "file": "/root/userdata/workspace/ada-squash/adasquash/model.py",
-      "line": 428,
-      "severity": "medium",
-      "category": "methodology",
-      "description": "softmax without explicit dim parameter: torch.softmax(buf, -1, out=buf)",
-      "suggestion": "Add explicit dim parameter to softmax for reproducibility"
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_moe_init.py",
+      "line": 88,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(1234)"
     },
     {
-      "file": "/root/userdata/workspace/ada-squash/adasquash/model.py",
-      "line": 432,
-      "severity": "medium",
-      "category": "methodology",
-      "description": "softmax without explicit dim parameter: torch.softmax(cast, -1, dtype=acc, out=buf)",
-      "suggestion": "Add explicit dim parameter to softmax for reproducibility"
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_moe_init.py",
+      "line": 93,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(9876)"
     },
     {
-      "file": "/root/userdata/workspace/ada-squash/adasquash/sensitivity.py",
-      "line": 566,
-      "severity": "medium",
-      "category": "methodology",
-      "description": "Statistical test without effect size reporting",
-      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_norms.py",
+      "line": 28,
+      "message": "Potentially unused import: json",
+      "detail": "import json"
     },
     {
-      "file": "/root/userdata/workspace/ada-squash/scripts/analyze_errors.py",
-      "line": 1022,
-      "severity": "medium",
-      "category": "methodology",
-      "description": "softmax without explicit dim parameter: p.add_argument(\"--eval-chunk\", type=int, default=64, help=\"positions per softmax chunk\")",
-      "suggestion": "Add explicit dim parameter to softmax for reproducibility"
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_norms.py",
+      "line": 33,
+      "message": "Potentially unused import: nn",
+      "detail": "from torch import nn"
     },
     {
-      "file": "/root/userdata/workspace/ada-squash/scripts/train_moe_tiny.py",
-      "line": 95,
-      "severity": "medium",
-      "category": "methodology",
-      "description": "softmax without explicit dim parameter: probs = logits.softmax(-1)",
-      "suggestion": "Add explicit dim parameter to softmax for reproducibility"
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_norms.py",
+      "line": 35,
+      "message": "Potentially unused import: DyTCDI",
+      "detail": "from adasquash import DyTCDI"
     },
     {
-      "file": "/root/userdata/workspace/ada-squash/tests/test_sequential_monitoring.py",
-      "line": 148,
-      "severity": "medium",
-      "category": "methodology",
-      "description": "Statistical test without effect size reporting",
-      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_norms.py",
+      "line": 35,
+      "message": "Potentially unused import: DyTDI",
+      "detail": "from adasquash import DyTDI"
     },
     {
-      "file": "/root/userdata/workspace/ada-squash/adasquash/ablation/analysis.py",
-      "line": 870,
-      "severity": "medium",
-      "category": "methodology",
-      "description": "Statistical test without effect size reporting",
-      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_norms.py",
+      "line": 35,
+      "message": "Potentially unused import: KurtosisMeter",
+      "detail": "from adasquash import KurtosisMeter"
     },
     {
-      "file": "/root/userdata/workspace/ada-squash/adasquash/ablation/analysis.py",
-      "line": 912,
-      "severity": "medium",
-      "category": "methodology",
-      "description": "Statistical test without effect size reporting",
-      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_norms.py",
+      "line": 35,
+      "message": "Potentially unused import: LossSpikeCounter",
+      "detail": "from adasquash import LossSpikeCounter"
     },
     {
-      "file": "/root/userdata/workspace/ada-squash/adasquash/ablation/analysis.py",
-      "line": 914,
-      "severity": "medium",
-      "category": "methodology",
-      "description": "Statistical test without effect size reporting",
-      "suggestion": "Report effect size (Cohen's d, Hedges' g) alongside p-values"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/adasquash/assumptions.py",
-      "line": 167,
-      "severity": "medium",
-      "category": "numerical",
-      "description": "Potential division by zero without protection: x = t - (c0 + c1 * t + c2 * t * t) / (1 + d1 * t + d2 * t * t + d3 * t * t * t)",
-      "suggestion": "Add epsilon guard: max(denominator, 1e-8) or check denominator > 0"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/adasquash/assumptions.py",
-      "line": 347,
-      "severity": "medium",
-      "category": "numerical",
-      "description": "Potential division by zero without protection: arm_mean = sum(arm_devs) / n_arm",
-      "suggestion": "Add epsilon guard: max(denominator, 1e-8) or check denominator > 0"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/adasquash/assumptions.py",
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_norms.py",
       "line": 124,
-      "severity": "medium",
-      "category": "numerical",
-      "description": "Potential division by zero without protection: normal_scores = [_approx_normal_ppf((i + 0.375) / (n + 0.25)) for i in range(n)]",
-      "suggestion": "Add epsilon guard: max(denominator, 1e-8) or check denominator > 0"
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(0)"
     },
     {
-      "file": "/root/userdata/workspace/ada-squash/adasquash/data_shift_fine.py",
-      "line": 114,
-      "severity": "medium",
-      "category": "numerical",
-      "description": "Potential division by zero without protection: return 0.5 * sum(abs(a.get(k, 0) / total_a - b.get(k, 0) / total_b) for k in keys)",
-      "suggestion": "Add epsilon guard: max(denominator, 1e-8) or check denominator > 0"
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_norms.py",
+      "line": 212,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(0)"
     },
     {
-      "file": "/root/userdata/workspace/ada-squash/adasquash/data_shift_fine.py",
-      "line": 114,
-      "severity": "medium",
-      "category": "numerical",
-      "description": "Potential division by zero without protection: return 0.5 * sum(abs(a.get(k, 0) / total_a - b.get(k, 0) / total_b) for k in keys)",
-      "suggestion": "Add epsilon guard: max(denominator, 1e-8) or check denominator > 0"
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_norms.py",
+      "line": 237,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(0)"
     },
     {
-      "file": "/root/userdata/workspace/ada-squash/adasquash/metrics_meta.py",
-      "line": 205,
-      "severity": "medium",
-      "category": "numerical",
-      "description": "Potential division by zero without protection: p_upper = (upper + 1.0) / (permutations + 1.0)",
-      "suggestion": "Add epsilon guard: max(denominator, 1e-8) or check denominator > 0"
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_norms.py",
+      "line": 335,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(0)"
     },
     {
-      "file": "/root/userdata/workspace/ada-squash/adasquash/metrics_meta.py",
-      "line": 206,
-      "severity": "medium",
-      "category": "numerical",
-      "description": "Potential division by zero without protection: minimum = 1.0 / (permutations + 1.0)",
-      "suggestion": "Add epsilon guard: max(denominator, 1e-8) or check denominator > 0"
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_norms.py",
+      "line": 349,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(0)"
     },
     {
-      "file": "/root/userdata/workspace/ada-squash/adasquash/metrics_stats.py",
-      "line": 1027,
-      "severity": "medium",
-      "category": "numerical",
-      "description": "Potential division by zero without protection: running = min(running, min(1.0, p * m / (rank + 1)))",
-      "suggestion": "Add epsilon guard: max(denominator, 1e-8) or check denominator > 0"
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_norms.py",
+      "line": 360,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(0)"
     },
     {
-      "file": "/root/userdata/workspace/ada-squash/adasquash/results_analysis.py",
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_norms.py",
       "line": 440,
-      "severity": "medium",
-      "category": "numerical",
-      "description": "Potential division by zero without protection: mean = post_alpha / (post_alpha + post_beta)",
-      "suggestion": "Add epsilon guard: max(denominator, 1e-8) or check denominator > 0"
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(0)"
     },
-    {
-      "file": "/root/userdata/workspace/ada-squash/adasquash/results_analysis.py",
-      "line": 804,
-      "severity": "medium",
-      "category": "numerical",
-      "description": "Potential division by zero without protection: p = (i - 3.0/8.0) / (n + 1.0/4.0)",
-      "suggestion": "Add epsilon guard: max(denominator, 1e-8) or check denominator > 0"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/adasquash/results_analysis.py",
-      "line": 804,
-      "severity": "medium",
-      "category": "numerical",
-      "description": "Potential division by zero without protection: p = (i - 3.0/8.0) / (n + 1.0/4.0)",
-      "suggestion": "Add epsilon guard: max(denominator, 1e-8) or check denominator > 0"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/adasquash/results_analysis.py",
-      "line": 804,
-      "severity": "medium",
-      "category": "numerical",
-      "description": "Potential division by zero without protection: p = (i - 3.0/8.0) / (n + 1.0/4.0)",
-      "suggestion": "Add epsilon guard: max(denominator, 1e-8) or check denominator > 0"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/scripts/audit_data.py",
-      "line": 967,
-      "severity": "medium",
-      "category": "numerical",
-      "description": "Potential division by zero without protection: return 0.5 * sum(abs(a.get(k, 0) / total_a - b.get(k, 0) / total_b) for k in keys)",
-      "suggestion": "Add epsilon guard: max(denominator, 1e-8) or check denominator > 0"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/scripts/audit_data.py",
-      "line": 967,
-      "severity": "medium",
-      "category": "numerical",
-      "description": "Potential division by zero without protection: return 0.5 * sum(abs(a.get(k, 0) / total_a - b.get(k, 0) / total_b) for k in keys)",
-      "suggestion": "Add epsilon guard: max(denominator, 1e-8) or check denominator > 0"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/scripts/baseline_simple.py",
-      "line": 204,
-      "severity": "medium",
-      "category": "numerical",
-      "description": "Potential division by zero without protection: return (counts[\"uni\"] + k) / (counts[\"uni\"].sum() + k * n_symbols)",
-      "suggestion": "Add epsilon guard: max(denominator, 1e-8) or check denominator > 0"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/scripts/baseline_simple.py",
-      "line": 214,
-      "severity": "medium",
-      "category": "numerical",
-      "description": "Potential division by zero without protection: p_cond = (bi + k) / (ctx + k * n_symbols)",
-      "suggestion": "Add epsilon guard: max(denominator, 1e-8) or check denominator > 0"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/scripts/baseline_simple.py",
-      "line": 225,
-      "severity": "medium",
-      "category": "numerical",
-      "description": "Potential division by zero without protection: p_bi = (bi + k) / (ctx1 + k * n_symbols)",
-      "suggestion": "Add epsilon guard: max(denominator, 1e-8) or check denominator > 0"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/scripts/baseline_simple.py",
-      "line": 233,
-      "severity": "medium",
-      "category": "numerical",
-      "description": "Potential division by zero without protection: p_tri = (tri + k) / (ctx2 + k * n_symbols)",
-      "suggestion": "Add epsilon guard: max(denominator, 1e-8) or check denominator > 0"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/scripts/metrics_selfcheck.py",
-      "line": 164,
-      "severity": "medium",
-      "category": "numerical",
-      "description": "Potential division by zero without protection: close(repeated, (1.0 + 1.0 / math.log2(5)) / (1.0 + 1.0 / math.log2(3)),",
-      "suggestion": "Add epsilon guard: max(denominator, 1e-8) or check denominator > 0"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/scripts/metrics_selfcheck.py",
-      "line": 164,
-      "severity": "medium",
-      "category": "numerical",
-      "description": "Potential division by zero without protection: close(repeated, (1.0 + 1.0 / math.log2(5)) / (1.0 + 1.0 / math.log2(3)),",
-      "suggestion": "Add epsilon guard: max(denominator, 1e-8) or check denominator > 0"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/scripts/metrics_selfcheck.py",
-      "line": 164,
-      "severity": "medium",
-      "category": "numerical",
-      "description": "Potential division by zero without protection: close(repeated, (1.0 + 1.0 / math.log2(5)) / (1.0 + 1.0 / math.log2(3)),",
-      "suggestion": "Add epsilon guard: max(denominator, 1e-8) or check denominator > 0"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/tests/test_data_methodology.py",
-      "line": 782,
-      "severity": "medium",
-      "category": "numerical",
-      "description": "Potential division by zero without protection: len(reworded) / (len(base) + len(reworded) + 300))",
-      "suggestion": "Add epsilon guard: max(denominator, 1e-8) or check denominator > 0"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/scripts/check_fp8_stability.py",
-      "line": 1038,
-      "severity": "medium",
-      "category": "security",
-      "description": "eval/exec usage found - potential security and reproducibility risk",
-      "suggestion": "Replace eval/exec with explicit code where possible"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/scripts/check_w8a8_ppl.py",
-      "line": 228,
-      "severity": "medium",
-      "category": "security",
-      "description": "eval/exec usage found - potential security and reproducibility risk",
-      "suggestion": "Replace eval/exec with explicit code where possible"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/scripts/check_w8a8_ppl.py",
-      "line": 915,
-      "severity": "medium",
-      "category": "security",
-      "description": "eval/exec usage found - potential security and reproducibility risk",
-      "suggestion": "Replace eval/exec with explicit code where possible"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/scripts/check_w8a8_ppl.py",
-      "line": 953,
-      "severity": "medium",
-      "category": "security",
-      "description": "eval/exec usage found - potential security and reproducibility risk",
-      "suggestion": "Replace eval/exec with explicit code where possible"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/scripts/eval_downstream.py",
-      "line": 111,
-      "severity": "medium",
-      "category": "security",
-      "description": "eval/exec usage found - potential security and reproducibility risk",
-      "suggestion": "Replace eval/exec with explicit code where possible"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/scripts/train_gpt2.py",
-      "line": 986,
-      "severity": "medium",
-      "category": "security",
-      "description": "eval/exec usage found - potential security and reproducibility risk",
-      "suggestion": "Replace eval/exec with explicit code where possible"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/scripts/train_moe_tiny.py",
-      "line": 599,
-      "severity": "medium",
-      "category": "security",
-      "description": "eval/exec usage found - potential security and reproducibility risk",
-      "suggestion": "Replace eval/exec with explicit code where possible"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/scripts/train_moe_tiny.py",
-      "line": 666,
-      "severity": "medium",
-      "category": "security",
-      "description": "eval/exec usage found - potential security and reproducibility risk",
-      "suggestion": "Replace eval/exec with explicit code where possible"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/scripts/train_runtime.py",
-      "line": 222,
-      "severity": "medium",
-      "category": "security",
-      "description": "eval/exec usage found - potential security and reproducibility risk",
-      "suggestion": "Replace eval/exec with explicit code where possible"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/tests/test_norms.py",
-      "line": 364,
-      "severity": "medium",
-      "category": "security",
-      "description": "eval/exec usage found - potential security and reproducibility risk",
-      "suggestion": "Replace eval/exec with explicit code where possible"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/tests/test_norms.py",
-      "line": 694,
-      "severity": "medium",
-      "category": "security",
-      "description": "eval/exec usage found - potential security and reproducibility risk",
-      "suggestion": "Replace eval/exec with explicit code where possible"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/tests/test_norms.py",
-      "line": 709,
-      "severity": "medium",
-      "category": "security",
-      "description": "eval/exec usage found - potential security and reproducibility risk",
-      "suggestion": "Replace eval/exec with explicit code where possible"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/tests/test_norms.py",
-      "line": 777,
-      "severity": "medium",
-      "category": "security",
-      "description": "eval/exec usage found - potential security and reproducibility risk",
-      "suggestion": "Replace eval/exec with explicit code where possible"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/tests/test_norms.py",
-      "line": 811,
-      "severity": "medium",
-      "category": "security",
-      "description": "eval/exec usage found - potential security and reproducibility risk",
-      "suggestion": "Replace eval/exec with explicit code where possible"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/tests/test_norms.py",
-      "line": 816,
-      "severity": "medium",
-      "category": "security",
-      "description": "eval/exec usage found - potential security and reproducibility risk",
-      "suggestion": "Replace eval/exec with explicit code where possible"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/tests/test_norms.py",
-      "line": 893,
-      "severity": "medium",
-      "category": "security",
-      "description": "eval/exec usage found - potential security and reproducibility risk",
-      "suggestion": "Replace eval/exec with explicit code where possible"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/tests/test_norms.py",
-      "line": 898,
-      "severity": "medium",
-      "category": "security",
-      "description": "eval/exec usage found - potential security and reproducibility risk",
-      "suggestion": "Replace eval/exec with explicit code where possible"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/tests/test_norms.py",
-      "line": 1044,
-      "severity": "medium",
-      "category": "security",
-      "description": "eval/exec usage found - potential security and reproducibility risk",
-      "suggestion": "Replace eval/exec with explicit code where possible"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/tests/test_norms.py",
-      "line": 1061,
-      "severity": "medium",
-      "category": "security",
-      "description": "eval/exec usage found - potential security and reproducibility risk",
-      "suggestion": "Replace eval/exec with explicit code where possible"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/tests/test_norms.py",
-      "line": 1141,
-      "severity": "medium",
-      "category": "security",
-      "description": "eval/exec usage found - potential security and reproducibility risk",
-      "suggestion": "Replace eval/exec with explicit code where possible"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/tests/test_norms.py",
-      "line": 1167,
-      "severity": "medium",
-      "category": "security",
-      "description": "eval/exec usage found - potential security and reproducibility risk",
-      "suggestion": "Replace eval/exec with explicit code where possible"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/tests/test_norms.py",
-      "line": 1348,
-      "severity": "medium",
-      "category": "security",
-      "description": "eval/exec usage found - potential security and reproducibility risk",
-      "suggestion": "Replace eval/exec with explicit code where possible"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/tests/test_norms.py",
-      "line": 1364,
-      "severity": "medium",
-      "category": "security",
-      "description": "eval/exec usage found - potential security and reproducibility risk",
-      "suggestion": "Replace eval/exec with explicit code where possible"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/tests/test_norms_training.py",
-      "line": 652,
-      "severity": "medium",
-      "category": "security",
-      "description": "eval/exec usage found - potential security and reproducibility risk",
-      "suggestion": "Replace eval/exec with explicit code where possible"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/tests/test_norms_training.py",
-      "line": 676,
-      "severity": "medium",
-      "category": "security",
-      "description": "eval/exec usage found - potential security and reproducibility risk",
-      "suggestion": "Replace eval/exec with explicit code where possible"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/tests/test_norms_training.py",
-      "line": 741,
-      "severity": "medium",
-      "category": "security",
-      "description": "eval/exec usage found - potential security and reproducibility risk",
-      "suggestion": "Replace eval/exec with explicit code where possible"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/tests/test_norms_training.py",
-      "line": 761,
-      "severity": "medium",
-      "category": "security",
-      "description": "eval/exec usage found - potential security and reproducibility risk",
-      "suggestion": "Replace eval/exec with explicit code where possible"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/tests/test_norms_training.py",
-      "line": 863,
-      "severity": "medium",
-      "category": "security",
-      "description": "eval/exec usage found - potential security and reproducibility risk",
-      "suggestion": "Replace eval/exec with explicit code where possible"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/tests/test_norms_training.py",
-      "line": 884,
-      "severity": "medium",
-      "category": "security",
-      "description": "eval/exec usage found - potential security and reproducibility risk",
-      "suggestion": "Replace eval/exec with explicit code where possible"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/tests/test_norms_training.py",
-      "line": 949,
-      "severity": "medium",
-      "category": "security",
-      "description": "eval/exec usage found - potential security and reproducibility risk",
-      "suggestion": "Replace eval/exec with explicit code where possible"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/tests/test_norms_training.py",
-      "line": 1018,
-      "severity": "medium",
-      "category": "security",
-      "description": "eval/exec usage found - potential security and reproducibility risk",
-      "suggestion": "Replace eval/exec with explicit code where possible"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/adasquash/ablation/runner.py",
-      "line": 133,
-      "severity": "medium",
-      "category": "security",
-      "description": "eval/exec usage found - potential security and reproducibility risk",
-      "suggestion": "Replace eval/exec with explicit code where possible"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/adasquash/ablation/runner.py",
-      "line": 194,
-      "severity": "medium",
-      "category": "security",
-      "description": "eval/exec usage found - potential security and reproducibility risk",
-      "suggestion": "Replace eval/exec with explicit code where possible"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/tests/test_config_contracts.py",
-      "line": 182,
-      "severity": "low",
-      "category": "robustness",
-      "description": "assert used for shape/size validation - disabled with -O flag",
-      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/tests/test_data_methodology.py",
-      "line": 629,
-      "severity": "low",
-      "category": "robustness",
-      "description": "assert used for shape/size validation - disabled with -O flag",
-      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/tests/test_experimental_design.py",
-      "line": 52,
-      "severity": "low",
-      "category": "robustness",
-      "description": "assert used for shape/size validation - disabled with -O flag",
-      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/tests/test_experimental_design.py",
-      "line": 63,
-      "severity": "low",
-      "category": "robustness",
-      "description": "assert used for shape/size validation - disabled with -O flag",
-      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/tests/test_experimental_design.py",
-      "line": 86,
-      "severity": "low",
-      "category": "robustness",
-      "description": "assert used for shape/size validation - disabled with -O flag",
-      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/tests/test_experimental_design.py",
-      "line": 239,
-      "severity": "low",
-      "category": "robustness",
-      "description": "assert used for shape/size validation - disabled with -O flag",
-      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/tests/test_norms.py",
-      "line": 89,
-      "severity": "low",
-      "category": "robustness",
-      "description": "assert used for shape/size validation - disabled with -O flag",
-      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/tests/test_norms.py",
-      "line": 185,
-      "severity": "low",
-      "category": "robustness",
-      "description": "assert used for shape/size validation - disabled with -O flag",
-      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/tests/test_norms.py",
-      "line": 277,
-      "severity": "low",
-      "category": "robustness",
-      "description": "assert used for shape/size validation - disabled with -O flag",
-      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/tests/test_norms.py",
-      "line": 291,
-      "severity": "low",
-      "category": "robustness",
-      "description": "assert used for shape/size validation - disabled with -O flag",
-      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/tests/test_norms.py",
-      "line": 330,
-      "severity": "low",
-      "category": "robustness",
-      "description": "assert used for shape/size validation - disabled with -O flag",
-      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/tests/test_norms.py",
-      "line": 784,
-      "severity": "low",
-      "category": "robustness",
-      "description": "assert used for shape/size validation - disabled with -O flag",
-      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/tests/test_norms.py",
-      "line": 857,
-      "severity": "low",
-      "category": "robustness",
-      "description": "assert used for shape/size validation - disabled with -O flag",
-      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/tests/test_norms.py",
-      "line": 1149,
-      "severity": "low",
-      "category": "robustness",
-      "description": "assert used for shape/size validation - disabled with -O flag",
-      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/tests/test_norms_training.py",
-      "line": 221,
-      "severity": "low",
-      "category": "robustness",
-      "description": "assert used for shape/size validation - disabled with -O flag",
-      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/tests/test_norms_training.py",
-      "line": 277,
-      "severity": "low",
-      "category": "robustness",
-      "description": "assert used for shape/size validation - disabled with -O flag",
-      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/tests/test_norms_training.py",
-      "line": 278,
-      "severity": "low",
-      "category": "robustness",
-      "description": "assert used for shape/size validation - disabled with -O flag",
-      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/tests/test_norms_training.py",
-      "line": 279,
-      "severity": "low",
-      "category": "robustness",
-      "description": "assert used for shape/size validation - disabled with -O flag",
-      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/tests/test_norms_training.py",
-      "line": 280,
-      "severity": "low",
-      "category": "robustness",
-      "description": "assert used for shape/size validation - disabled with -O flag",
-      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
-    },
-    {
-      "file": "/root/userdata/workspace/ada-squash/tests/test_norms_training.py",
-      "line": 338,
-      "severity": "low",
-      "category": "robustness",
-      "description": "assert used for shape/size validation - disabled with -O flag",
-      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
-    },
     {
-      "file": "/root/userdata/workspace/ada-squash/tests/test_norms_training.py",
-      "line": 339,
-      "severity": "low",
-      "category": "robustness",
-      "description": "assert used for shape/size validation - disabled with -O flag",
-      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_norms.py",
+      "line": 596,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(0)"
     },
     {
-      "file": "/root/userdata/workspace/ada-squash/tests/test_norms_training.py",
-      "line": 357,
-      "severity": "low",
-      "category": "robustness",
-      "description": "assert used for shape/size validation - disabled with -O flag",
-      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_norms.py",
+      "line": 623,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(0)"
     },
     {
-      "file": "/root/userdata/workspace/ada-squash/tests/test_norms_training.py",
-      "line": 358,
-      "severity": "low",
-      "category": "robustness",
-      "description": "assert used for shape/size validation - disabled with -O flag",
-      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_norms.py",
+      "line": 643,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(1)"
     },
     {
-      "file": "/root/userdata/workspace/ada-squash/tests/test_norms_training.py",
-      "line": 361,
-      "severity": "low",
-      "category": "robustness",
-      "description": "assert used for shape/size validation - disabled with -O flag",
-      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_norms.py",
+      "line": 692,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(0)"
     },
     {
-      "file": "/root/userdata/workspace/ada-squash/tests/test_norms_training.py",
-      "line": 362,
-      "severity": "low",
-      "category": "robustness",
-      "description": "assert used for shape/size validation - disabled with -O flag",
-      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_norms.py",
+      "line": 708,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(0)"
     },
     {
-      "file": "/root/userdata/workspace/ada-squash/tests/test_norms_training.py",
-      "line": 378,
-      "severity": "low",
-      "category": "robustness",
-      "description": "assert used for shape/size validation - disabled with -O flag",
-      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_norms.py",
+      "line": 725,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(0)"
     },
     {
-      "file": "/root/userdata/workspace/ada-squash/tests/test_norms_training.py",
-      "line": 379,
-      "severity": "low",
-      "category": "robustness",
-      "description": "assert used for shape/size validation - disabled with -O flag",
-      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_norms.py",
+      "line": 747,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(0)"
     },
     {
-      "file": "/root/userdata/workspace/ada-squash/tests/test_norms_training.py",
-      "line": 380,
-      "severity": "low",
-      "category": "robustness",
-      "description": "assert used for shape/size validation - disabled with -O flag",
-      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_norms.py",
+      "line": 775,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(0)"
     },
     {
-      "file": "/root/userdata/workspace/ada-squash/tests/test_norms_training.py",
-      "line": 382,
-      "severity": "low",
-      "category": "robustness",
-      "description": "assert used for shape/size validation - disabled with -O flag",
-      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_norms.py",
+      "line": 808,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(0)"
     },
     {
-      "file": "/root/userdata/workspace/ada-squash/tests/test_norms_training.py",
-      "line": 384,
-      "severity": "low",
-      "category": "robustness",
-      "description": "assert used for shape/size validation - disabled with -O flag",
-      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_norms.py",
+      "line": 837,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(0)"
     },
     {
-      "file": "/root/userdata/workspace/ada-squash/tests/test_norms_training.py",
-      "line": 385,
-      "severity": "low",
-      "category": "robustness",
-      "description": "assert used for shape/size validation - disabled with -O flag",
-      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_norms.py",
+      "line": 864,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(0)"
     },
     {
-      "file": "/root/userdata/workspace/ada-squash/tests/test_norms_training.py",
-      "line": 868,
-      "severity": "low",
-      "category": "robustness",
-      "description": "assert used for shape/size validation - disabled with -O flag",
-      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_norms.py",
+      "line": 891,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(0)"
     },
     {
-      "file": "/root/userdata/workspace/ada-squash/tests/test_results_analysis_advanced.py",
-      "line": 350,
-      "severity": "low",
-      "category": "robustness",
-      "description": "assert used for shape/size validation - disabled with -O flag",
-      "suggestion": "Use explicit if/raise for runtime validation: if x.shape != expected: raise ValueError(...)"
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_norms.py",
+      "line": 943,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(0)"
+    },
+    {
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_norms.py",
+      "line": 981,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(0)"
+    },
+    {
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_norms.py",
+      "line": 1039,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(0)"
+    },
+    {
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_norms.py",
+      "line": 1059,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(0)"
+    },
+    {
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_norms.py",
+      "line": 1139,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(0)"
+    },
+    {
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_norms.py",
+      "line": 1165,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(0)"
+    },
+    {
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_norms.py",
+      "line": 1343,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(11)"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_norms_training.py",
+      "line": 35,
+      "message": "Potentially unused import: NORM_REGISTRY",
+      "detail": "from adasquash import NORM_REGISTRY"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_norms_training.py",
+      "line": 35,
+      "message": "Potentially unused import: DyTC",
+      "detail": "from adasquash import DyTC"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_norms_training.py",
+      "line": 35,
+      "message": "Potentially unused import: DyTCDI",
+      "detail": "from adasquash import DyTCDI"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_norms_training.py",
+      "line": 35,
+      "message": "Potentially unused import: DyTDI",
+      "detail": "from adasquash import DyTDI"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_norms_training.py",
+      "line": 35,
+      "message": "Potentially unused import: DyTP",
+      "detail": "from adasquash import DyTP"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_norms_training.py",
+      "line": 35,
+      "message": "Potentially unused import: DyTS",
+      "detail": "from adasquash import DyTS"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_norms_training.py",
+      "line": 35,
+      "message": "Potentially unused import: LayerNorm",
+      "detail": "from adasquash import LayerNorm"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_norms_training.py",
+      "line": 35,
+      "message": "Potentially unused import: RMSNorm",
+      "detail": "from adasquash import RMSNorm"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_norms_training.py",
+      "line": 35,
+      "message": "Potentially unused import: build_llama_tiny_1b",
+      "detail": "from adasquash import build_llama_tiny_1b"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_norms_training.py",
+      "line": 35,
+      "message": "Potentially unused import: count_parameters",
+      "detail": "from adasquash import count_parameters"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_norms_training.py",
+      "line": 35,
+      "message": "Potentially unused import: generalized_softsign",
+      "detail": "from adasquash import generalized_softsign"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_norms_training.py",
+      "line": 58,
+      "message": "Potentially unused import: apply_rope",
+      "detail": "from adasquash.attention import apply_rope"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_norms_training.py",
+      "line": 59,
+      "message": "Potentially unused import: cross_entropy_mean",
+      "detail": "from adasquash.model import cross_entropy_mean"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_norms_training.py",
+      "line": 60,
+      "message": "Potentially unused import: QKSquash",
+      "detail": "from adasquash.norms import QKSquash"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_norms_training.py",
+      "line": 1047,
+      "message": "Potentially unused import: lm_eval",
+      "detail": "import lm_eval"
+    },
+    {
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_norms_training.py",
+      "line": 67,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(0)"
+    },
+    {
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_norms_training.py",
+      "line": 125,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(0)"
+    },
+    {
+      "type": "UNDOCUMENTED_SEED",
+      "severity": "LOW",
+      "file": "tests/test_norms_training.py",
+      "line": 162,
+      "message": "Random seed set without documenting the reason",
+      "detail": "torch.manual_seed(0)"
+    },
+    {
+      "type": "UNJUSTIFIED_HYPERPARAMETER",
+      "severity": "LOW",
+      "file": "tests/test_norms_training.py",
+      "line": 401,
+      "message": "Learning rate set without justification/comment",
+      "detail": "opt = torch.optim.SGD([torch.nn.Parameter(torch.zeros(1))], lr=6e-4)"
+    },
+    {
+      "type": "UNJUSTIFIED_HYPERPARAMETER",
+      "severity": "LOW",
+      "file": "tests/test_norms_training.py",
+      "line": 421,
+      "message": "Learning rate set without justification/comment",
+      "detail": "ckpt_args = dict(max_steps=10000, warmup=500, min_lr_ratio=0.1, lr=6e-4,"
+    },
+    {
+      "type": "UNJUSTIFIED_HYPERPARAMETER",
+      "severity": "LOW",
+      "file": "tests/test_norms_training.py",
+      "line": 424,
+      "message": "Learning rate set without justification/comment",
+      "detail": "lr=6e-4, weight_decay=0.1, beta1=0.9, beta2=0.95,"
+    },
+    {
+      "type": "UNJUSTIFIED_HYPERPARAMETER",
+      "severity": "LOW",
+      "file": "tests/test_norms_training.py",
+      "line": 445,
+      "message": "Learning rate set without justification/comment",
+      "detail": "ckpt_args = dict(max_steps=10000, warmup=500, min_lr_ratio=0.1, lr=6e-4,"
+    },
+    {
+      "type": "UNJUSTIFIED_HYPERPARAMETER",
+      "severity": "LOW",
+      "file": "tests/test_norms_training.py",
+      "line": 448,
+      "message": "Learning rate set without justification/comment",
+      "detail": "lr=6e-4, weight_decay=0.1, beta1=0.9, beta2=0.95,"
+    },
+    {
+      "type": "SWALLOWED_EXCEPTION",
+      "severity": "MEDIUM",
+      "file": "tests/test_norms_training.py",
+      "line": 1049,
+      "message": "Exception caught but silently ignored (pass)",
+      "detail": "At minimum, log the exception"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_pilot_calibration.py",
+      "line": 14,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_power_analysis.py",
+      "line": 16,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_provenance.py",
+      "line": 9,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_randomization_inference.py",
+      "line": 10,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_randomization_inference.py",
+      "line": 12,
+      "message": "Potentially unused import: math",
+      "detail": "import math"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_reproducibility.py",
+      "line": 10,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "SWALLOWED_EXCEPTION",
+      "severity": "MEDIUM",
+      "file": "tests/test_reproducibility.py",
+      "line": 26,
+      "message": "Exception caught but silently ignored (pass)",
+      "detail": "At minimum, log the exception"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_results_analysis.py",
+      "line": 24,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_results_analysis_advanced.py",
+      "line": 3,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_results_analysis_advanced.py",
+      "line": 5,
+      "message": "Potentially unused import: math",
+      "detail": "import math"
+    },
+    {
+      "type": "SWALLOWED_EXCEPTION",
+      "severity": "MEDIUM",
+      "file": "tests/test_results_analysis_advanced.py",
+      "line": 43,
+      "message": "Exception caught but silently ignored (pass)",
+      "detail": "At minimum, log the exception"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_sequential_monitoring.py",
+      "line": 11,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "SWALLOWED_EXCEPTION",
+      "severity": "MEDIUM",
+      "file": "tests/test_sequential_monitoring.py",
+      "line": 41,
+      "message": "Exception caught but silently ignored (pass)",
+      "detail": "At minimum, log the exception"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_study_budget.py",
+      "line": 11,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "SWALLOWED_EXCEPTION",
+      "severity": "MEDIUM",
+      "file": "tests/test_study_budget.py",
+      "line": 39,
+      "message": "Exception caught but silently ignored (pass)",
+      "detail": "At minimum, log the exception"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_three_way_factorial.py",
+      "line": 18,
+      "message": "Potentially unused import: annotations",
+      "detail": "from __future__ import annotations"
+    },
+    {
+      "type": "UNUSED_IMPORT",
+      "severity": "LOW",
+      "file": "tests/test_three_way_factorial.py",
+      "line": 30,
+      "message": "Potentially unused import: THREE_WAY_FACTORIAL_SPEC",
+      "detail": "from scripts.ablation import THREE_WAY_FACTORIAL_SPEC"
     }
   ]
 }
