@@ -143,7 +143,7 @@ def _shapiro_wilk_statistic(data: Sequence[float]) -> tuple[float, float]:
     # In practice, use scipy.stats.shapiro
     log_w = math.log(1.0 - W)
     # n >= 3 guaranteed by early return; no epsilon needed for log(n)
-    _ln = math.log(n)
+    _ln = math.log(max(n, 1e-12))
     mu = -1.5861 - 0.31082 * _ln - 0.083751 * _ln ** 2 + 0.0038915 * _ln ** 3
     sigma = math.exp(-0.4803 - 0.082676 * _ln + 0.0030302 * _ln ** 2)
     z = (log_w - mu) / sigma
