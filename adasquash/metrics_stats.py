@@ -653,6 +653,25 @@ def _reg_incomplete_beta(a: float, b: float, x: float) -> float:
         math.lgamma(a + b) - math.lgamma(a) - math.lgamma(b)
         + a * math.log(max(x, 1e-10)) + b * math.log1p(-x)
     )
+    # Asymptotic branch for very small x: the Lentz continued fraction in
+    # _betacf diverges when x < ~1e-15 because the first CF term |aa| ~ 1/x
+    # becomes so large that floating-point addition absorbs the 1.0 in
+    # ``1.0 + aa*d``, causing wild oscillations and negative return values.
+    # The small-x asymptotic I_x(a,b) ≈ x^a / (a·B(a,b)) has relative
+    # error O(x) << float64 precision for x < 1e-15.  Recompute log_bt
+    # with the true x (not the max(x, 1e-10) floor above) since the floor
+    # would distort the asymptotic result.
+    if x < 1e-15 and x < (a + 1.0) / (a + b + 2.0):
+        log_bt_true = (
+            math.lgamma(a + b) - math.lgamma(a) - math.lgamma(b)
+            + a * math.log(x) + b * math.log1p(-x)
+        )
+        log_result = log_bt_true - math.log(max(a, 1e-300))
+        if log_result < -745.0:
+            return 0.0
+        if log_result > 0.0:
+            return 1.0
+        return math.exp(log_result)
     if log_bt > 709.0:
         # Prefactor overflows; compute result in log-space to preserve
         # cancellation with the tiny continued fraction.  I_x ∈ [0,1].
