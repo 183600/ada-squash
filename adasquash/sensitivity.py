@@ -370,7 +370,7 @@ def attrition_sensitivity(
     )
 
     for attrition in attrition_range:
-        if np.isclose(attrition, 0.0):
+        if attrition == 0.0:
             continue
 
         alt = prospective_power_plan(

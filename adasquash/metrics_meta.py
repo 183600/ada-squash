@@ -108,7 +108,7 @@ def paired_randomization_test(
         "excluded": excluded,
         "n_negative": sum(1 for value in values if value < 0.0),
         "n_positive": sum(1 for value in values if value > 0.0),
-        "n_zero": sum(1 for value in values if np.isclose(value, 0.0)),
+        "n_zero": sum(1 for value in values if value == 0.0),
         "mean_delta": None,
         "observed_centered_mean": None,
         "basis": "undefined",
@@ -242,7 +242,7 @@ def _scaled_ols_slope_and_r2(xs: Sequence[float], ys: Sequence[float]):
     """Overflow-safe least-squares fit used for extreme finite inputs."""
     n = len(xs)
     x_scale = max(abs(x) for x in xs)
-    if np.isclose(x_scale, 0.0):
+    if x_scale == 0.0:
         return None
     y_scale = max(abs(y) for y in ys)
     scaled_x = [x / x_scale for x in xs]
@@ -250,7 +250,7 @@ def _scaled_ols_slope_and_r2(xs: Sequence[float], ys: Sequence[float]):
     mx = math.fsum(scaled_x) / n
     my = math.fsum(scaled_y) / n
     sxx = math.fsum((x - mx) * (x - mx) for x in scaled_x)
-    if np.isclose(sxx, 0.0):
+    if sxx == 0.0:
         return None
     sxy = math.fsum((x - mx) * (y - my)
                     for x, y in zip(scaled_x, scaled_y))
@@ -260,8 +260,8 @@ def _scaled_ols_slope_and_r2(xs: Sequence[float], ys: Sequence[float]):
     residuals = [(y - my) - slope_scaled * (x - mx)
                  for x, y in zip(scaled_x, scaled_y)]
     ss_res = math.fsum(value * value for value in residuals)
-    if np.isclose(ss_tot, 0.0):
-        r2 = 1.0 if np.isclose(ss_res, 0.0) else 0.0
+    if ss_tot == 0.0:
+        r2 = 1.0 if ss_res == 0.0 else 0.0
     else:
         r2 = min(1.0, max(0.0, 1.0 - ss_res / ss_tot))
     return slope, r2
@@ -282,7 +282,7 @@ def _ols_slope_and_r2(xs: Sequence[float], ys: Sequence[float]):
         mx = sum(xs) / max(n, 1)
         my = sum(ys) / max(n, 1)
         sxx = sum((x - mx) ** 2 for x in xs)
-        if np.isclose(sxx, 0.0):
+        if sxx == 0.0:
             if len(set(xs)) <= 1:
                 return None
             # Tiny but distinct x values can square to zero even though the
@@ -294,8 +294,8 @@ def _ols_slope_and_r2(xs: Sequence[float], ys: Sequence[float]):
         ss_tot = sum((y - my) ** 2 for y in ys)
         ss_res = sum((y - (intercept + slope * x)) ** 2
                      for x, y in zip(xs, ys))
-        if np.isclose(ss_tot, 0.0):
-            r2 = 1.0 if np.isclose(ss_res, 0.0) else 0.0
+        if ss_tot == 0.0:
+            r2 = 1.0 if ss_res == 0.0 else 0.0
         else:
             r2 = min(1.0, max(0.0, 1.0 - ss_res / ss_tot))
     except (OverflowError, ZeroDivisionError):
@@ -583,7 +583,7 @@ def _welch_arm_statistics(a: Sequence[float], b: Sequence[float]):
         return ma, sa, mb, sb, 1.0
     scale = max(max(abs(value) for value in a),
                 max(abs(value) for value in b))
-    if np.isclose(scale, 0.0):
+    if scale == 0.0:
         return 0.0, 0.0, 0.0, 0.0, 1.0
     ma, sa = _mean_and_std([value / scale for value in a])
     mb, sb = _mean_and_std([value / scale for value in b])
@@ -853,7 +853,7 @@ def _finite_weighted_mean(values: Sequence[float],
     the mean of values in ``[-scale, scale]`` is itself in that interval.
     """
     scale = max(abs(value) for value in values)
-    if np.isclose(scale, 0.0):
+    if scale == 0.0:
         return 0.0
     scaled = math.fsum(
         weight * (value / scale)
@@ -948,7 +948,7 @@ def _pool_meta_studies(studies: Sequence[dict], alpha: float) -> dict:
             # Compute Q in units of the largest effect, then convert back; a
             # truly unrepresentable Q is still reported as infinity.
             effect_scale = max(abs(study["effect"]) for study in studies)
-            if np.isclose(effect_scale, 0.0):
+            if effect_scale == 0.0:
                 q_scaled = 0.0
                 q = 0.0
             else:
@@ -1096,9 +1096,9 @@ def _meta_influence(studies: Sequence[dict], alpha: float, pooled: dict,
         subset_substantial = bool(
             (i_squared is not None and i_squared >= 50.0)
             or (q_p is not None and q_p < alpha))
-        if full_effect is None or np.isclose(full_effect, 0.0):
+        if full_effect is None or full_effect == 0.0:
             keeps_sign = None
-        elif effect is None or np.isclose(effect, 0.0):
+        elif effect is None or effect == 0.0:
             keeps_sign = False
         else:
             keeps_sign = bool((effect < 0.0) == (full_effect < 0.0))
@@ -1134,7 +1134,7 @@ def _meta_influence(studies: Sequence[dict], alpha: float, pooled: dict,
     if deltas:
         block["max_abs_change"] = max(deltas)
     signs = [row["keeps_full_sign"] for row in block["per_drop"]]
-    if full_effect is None or np.isclose(full_effect, 0.0):
+    if full_effect is None or full_effect == 0.0:
         block["sign_stable"] = None
     else:
         block["sign_stable"] = all(value is True for value in signs)
@@ -1259,7 +1259,7 @@ def meta_analysis(observations: Sequence[dict], alpha: float = 0.05,
         },
         "n_negative": sum(1 for study in studies if study["effect"] < 0.0),
         "n_positive": sum(1 for study in studies if study["effect"] > 0.0),
-        "n_zero": sum(1 for study in studies if np.isclose(study["effect"], 0.0)),
+        "n_zero": sum(1 for study in studies if study["effect"] == 0.0),
         "direction_consistent": None,
         "pooled_effect": None,
         "pooled_effect_source": None,

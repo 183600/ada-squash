@@ -295,7 +295,7 @@ def gradient_report(model) -> dict:
             continue
         n_used += 1
         sq += norm * norm
-        if np.isclose(norm, 0.0):
+        if norm == 0.0:
             zero.append(name)
     structural = _structurally_zero_grad_names(model)
     return {

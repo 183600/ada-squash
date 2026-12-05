@@ -79,7 +79,7 @@ def _paired_effect_summary(row: dict, reference: dict, common_seeds, test: dict 
             stats = mean_std_stderr(values)
             out.update({
                 "n_seeds_favoring": sum(v < 0.0 for v in values),
-                "n_seeds_tied": sum(np.isclose(v, 0.0) for v in values),
+                "n_seeds_tied": sum(v == 0.0 for v in values),
                 "n_seeds_against": sum(v > 0.0 for v in values),
                 "per_seed_delta": {str(seed): value for seed, value in deltas.items()},
                 "paired_delta_std": None if stats is None else stats["std"],
@@ -122,7 +122,7 @@ def _paired_effect_summary(row: dict, reference: dict, common_seeds, test: dict 
             out["design_power"] = paired_design_summary(
                 stats["std"], int(test["n"]), margin=margin,
                 alpha=alpha, power=power)
-            if np.isclose(margin, 0.0):
+            if margin == 0.0:
                 out["design_power"]["note"] = (
                     "margin=0 means no target effect size was registered; "
                     "adequately_powered_for_margin is therefore None")

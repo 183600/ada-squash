@@ -842,7 +842,7 @@ def gradient_health_report(model) -> dict:
             continue
         max_abs = max(max_abs, g_abs)
         total_sq += g_sq
-        if np.isclose(g_abs, 0.0):
+        if g_abs == 0.0:
             zero.append(name)
     return {
         "total_norm": math.sqrt(max(total_sq, 0.0)),

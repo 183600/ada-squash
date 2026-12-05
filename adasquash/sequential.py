@@ -178,7 +178,7 @@ def group_sequential_plan(max_pairs: int, *, n_looks: int = 2,
         raise ValueError(
             f"n_tests={tests!r} is too large: alpha / max(n_tests, 1) exceeds the "
             "float range") from None
-    if np.isclose(family_alpha, 0.0):
+    if family_alpha == 0.0:
         raise ValueError(
             f"n_tests={tests!r} is too large: alpha / max(n_tests, 1) underflows to "
             "zero")
