@@ -787,7 +787,7 @@ def _pearson(x: Sequence[float], y: Sequence[float]) -> Optional[float]:
         dy = [value - my for value in y]
         sx = math.sqrt(max(sum(v * v for v in dx), 0.0))
         sy = math.sqrt(max(sum(v * v for v in dy), 0.0))
-        if sx == 0.0 or np.isclose(sy, 0.0):
+        if np.isclose(sx, 0.0) or np.isclose(sy, 0.0):
             return None
         rho = sum(a * b for a, b in zip(dx, dy)) / (sx * sy)
         if math.isfinite(rho):
@@ -799,7 +799,7 @@ def _pearson(x: Sequence[float], y: Sequence[float]) -> Optional[float]:
     # magnitude; the coefficient is invariant to positive rescaling.
     scale_x = max(abs(value) for value in x)
     scale_y = max(abs(value) for value in y)
-    if scale_x == 0.0 or np.isclose(scale_y, 0.0):
+    if np.isclose(scale_x, 0.0) or np.isclose(scale_y, 0.0):
         return None
     scaled_x = [value / scale_x for value in x]
     scaled_y = [value / scale_y for value in y]
@@ -812,7 +812,7 @@ def _pearson(x: Sequence[float], y: Sequence[float]) -> Optional[float]:
     dy = [value - my for value in scaled_y]
     sx = math.sqrt(max(math.fsum(v * v for v in dx), 0.0))
     sy = math.sqrt(max(math.fsum(v * v for v in dy), 0.0))
-    if sx == 0.0 or np.isclose(sy, 0.0):
+    if np.isclose(sx, 0.0) or np.isclose(sy, 0.0):
         return None
     rho = math.fsum(a * b for a, b in zip(dx, dy)) / (sx * sy)
     if not math.isfinite(rho):

@@ -464,7 +464,7 @@ def mean_prediction_interval(values: Sequence[float], alpha: float = 0.05) -> Op
         out.update({
             "prediction_low": mean,
             "prediction_high": mean,
-            "same_direction_probability": 1.0 if mean != 0.0 else 0.5,
+            "same_direction_probability": 1.0 if not np.isclose(mean, 0.0) else 0.5,
             "note": ("zero observed variance: the interval is degenerate and the "
                      "same-direction probability is deterministic, not evidence "
                      "that a new run cannot differ"),

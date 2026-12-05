@@ -260,7 +260,7 @@ def _scaled_ols_slope_and_r2(xs: Sequence[float], ys: Sequence[float]):
                  for x, y in zip(scaled_x, scaled_y)]
     ss_res = math.fsum(value * value for value in residuals)
     if np.isclose(ss_tot, 0.0):
-        r2 = 1.0 if ss_res == 0.0 else 0.0
+        r2 = 1.0 if np.isclose(ss_res, 0.0) else 0.0
     else:
         r2 = min(1.0, max(0.0, 1.0 - ss_res / ss_tot))
     return slope, r2
@@ -294,7 +294,7 @@ def _ols_slope_and_r2(xs: Sequence[float], ys: Sequence[float]):
         ss_res = sum((y - (intercept + slope * x)) ** 2
                      for x, y in zip(xs, ys))
         if np.isclose(ss_tot, 0.0):
-            r2 = 1.0 if ss_res == 0.0 else 0.0
+            r2 = 1.0 if np.isclose(ss_res, 0.0) else 0.0
         else:
             r2 = min(1.0, max(0.0, 1.0 - ss_res / ss_tot))
     except (OverflowError, ZeroDivisionError):
@@ -820,7 +820,7 @@ def _meta_study(observation, index: int):
         weight = 1.0 / variance
     except ZeroDivisionError:
         weight = float("inf")
-    if variance == 0.0 or not math.isfinite(variance) or not math.isfinite(weight):
+    if np.isclose(variance, 0.0) or not math.isfinite(variance) or not math.isfinite(weight):
         # Squaring an extreme (but individually finite) stderr can underflow
         # to zero or overflow, and the inverse-variance weight can then be
         # infinite. Such a study carries no representable precision; exclude
