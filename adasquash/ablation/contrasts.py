@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import numpy as np
+
 import itertools
 import math
 
@@ -1613,7 +1615,7 @@ def three_way_factorial_comparison(summaries: list, spec: dict | None=None,
                 per_seed_delta={str(seed): value
                                 for seed, value in per_seed.items()},
                 n_seeds_favoring=sum(value < 0.0 for value in values),
-                n_seeds_tied=sum(value == 0.0 for value in values),
+                n_seeds_tied=sum(np.isclose(value, 0.0) for value in values),
                 n_seeds_against=sum(value > 0.0 for value in values),
                 effect_helps=bool((sum(values) / max(len(values), 1) if values else float("nan")) < -margin),
                 effect_helps_significantly=False,

@@ -486,7 +486,7 @@ def paired_trend_test(
             slope_replication["prediction_high"]]
         out["slope_same_direction_probability"] = (
             slope_replication["same_direction_probability"])
-    slope_replication_95 = (slope_replication if float(alpha) == 0.05
+    slope_replication_95 = (slope_replication if math.isclose(float(alpha), 0.05)
                             else mean_prediction_interval(slopes, alpha=0.05))
     if slope_replication_95 is not None:
         out["slope_prediction_interval_95"] = [
@@ -528,7 +528,7 @@ def paired_trend_test(
     # The legacy `_95` keys are read by older reports; keep them at their
     # named 95% / 80% defaults and expose the configured-alpha interval and
     # MDE under the unsuffixed names.
-    if float(alpha) == 0.05:
+    if math.isclose(float(alpha), 0.05):
         out["slope_ci_95"] = [test["ci_low"] * test_scale,
                               test["ci_high"] * test_scale]
     elif test.get("df"):
