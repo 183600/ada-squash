@@ -1,4 +1,5 @@
 from __future__ import annotations
+import numpy as np
 
 """Fail-fast overfit sanity check: can the model memorize one small batch?
 

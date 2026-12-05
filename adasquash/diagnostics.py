@@ -24,6 +24,7 @@ plain dicts/lists and are unit-testable without a model.
 """
 
 from __future__ import annotations
+import numpy as np
 
 import bisect
 import math

@@ -1,4 +1,5 @@
 from __future__ import annotations
+import numpy as np
 
 """Small scalar-validation predicates shared across the package.
 

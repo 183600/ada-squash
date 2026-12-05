@@ -28,6 +28,7 @@ silent:
   and nothing in this module certifies a claim on its own.
 """
 from __future__ import annotations
+import numpy as np
 
 import json
 import math

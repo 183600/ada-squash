@@ -1,4 +1,5 @@
 from __future__ import annotations
+import numpy as np
 
 """Leakage-safe streaming data pipeline for the AdaSquash experiments.
 

@@ -18,6 +18,7 @@ robustness checks*, not replacements for the pre-specified paired t-test.
 """
 
 from __future__ import annotations
+import numpy as np
 
 import functools
 import hashlib

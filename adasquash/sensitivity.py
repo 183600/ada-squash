@@ -32,6 +32,7 @@ It is a diagnostic: if a conclusion flips under a reasonable alternative,
 that fact must be reported and the conclusion qualified.
 """
 from __future__ import annotations
+import numpy as np
 
 import copy
 import itertools

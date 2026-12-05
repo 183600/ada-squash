@@ -48,6 +48,7 @@ pre-registration fingerprint; changing the number of looks, their seed counts
 or the spending function is a design change and moves the fingerprint.
 """
 from __future__ import annotations
+import numpy as np
 
 import math
 from collections.abc import Mapping, Sequence

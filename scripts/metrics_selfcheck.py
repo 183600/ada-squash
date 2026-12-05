@@ -8,6 +8,7 @@ gains) instead of calling the helpers they check, so a shared implementation
 bug cannot make both sides agree.
 """
 from __future__ import annotations
+import numpy as np
 
 import math
 import random
