@@ -640,7 +640,9 @@ def welch_z_one_sided(
     se = math.hypot(sa / math.sqrt(max(na, 0.0)), sb / math.sqrt(max(nb, 0.0)))
     delta = ma - mb
     margin_test = margin / max(scale, 1e-10)
-    if np.isclose(se, 0.0):
+    # 精确零检查：np.isclose 的默认 atol=1e-8 会把极小非零
+    # 标准误误判成零，z 统计量从连续值塌成 ±inf/0。
+    if se == 0.0:
         z = float("-inf") if delta + margin_test < 0.0 else (
             float("inf") if delta + margin_test > 0.0 else 0.0)
     else:
@@ -712,7 +714,7 @@ def welch_t_one_sided(
         if denom > 0.0:
             df = max(1.0, (var_a + var_b) ** 2 / denom)
     margin_test = margin / scale
-    if np.isclose(se, 0.0):
+    if se == 0.0:
         t = float("-inf") if delta + margin_test < 0.0 else (
             float("inf") if delta + margin_test > 0.0 else 0.0)
     else:
@@ -821,7 +823,9 @@ def _meta_study(observation, index: int):
         weight = 1.0 / variance
     except ZeroDivisionError:
         weight = float("inf")
-    if np.isclose(variance, 0.0) or not math.isfinite(variance) or not math.isfinite(weight):
+    # 精确零检查：np.isclose 的默认 atol=1e-8 会把 1e-10 这类
+    # 非零极小方差误判成零，合法研究被排除。
+    if variance == 0.0 or not math.isfinite(variance) or not math.isfinite(weight):
         # Squaring an extreme (but individually finite) stderr can underflow
         # to zero or overflow, and the inverse-variance weight can then be
         # infinite. Such a study carries no representable precision; exclude

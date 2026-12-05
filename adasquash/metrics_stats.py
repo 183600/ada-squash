@@ -461,11 +461,11 @@ def mean_prediction_interval(values: Sequence[float], alpha: float = 0.05) -> Op
     mean = stats["mean"]
     std = stats["std"]
     df = float(n - 1)
-    if np.isclose(std, 0.0):
+    if std == 0.0:
         out.update({
             "prediction_low": mean,
             "prediction_high": mean,
-            "same_direction_probability": 1.0 if not np.isclose(mean, 0.0) else 0.5,
+            "same_direction_probability": 1.0 if mean != 0.0 else 0.5,
             "note": ("zero observed variance: the interval is degenerate and the "
                      "same-direction probability is deterministic, not evidence "
                      "that a new run cannot differ"),
@@ -1462,7 +1462,7 @@ def paired_required_n(std: float, effect: float, alpha: float = 0.05,
     if not math.isfinite(effect) or effect <= 0.0:
         raise ValueError(f"effect must be finite and > 0, got {effect!r}")
     max_n = _strict_int(max_n, "max_n", minimum=2)
-    if np.isclose(std, 0.0):
+    if std == 0.0:
         return 2
     if _paired_mde(std, max_n, alpha, power) > effect:
         return None
