@@ -78,7 +78,7 @@ def _paired_effect_summary(row: dict, reference: dict, common_seeds, test: dict 
             stats = mean_std_stderr(values)
             out.update({
                 "n_seeds_favoring": sum(v < 0.0 for v in values),
-                "n_seeds_tied": sum(v == 0.0 for v in values),
+                "n_seeds_tied": sum(np.isclose(v, 0.0) for v in values),
                 "n_seeds_against": sum(v > 0.0 for v in values),
                 "per_seed_delta": {str(seed): value for seed, value in deltas.items()},
                 "paired_delta_std": None if stats is None else stats["std"],
