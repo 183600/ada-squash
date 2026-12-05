@@ -787,7 +787,7 @@ def _pearson(x: Sequence[float], y: Sequence[float]) -> Optional[float]:
         dy = [value - my for value in y]
         sx = math.sqrt(max(sum(v * v for v in dx), 0.0))
         sy = math.sqrt(max(sum(v * v for v in dy), 0.0))
-        if sx == 0.0 or sy == 0.0:
+        if sx == 0.0 or np.isclose(sy, 0.0):
             return None
         rho = sum(a * b for a, b in zip(dx, dy)) / (sx * sy)
         if math.isfinite(rho):
@@ -799,7 +799,7 @@ def _pearson(x: Sequence[float], y: Sequence[float]) -> Optional[float]:
     # magnitude; the coefficient is invariant to positive rescaling.
     scale_x = max(abs(value) for value in x)
     scale_y = max(abs(value) for value in y)
-    if scale_x == 0.0 or scale_y == 0.0:
+    if scale_x == 0.0 or np.isclose(scale_y, 0.0):
         return None
     scaled_x = [value / scale_x for value in x]
     scaled_y = [value / scale_y for value in y]
@@ -812,7 +812,7 @@ def _pearson(x: Sequence[float], y: Sequence[float]) -> Optional[float]:
     dy = [value - my for value in scaled_y]
     sx = math.sqrt(max(math.fsum(v * v for v in dx), 0.0))
     sy = math.sqrt(max(math.fsum(v * v for v in dy), 0.0))
-    if sx == 0.0 or sy == 0.0:
+    if sx == 0.0 or np.isclose(sy, 0.0):
         return None
     rho = math.fsum(a * b for a, b in zip(dx, dy)) / (sx * sy)
     if not math.isfinite(rho):
@@ -935,7 +935,7 @@ def order_drift_report(observations: Sequence[dict], alpha: float = 0.05,
         # common positive scale preserves every rank, so the ordinary path
         # above (and its exact tie behaviour) remains unchanged.
         residual_scale = max(abs(record["value"]) for record in flat)
-        if residual_scale == 0.0:
+        if np.isclose(residual_scale, 0.0):
             for record in flat:
                 record["residual"] = 0.0
         else:
@@ -1476,7 +1476,7 @@ def prospective_power_plan(paired_sd: float, n_pairs: int, margin: float,
         raise ValueError(
             f"n_tests={n_tests!r} is too large: alpha / max(n_tests, 1) exceeds the "
             "float range") from None
-    if family_alpha == 0.0:
+    if np.isclose(family_alpha, 0.0):
         raise ValueError(
             f"n_tests={n_tests!r} is too large: alpha / max(n_tests, 1) underflows to "
             "zero")
@@ -1615,7 +1615,7 @@ def tost_power_plan(paired_sd: float, n_pairs: int,
         raise ValueError(
             f"n_tests={n_tests!r} is too large: alpha / max(n_tests, 1) exceeds the "
             "float range") from None
-    if family_alpha == 0.0:
+    if np.isclose(family_alpha, 0.0):
         raise ValueError(
             f"n_tests={n_tests!r} is too large: alpha / max(n_tests, 1) underflows to "
             "zero")
@@ -2031,7 +2031,7 @@ def paired_sd_calibration(differences, *,
     mean = float(stats["mean"])
     sd = float(stats["std"])
     df = n - 1
-    if sd == 0.0:
+    if np.isclose(sd, 0.0):
         upper = 0.0
         robust_sd = 0.0
     else:
@@ -2047,7 +2047,7 @@ def paired_sd_calibration(differences, *,
         except (OverflowError, ValueError):
             robust_sd = None
 
-    if sd == 0.0:
+    if np.isclose(sd, 0.0):
         # Identical pilot differences estimate zero variance, and the formal
         # upper bound is also zero. Planning at zero would make every sample
         # size look sufficient, so the calibration refuses to recommend it.
@@ -2097,7 +2097,7 @@ def paired_sd_calibration(differences, *,
         "sd_upper_confidence_bound": upper,
         "recommended_paired_sd": recommended,
         "recommended_basis": recommended_basis,
-        "zero_variance": bool(sd == 0.0),
+        "zero_variance": bool(np.isclose(sd, 0.0)),
         "seed_overlap": overlap,
         "seeds_disjoint": disjoint,
         "note": (
@@ -3012,7 +3012,7 @@ def design_analysis_alignment_report(
 
 
 def _normal_sampler(rng: random.Random, mean: float, sd: float):
-    if sd == 0.0:
+    if np.isclose(sd, 0.0):
         return lambda: mean
     return lambda: rng.gauss(mean, sd)
 
@@ -3108,7 +3108,7 @@ def simulate_paired_design(n_pairs: int = 3, effect: float = 0.0,
             # largest spread in normalized units; the constant case still
             # falls through with spread == 0 and reports a zero SD.
             spread = max(abs(value - mean_scaled) for value in means)
-            if spread == 0.0:
+            if np.isclose(spread, 0.0):
                 estimate_sd = 0.0
             else:
                 variance_scaled = (

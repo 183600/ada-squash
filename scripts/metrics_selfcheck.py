@@ -288,7 +288,7 @@ def student_t_cdf_for_check(t, df):
     density by direct integration rather than from the incomplete-beta code
     path, so a sign error in the helper cannot make both sides agree.
     """
-    if df == 2.0:
+    if np.isclose(df, 2.0):
         return 0.5 + t / (2.0 * math.sqrt(max(2.0, 0.0)) * math.sqrt(max(1.0 + t * t / 2.0, 0.0)))
     raise ValueError("this independent check only covers df=2")
 

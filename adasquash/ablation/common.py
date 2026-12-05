@@ -121,7 +121,7 @@ def _paired_effect_summary(row: dict, reference: dict, common_seeds, test: dict 
             out["design_power"] = paired_design_summary(
                 stats["std"], int(test["n"]), margin=margin,
                 alpha=alpha, power=power)
-            if margin == 0.0:
+            if np.isclose(margin, 0.0):
                 out["design_power"]["note"] = (
                     "margin=0 means no target effect size was registered; "
                     "adequately_powered_for_margin is therefore None")

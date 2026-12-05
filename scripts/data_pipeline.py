@@ -480,7 +480,7 @@ def select_stream_split(ds, split: str, options: dict | None = None):
                      if raw_documents is not None
                      else infer_num_documents(ds, source_split))
     report["num_documents"] = num_documents
-    if val_frac == 0.0 and test_frac == 0.0:
+    if val_frac == 0.0 and np.isclose(test_frac, 0.0):
         if split != "train":
             raise ValueError(
                 f"val_frac=0 and test_frac=0 leave no documents for the {split} split"

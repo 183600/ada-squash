@@ -99,7 +99,7 @@ def alpha_spent(alpha: float, information_fraction: float,
         raise ValueError(
             f"information_fraction must be in (0, 1], got {information_fraction!r}")
     method = _validate_spending(spending)
-    if t == 1.0:
+    if np.isclose(t, 1.0):
         return alpha_value
     if method == "obrien-fleming":
         # Phi(inv_cdf(alpha)/sqrt(t)) is the upper tail of the O'Brien-Fleming
@@ -177,7 +177,7 @@ def group_sequential_plan(max_pairs: int, *, n_looks: int = 2,
         raise ValueError(
             f"n_tests={tests!r} is too large: alpha / max(n_tests, 1) exceeds the "
             "float range") from None
-    if family_alpha == 0.0:
+    if np.isclose(family_alpha, 0.0):
         raise ValueError(
             f"n_tests={tests!r} is too large: alpha / max(n_tests, 1) underflows to "
             "zero")

@@ -205,7 +205,7 @@ class KurtosisMeter:
         # has no standardized fourth moment. Returning 0.0 there labelled a
         # NaN/Inf activation (and a constant one) as exactly Gaussian, hiding
         # the corruption this meter exists to expose.
-        if not math.isfinite(var) or var == 0.0:
+        if not math.isfinite(var) or np.isclose(var, 0.0):
             return float("nan")
         return self.M4 / self.n / (var * var) - 3.0
 

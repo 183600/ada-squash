@@ -456,13 +456,13 @@ def _normal_normal_posterior(
     """
     # Precision weighting
     prior_prec = 1.0 / (prior_sd ** 2) if prior_sd > 0 else 0.0
-    if sample_sd == 0.0:
+    if np.isclose(sample_sd, 0.0):
         # Known mean exactly: posterior = prior updated with infinite precision
         # -> posterior mean = sample_mean, posterior sd = 0
         return sample_mean, 0.0
     like_prec = n / (sample_sd ** 2)
     post_prec = prior_prec + like_prec
-    if post_prec == 0.0:
+    if np.isclose(post_prec, 0.0):
         return sample_mean, sample_sd / math.sqrt(max(n, 0.0)) if n > 0 else float("inf")
     post_mean = (prior_mean * prior_prec + sample_mean * like_prec) / post_prec
     post_sd = math.sqrt(max(1.0 / post_prec, 0.0))

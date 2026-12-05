@@ -291,7 +291,7 @@ def _mean_and_std(values: Sequence[float]):
     if not all(math.isfinite(value) for value in values):
         return mean, std
     scale = max(abs(value) for value in values)
-    if scale == 0.0:
+    if np.isclose(scale, 0.0):
         return 0.0, 0.0
     scaled = [value / scale for value in values]
     mean_scaled = math.fsum(scaled) / n
@@ -323,7 +323,7 @@ def _paired_mean_std(a: Sequence[float], b: Sequence[float]):
         return mean, std, None
     scale = max(max(abs(value) for value in a),
                 max(abs(value) for value in b))
-    if scale == 0.0:
+    if np.isclose(scale, 0.0):
         return 0.0, 0.0, None
     scaled = [x / scale - y / scale for x, y in zip(a, b)]
     mean_scaled, std_scaled = _mean_and_std(scaled)
@@ -460,7 +460,7 @@ def mean_prediction_interval(values: Sequence[float], alpha: float = 0.05) -> Op
     mean = stats["mean"]
     std = stats["std"]
     df = float(n - 1)
-    if std == 0.0:
+    if np.isclose(std, 0.0):
         out.update({
             "prediction_low": mean,
             "prediction_high": mean,
@@ -750,7 +750,7 @@ def _chi2_sf_large_df(x: float, df: float) -> float:
     s = half / max(a, 1e-10) - 1.0
     if s <= -1.0:
         return 1.0
-    if s == 0.0:
+    if np.isclose(s, 0.0):
         return min(1.0, 0.5 - 1.0 / (_SQRT_2PI * 3.0 * math.sqrt(max(a, 0.0))))
     if abs(s) < 0.1:
         # s - log1p(s) as a series, avoiding cancellation near the mean.
@@ -931,7 +931,7 @@ def student_t_ppf(p: float, df: float) -> float:
     if df_value is None or not math.isfinite(df_value) or df_value <= 0:
         raise ValueError("student_t_ppf needs df > 0")
     df = df_value
-    if p == 0.5:
+    if np.isclose(p, 0.5):
         # The median of every Student-t is exactly zero. Bisection can stop on
         # adjacent floats whose CDF rounds around 0.5 and return a tiny
         # nonzero value, which would make a 50% interval asymmetric.
@@ -1134,7 +1134,7 @@ def paired_z_one_sided(
         margin_test = margin / scaled[2]
     else:
         mean_test, se, margin_test = mean, std / math.sqrt(max(n, 0.0)), margin
-    if se == 0.0:
+    if np.isclose(se, 0.0):
         z = float("-inf") if mean_test + margin_test < 0.0 else (
             float("inf") if mean_test + margin_test > 0.0 else 0.0)
     else:
@@ -1194,7 +1194,7 @@ def paired_t_one_sided(
         margin_test = margin / max(ci_scale, 1e-10)
     else:
         mean_test, se, ci_scale, margin_test = mean, std / math.sqrt(max(n, 0.0)), 1.0, margin
-    if se == 0.0:
+    if np.isclose(se, 0.0):
         t = float("-inf") if mean_test + margin_test < 0.0 else (
             float("inf") if mean_test + margin_test > 0.0 else 0.0)
     else:
@@ -1386,7 +1386,7 @@ def _paired_mde(std: float, n: int, alpha: float, power: float) -> float:
     result = critical * std * inverse_sqrt_n
     if math.isfinite(result) and result != 0.0:
         return result
-    if std == 0.0 or critical == 0.0 or inverse_sqrt_n == 0.0:
+    if std == 0.0 or critical == 0.0 or np.isclose(inverse_sqrt_n, 0.0):
         return result
     # A huge standard deviation multiplied by the t quantile can overflow
     # before the division by sqrt(n), while the true MDE is representable.
@@ -1461,7 +1461,7 @@ def paired_required_n(std: float, effect: float, alpha: float = 0.05,
     if not math.isfinite(effect) or effect <= 0.0:
         raise ValueError(f"effect must be finite and > 0, got {effect!r}")
     max_n = _strict_int(max_n, "max_n", minimum=2)
-    if std == 0.0:
+    if np.isclose(std, 0.0):
         return 2
     if _paired_mde(std, max_n, alpha, power) > effect:
         return None
@@ -1618,7 +1618,7 @@ def tost_paired(
     else:
         mean_test, se, ci_scale, margin_test = mean, std / math.sqrt(max(n, 0.0)), 1.0, margin
     out.update({"mean_delta": mean, "df": df, "ci_level": 1.0 - 2.0 * alpha})
-    if se == 0.0:
+    if np.isclose(se, 0.0):
         equivalent = abs(mean_test) < margin_test
         ci_low = ci_high = mean_test * ci_scale
         out.update({
@@ -1701,7 +1701,7 @@ def _tost_power_at_n(std: float, n: int, margin: float, alpha: float,
         se = std / math.sqrt(max(n, 0.0))
     except OverflowError:
         se = std * _tost_inverse_sqrt_n(n)
-    if se == 0.0:
+    if np.isclose(se, 0.0):
         return 1.0 if abs(true_delta) < margin else 0.0
     upper_tail = 1.0 - alpha
     critical = (student_t_ppf(upper_tail, df) if upper_tail < 1.0
@@ -1780,7 +1780,7 @@ def tost_required_n(std: float, margin: float, alpha: float = 0.05,
             f"got {alpha!r}")
     if abs(true_value) >= margin_value:
         return None
-    if std_value == 0.0:
+    if np.isclose(std_value, 0.0):
         return 2
     if _tost_power_at_n(std_value, max_n, margin_value, alpha_value,
                         true_value) < power_value:
@@ -2060,11 +2060,11 @@ def kendall_tau(x: Sequence[float], y: Sequence[float]) -> dict:
         for j in range(i + 1, n):
             dx = xs[i] - xs[j]
             dy = ys[i] - ys[j]
-            if dx == 0.0:
+            if np.isclose(dx, 0.0):
                 ties_x += 1
-                if dy == 0.0:
+                if np.isclose(dy, 0.0):
                     ties_y += 1
-            elif dy == 0.0:
+            elif np.isclose(dy, 0.0):
                 ties_y += 1
             elif dx * dy > 0.0:
                 concordant += 1

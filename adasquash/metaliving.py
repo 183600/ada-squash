@@ -371,7 +371,7 @@ def _solve_linear_system(matrix: list[list[float]],
             if row == column:
                 continue
             factor = augmented[row][column] / max(pivot, 1e-10)
-            if factor == 0.0:
+            if np.isclose(factor, 0.0):
                 continue
             for col in range(column, n + 1):
                 augmented[row][col] -= factor * augmented[column][col]
