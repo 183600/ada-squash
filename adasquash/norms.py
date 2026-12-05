@@ -381,7 +381,11 @@ class _GeneralizedSoftsign(torch.autograd.Function):
         need_x = ctx.needs_input_grad[0]
         need_p = ctx.needs_input_grad[1] and ctx.need_p_grad
         if need_x or need_p:
-            g, phi, a = _softsign_backward_pieces(x, p, need_p, need_p, need_x)
+            # need_phi must be True whenever need_p is True (phi is consumed
+            # by _softsign_p_grad below). Previously the 4th argument was
+            # just need_p, which meant phi was None when need_x=False and
+            # need_p=True, causing AttributeError on phi.mul_(grad_out).
+            g, phi, a = _softsign_backward_pieces(x, p, need_p, need_p or need_x, need_x)
         if need_x:
             grad_x = _as_scalar_exponent_inplace(g, _as_scalar_exponent(p)).mul_(grad_out)
         if need_p:
