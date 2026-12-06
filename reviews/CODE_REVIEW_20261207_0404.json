@@ -1,0 +1,2160 @@
+{
+  "generated": "2026-12-07T04:04:48.258791",
+  "repo": "ada-squash",
+  "files_analyzed": 41,
+  "total_issues": 239,
+  "issues": [
+    {
+      "file": "adasquash/ablation/analysis.py",
+      "line": 897,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(\"[study] no analysis plan; study-level multiplicity correction skipped\")"
+    },
+    {
+      "file": "adasquash/ablation/analysis.py",
+      "line": 899,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[study] {comparison['n_in_study_family']}/{comparison['n_planned_contrasts']} \""
+    },
+    {
+      "file": "adasquash/ablation/analysis.py",
+      "line": 909,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[study] DOWNGRADED {entry['id']}: family p_holm=\""
+    },
+    {
+      "file": "adasquash/ablation/analysis.py",
+      "line": 913,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(\"[study] secondary contrasts not tested (primary gate closed): \""
+    },
+    {
+      "file": "adasquash/ablation/analysis.py",
+      "line": 918,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[study] unregistered/exploratory ({len(ids)}, not in the plan, \""
+    },
+    {
+      "file": "adasquash/ablation/analysis.py",
+      "line": 921,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[study] exploratory BH-FDR: {fdr.get('n_discoveries', 0)}/\""
+    },
+    {
+      "file": "adasquash/ablation/analysis.py",
+      "line": 927,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[study] pre-registered but not realized ({len(ids)}; full list in \""
+    },
+    {
+      "file": "adasquash/ablation/baselines.py",
+      "line": 297,
+      "severity": "info",
+      "category": "no_multiple_testing",
+      "description": "P-value computed without visible multiple testing correction",
+      "suggestion": "Consider Bonferroni, Holm, or FDR correction if multiple hypotheses tested",
+      "code_context": "pool_pvalues.append(member_test[\"p_one_sided\"])"
+    },
+    {
+      "file": "adasquash/ablation/baselines.py",
+      "line": 400,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(\"[compare] no baseline row present; comparison skipped (include a baseline row to interpret the matrix)\")"
+    },
+    {
+      "file": "adasquash/ablation/baselines.py",
+      "line": 404,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[compare] reference baseline: {comparison['reference']} \""
+    },
+    {
+      "file": "adasquash/ablation/baselines.py",
+      "line": 410,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[compare] reference selection: {selection.get('rule')}; \""
+    },
+    {
+      "file": "adasquash/ablation/baselines.py",
+      "line": 415,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(\"[compare] NOTE: this reference was selected after seeing the \""
+    },
+    {
+      "file": "adasquash/ablation/baselines.py",
+      "line": 420,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(\"[compare] calibration: MISSING - rows are ranked only against each other; \""
+    },
+    {
+      "file": "adasquash/ablation/baselines.py",
+      "line": 424,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(\"[compare] calibration: explicitly disabled (--no-simple-baselines)\")"
+    },
+    {
+      "file": "adasquash/ablation/baselines.py",
+      "line": 427,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[compare] baseline tuning: CERTIFIED against {tuning.get('reference_row')!r} \""
+    },
+    {
+      "file": "adasquash/ablation/baselines.py",
+      "line": 430,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(\"[compare] baseline tuning: not requested - results are vs fixed-recipe \""
+    },
+    {
+      "file": "adasquash/ablation/baselines.py",
+      "line": 434,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(\"[compare] baseline tuning: NOT CERTIFIED - \""
+    },
+    {
+      "file": "adasquash/ablation/baselines.py",
+      "line": 488,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[compare] {entry['name']:>32s} val_loss={entry['val_loss']:.4f}{std_str} \""
+    },
+    {
+      "file": "adasquash/ablation/baselines.py",
+      "line": 496,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[compare] NOTE: tests with fewer than {MIN_SEEDS_FOR_SIGNIFICANCE} shared seeds are \""
+    },
+    {
+      "file": "adasquash/ablation/baselines.py",
+      "line": 499,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(\"[compare] WARNING: rows with <3 seeds cannot separate effect from noise on their own: \""
+    },
+    {
+      "file": "adasquash/ablation/baselines.py",
+      "line": 562,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[compare] WARNING: ignoring unreadable simple-baseline file {path}: {exc}\")"
+    },
+    {
+      "file": "adasquash/ablation/baselines.py",
+      "line": 570,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[compare] WARNING: ignoring simple-baseline file {path}: missing bayes_limits.memoryless_nats\")"
+    },
+    {
+      "file": "adasquash/ablation/baselines.py",
+      "line": 573,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[compare] WARNING: ignoring simple-baseline file {path}: missing tuned_count_baseline.mean_ce_nats\")"
+    },
+    {
+      "file": "adasquash/ablation/baselines.py",
+      "line": 577,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[compare] WARNING: ignoring simple-baseline file {path}: \""
+    },
+    {
+      "file": "adasquash/ablation/baselines.py",
+      "line": 584,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[compare] WARNING: ignoring simple-baseline file {path}: \""
+    },
+    {
+      "file": "adasquash/ablation/baselines.py",
+      "line": 590,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[compare] WARNING: ignoring simple-baseline file {path}: \""
+    },
+    {
+      "file": "adasquash/ablation/baselines.py",
+      "line": 618,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[compare] calibration missing: running {' '.join(cmd)}\")"
+    },
+    {
+      "file": "adasquash/ablation/baselines.py",
+      "line": 690,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[tune-cert] WARNING: baseline tuning report {path} does not exist\")"
+    },
+    {
+      "file": "adasquash/ablation/baselines.py",
+      "line": 695,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[tune-cert] WARNING: cannot read baseline tuning report {path}: {exc}\")"
+    },
+    {
+      "file": "adasquash/ablation/baselines.py",
+      "line": 698,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[tune-cert] WARNING: {path} is not a tuning summary object\")"
+    },
+    {
+      "file": "adasquash/ablation/baselines.py",
+      "line": 703,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[tune-cert] WARNING: {path} has no protocol/arms block\")"
+    },
+    {
+      "file": "adasquash/ablation/baselines.py",
+      "line": 707,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f'[tune-cert] WARNING: ignoring {path}: it describes a different matrix '"
+    },
+    {
+      "file": "adasquash/ablation/baselines.py",
+      "line": 766,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[tune-cert] WARNING: {path} has no tuned arm for any baseline \""
+    },
+    {
+      "file": "adasquash/ablation/baselines.py",
+      "line": 821,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f'[tune-cert] WARNING: {path} does not certify the fixed recipe: '"
+    },
+    {
+      "file": "adasquash/ablation/baselines.py",
+      "line": 824,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[tune-cert] certified: baselines {sorted(per_baseline)} were tuned at \""
+    },
+    {
+      "file": "adasquash/ablation/baselines.py",
+      "line": 841,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[compare] WARNING: the reference baseline {reference!r} was not certified at \""
+    },
+    {
+      "file": "adasquash/ablation/baselines.py",
+      "line": 845,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f'[compare] tuned-baseline certificate: reference {reference!r} selected '"
+    },
+    {
+      "file": "adasquash/ablation/baselines.py",
+      "line": 1035,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[compare] Bayes calibration ({source}): memoryless floor {floor:.4f} nats, full-context \""
+    },
+    {
+      "file": "adasquash/ablation/cli.py",
+      "line": 623,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'name' without visible zero-check",
+      "suggestion": "Add guard: 'name = max(name, 1e-8)' or check before division",
+      "code_context": "row_dir = base / name"
+    },
+    {
+      "file": "adasquash/ablation/cli.py",
+      "line": 90,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[matrix] FAIL: {exc}\")"
+    },
+    {
+      "file": "adasquash/ablation/cli.py",
+      "line": 215,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[warn] duplicate seeds removed: {raw_seeds} -> {seeds} \""
+    },
+    {
+      "file": "adasquash/ablation/cli.py",
+      "line": 254,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(\"[design] using the pilot upper confidence bound \""
+    },
+    {
+      "file": "adasquash/ablation/cli.py",
+      "line": 272,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[matrix] FAIL: {exc}\")"
+    },
+    {
+      "file": "adasquash/ablation/cli.py",
+      "line": 274,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[matrix] ok: {len(matrix_report['rows'])} rows, controlled optimizer/schedule/data, \""
+    },
+    {
+      "file": "adasquash/ablation/cli.py",
+      "line": 282,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[warn] unknown ablation '{unknown}', skipping\")"
+    },
+    {
+      "file": "adasquash/ablation/cli.py",
+      "line": 295,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[design] {len(alias_of)} alias row(s) reuse a canonical run and are \""
+    },
+    {
+      "file": "adasquash/ablation/cli.py",
+      "line": 301,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[design] randomized complete-block schedule: {len(canonical_rows)} row(s) x \""
+    },
+    {
+      "file": "adasquash/ablation/cli.py",
+      "line": 306,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(\"[design] no rows selected: no execution schedule was generated\")"
+    },
+    {
+      "file": "adasquash/ablation/cli.py",
+      "line": 308,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(\"[design] WARNING: --no-randomize-order keeps the input row order; \""
+    },
+    {
+      "file": "adasquash/ablation/cli.py",
+      "line": 336,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(\"[design] WARNING: no planning SD is available (pass \""
+    },
+    {
+      "file": "adasquash/ablation/cli.py",
+      "line": 425,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[plan] {analysis_plan['n_contrasts']} pre-registered confirmatory contrast(s) \""
+    },
+    {
+      "file": "adasquash/ablation/cli.py",
+      "line": 429,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(json.dumps(matrix_report, indent=2))"
+    },
+    {
+      "file": "adasquash/ablation/cli.py",
+      "line": 516,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[budget] {check['status'].upper()}: {check['id']}: \""
+    },
+    {
+      "file": "adasquash/ablation/cli.py",
+      "line": 519,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[budget] planned cost {compute_budget_report['total_hours']} h \""
+    },
+    {
+      "file": "adasquash/ablation/cli.py",
+      "line": 539,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[design] {check['status'].upper()}: {check['id']}: {check['detail']}\")"
+    },
+    {
+      "file": "adasquash/ablation/cli.py",
+      "line": 547,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(\"[design] WARNING: the design audit has a structural failure; the run \""
+    },
+    {
+      "file": "adasquash/ablation/cli.py",
+      "line": 580,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[plan] WARNING: {message}\")"
+    },
+    {
+      "file": "adasquash/ablation/cli.py",
+      "line": 609,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"  [curve] {agg.get('name')}: no curve diagnosis in the cached \""
+    },
+    {
+      "file": "adasquash/ablation/cli.py",
+      "line": 613,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"  [curve] {agg['name']}: {regimes}\")"
+    },
+    {
+      "file": "adasquash/ablation/cli.py",
+      "line": 616,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"  [curve] WARNING: {agg['name']} has seed(s) in {off}: the val_loss \""
+    },
+    {
+      "file": "adasquash/ablation/cli.py",
+      "line": 634,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[keep] {name}: moved pre-replication single-seed summary to \""
+    },
+    {
+      "file": "adasquash/ablation/cli.py",
+      "line": 693,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[skip] {name} seed={seed} already done, use --force to rerun\")"
+    },
+    {
+      "file": "adasquash/ablation/cli.py",
+      "line": 698,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[stale] {name} seed={seed}: cached summary recorded a different \""
+    },
+    {
+      "file": "adasquash/ablation/cli.py",
+      "line": 748,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[alias] {alias}: identical model config to {canonical}, reusing its \""
+    },
+    {
+      "file": "adasquash/ablation/cli.py",
+      "line": 768,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[compare] WARNING: {len(stale_rows)} accumulated row(s) excluded from the comparisons \""
+    },
+    {
+      "file": "adasquash/ablation/cli.py",
+      "line": 807,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[exclusion] {exclusion_audit['n_planned']} planned run(s): \""
+    },
+    {
+      "file": "adasquash/ablation/cli.py",
+      "line": 813,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[exclusion] WARNING: {warning}\")"
+    },
+    {
+      "file": "adasquash/ablation/cli.py",
+      "line": 819,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(\"[exclusion] WARNING: \" + message"
+    },
+    {
+      "file": "adasquash/ablation/cli.py",
+      "line": 844,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(\"[compare] simple-baseline calibration disabled by --no-simple-baselines: rows are \""
+    },
+    {
+      "file": "adasquash/ablation/cli.py",
+      "line": 856,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[compare] WARNING: no tuned simple-baseline calibration at {simple_path}; the rows below are \""
+    },
+    {
+      "file": "adasquash/ablation/cli.py",
+      "line": 892,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(\"[compare] WARNING: no baseline-tuning certificate; the significance test below \""
+    },
+    {
+      "file": "adasquash/ablation/cli.py",
+      "line": 984,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[sequential] WARNING: {name} crosses an unadjusted \""
+    },
+    {
+      "file": "adasquash/ablation/cli.py",
+      "line": 987,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[sequential] {sequential_monitoring['n_contrasts']} contrast(s) \""
+    },
+    {
+      "file": "adasquash/ablation/cli.py",
+      "line": 1061,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"\\n[done] {len(ordered)} ablations saved to {base} \""
+    },
+    {
+      "file": "adasquash/ablation/contrasts.py",
+      "line": 400,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(\"[qk] no QK-axis pair available; nothing to test\")"
+    },
+    {
+      "file": "adasquash/ablation/contrasts.py",
+      "line": 404,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[qk] {entry['host']}/{entry['contrast']}: SKIPPED ({entry['skipped']})\")"
+    },
+    {
+      "file": "adasquash/ablation/contrasts.py",
+      "line": 412,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[qk] {entry['host']:>8s} {entry['contrast']:>14s}: \""
+    },
+    {
+      "file": "adasquash/ablation/contrasts.py",
+      "line": 418,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[qk] cross-host: {cross.get('host_deltas')} signs={cross.get('direction_signs')} \""
+    },
+    {
+      "file": "adasquash/ablation/contrasts.py",
+      "line": 423,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(\"[qk] NOTE: the QK axis is not certified at multiple hosts; report any effect \""
+    },
+    {
+      "file": "adasquash/ablation/contrasts.py",
+      "line": 860,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(\"[sweep] no ordered dose-response sweep available; nothing to test\")"
+    },
+    {
+      "file": "adasquash/ablation/contrasts.py",
+      "line": 863,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[sweep] {design_name}: reference={design['reference']} \""
+    },
+    {
+      "file": "adasquash/ablation/contrasts.py",
+      "line": 870,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[sweep]   {entry['label']}: reference \""
+    },
+    {
+      "file": "adasquash/ablation/contrasts.py",
+      "line": 874,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[sweep]   {entry['label']}: SKIPPED \""
+    },
+    {
+      "file": "adasquash/ablation/contrasts.py",
+      "line": 886,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[sweep]   {entry['label']}: \""
+    },
+    {
+      "file": "adasquash/ablation/contrasts.py",
+      "line": 895,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[sweep]   trend: SKIPPED ({trend['skipped']})\")"
+    },
+    {
+      "file": "adasquash/ablation/contrasts.py",
+      "line": 908,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[sweep]   trend({trend['alternative']}, \""
+    },
+    {
+      "file": "adasquash/ablation/contrasts.py",
+      "line": 917,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[sweep]   post-hoc best: {best['label']} \""
+    },
+    {
+      "file": "adasquash/ablation/contrasts.py",
+      "line": 923,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(\"[sweep]   post-hoc best: unavailable \""
+    },
+    {
+      "file": "adasquash/ablation/contrasts.py",
+      "line": 928,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(\"[loo] no leave-one-out contrast available; nothing to test\")"
+    },
+    {
+      "file": "adasquash/ablation/contrasts.py",
+      "line": 932,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[loo] {entry['mechanism']}: SKIPPED ({entry['skipped']})\")"
+    },
+    {
+      "file": "adasquash/ablation/contrasts.py",
+      "line": 975,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[loo] {entry['mechanism']:>22s}: {entry['full']} \""
+    },
+    {
+      "file": "adasquash/ablation/contrasts.py",
+      "line": 985,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[loo] NOTE: tests with fewer than {MIN_SEEDS_FOR_SIGNIFICANCE} shared seeds are described \""
+    },
+    {
+      "file": "adasquash/ablation/contrasts.py",
+      "line": 988,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(\"[loo] WARNING: rows with <3 seeds cannot separate effect from noise on their own: \""
+    },
+    {
+      "file": "adasquash/ablation/contrasts.py",
+      "line": 1404,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(\"[factorial] no 2x2 factorial design declared; interaction test skipped\")"
+    },
+    {
+      "file": "adasquash/ablation/contrasts.py",
+      "line": 1408,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[factorial] {entry['design']}: SKIPPED ({entry['skipped']})\")"
+    },
+    {
+      "file": "adasquash/ablation/contrasts.py",
+      "line": 1441,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[factorial] {entry['design']} {entry['kind']} {entry['effect']}: \""
+    },
+    {
+      "file": "adasquash/ablation/contrasts.py",
+      "line": 1453,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[factorial] conditional effects: {conditional.get('n_tested_follow_up')} \""
+    },
+    {
+      "file": "adasquash/ablation/contrasts.py",
+      "line": 1458,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[factorial] NOTE: terms with fewer than {MIN_SEEDS_FOR_SIGNIFICANCE} shared \""
+    },
+    {
+      "file": "adasquash/ablation/contrasts.py",
+      "line": 1814,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(\"[factorial3] no 2x2x2 factorial design declared; \""
+    },
+    {
+      "file": "adasquash/ablation/contrasts.py",
+      "line": 1819,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[factorial3] {entry['design']}: SKIPPED ({entry['skipped']})\")"
+    },
+    {
+      "file": "adasquash/ablation/contrasts.py",
+      "line": 1842,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[factorial3] {entry['effect']} ({entry['kind']}): \""
+    },
+    {
+      "file": "adasquash/ablation/contrasts.py",
+      "line": 1850,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(\"[factorial3] orthogonality: axes_orthogonal_within_margin=\""
+    },
+    {
+      "file": "adasquash/ablation/contrasts.py",
+      "line": 1856,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[factorial3] note: {orthogonality['note']}\")"
+    },
+    {
+      "file": "adasquash/ablation/contrasts.py",
+      "line": 1862,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(\"[factorial3] conditional effects: \""
+    },
+    {
+      "file": "adasquash/ablation/contrasts.py",
+      "line": 1868,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(\"[factorial3] NOTE: terms with fewer than \""
+    },
+    {
+      "file": "adasquash/ablation/runner.py",
+      "line": 38,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"\\n[abl] {name} (seed={seed}): {cfg_kwargs}\")"
+    },
+    {
+      "file": "adasquash/ablation/runner.py",
+      "line": 39,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f'  [hypothesis] {hypothesis or \"(none stated - this row cannot be interpreted as a test)\"}')"
+    },
+    {
+      "file": "adasquash/ablation/runner.py",
+      "line": 127,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"  [step {step:4d}] loss={loss_val:.4f}\", flush=True)"
+    },
+    {
+      "file": "adasquash/ablation/runner.py",
+      "line": 133,
+      "severity": "critical",
+      "category": "eval_usage",
+      "description": "eval() is dangerous - code injection risk",
+      "suggestion": "Use ast.literal_eval or explicit parsing",
+      "code_context": "model.eval()"
+    },
+    {
+      "file": "adasquash/ablation/runner.py",
+      "line": 174,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"  [curve] step={step + 1} train_window={train_point:.4f} \""
+    },
+    {
+      "file": "adasquash/ablation/runner.py",
+      "line": 179,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"  [curve]   action: {line}\")"
+    },
+    {
+      "file": "adasquash/ablation/runner.py",
+      "line": 194,
+      "severity": "critical",
+      "category": "eval_usage",
+      "description": "eval() is dangerous - code injection risk",
+      "suggestion": "Use ast.literal_eval or explicit parsing",
+      "code_context": "model.eval()"
+    },
+    {
+      "file": "adasquash/ablation/runner.py",
+      "line": 282,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"  [done] final_loss={summary['final_loss']:.4f} val_loss={val_loss:.4f} \""
+    },
+    {
+      "file": "adasquash/ablation/runner.py",
+      "line": 512,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[order] within-arm order drift: rho={report['spearman_rho']:+.3f}, \""
+    },
+    {
+      "file": "adasquash/ablation/runner.py",
+      "line": 516,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(\"[order] WARNING: execution order is confounded with the outcome; \""
+    },
+    {
+      "file": "adasquash/ablation/runner.py",
+      "line": 520,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[order] not testable: {report.get('note')} \""
+    },
+    {
+      "file": "adasquash/assumptions.py",
+      "line": 149,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'sigma' without visible zero-check",
+      "suggestion": "Add guard: 'sigma = max(sigma, 1e-8)' or check before division",
+      "code_context": "z = (log_w - mu) / sigma"
+    },
+    {
+      "file": "adasquash/assumptions.py",
+      "line": 435,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'n' without visible zero-check",
+      "suggestion": "Add guard: 'n = max(n, 1e-8)' or check before division",
+      "code_context": "mean = sum(ordered_observations) / n"
+    },
+    {
+      "file": "adasquash/assumptions.py",
+      "line": 436,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'n' without visible zero-check",
+      "suggestion": "Add guard: 'n = max(n, 1e-8)' or check before division",
+      "code_context": "c0 = sum((x - mean) ** 2 for x in ordered_observations) / n"
+    },
+    {
+      "file": "adasquash/assumptions.py",
+      "line": 499,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'n' without visible zero-check",
+      "suggestion": "Add guard: 'n = max(n, 1e-8)' or check before division",
+      "code_context": "full_mean = sum(paired_deltas) / n"
+    },
+    {
+      "file": "adasquash/assumptions.py",
+      "line": 201,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'var_g2' without visible zero-check",
+      "suggestion": "Add guard: 'var_g2 = max(var_g2, 1e-8)' or check before division",
+      "code_context": "a = 6.0 + 8.0 / var_g2 * (2.0 * var_g2 + 6.0 / (n + 1) * (n - 2) / max(n - 3, 1))"
+    },
+    {
+      "file": "adasquash/attention.py",
+      "line": 65,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'n_heads' without visible zero-check",
+      "suggestion": "Add guard: 'n_heads = max(n_heads, 1e-8)' or check before division",
+      "code_context": "self.head_dim = dim // n_heads"
+    },
+    {
+      "file": "adasquash/calibration.py",
+      "line": 235,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'denom' without visible zero-check",
+      "suggestion": "Add guard: 'denom = max(denom, 1e-8)' or check before division",
+      "code_context": "center = (p + z2 / (2.0 * n)) / denom"
+    },
+    {
+      "file": "adasquash/calibration.py",
+      "line": 238,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'denom' without visible zero-check",
+      "suggestion": "Add guard: 'denom = max(denom, 1e-8)' or check before division",
+      "code_context": "margin = z * math.sqrt(max(variance_term, 0.0)) / denom"
+    },
+    {
+      "file": "adasquash/calibration.py",
+      "line": 237,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'n' without visible zero-check",
+      "suggestion": "Add guard: 'n = max(n, 1e-8)' or check before division",
+      "code_context": "variance_term = max(p * (1.0 - p), 0.0) / n + z2 / (4.0 * n * n)"
+    },
+    {
+      "file": "adasquash/calibration.py",
+      "line": 520,
+      "severity": "info",
+      "category": "no_multiple_testing",
+      "description": "P-value computed without visible multiple testing correction",
+      "suggestion": "Consider Bonferroni, Holm, or FDR correction if multiple hypotheses tested",
+      "code_context": "p_values.append(result.get(\"p_one_sided\", 1.0))"
+    },
+    {
+      "file": "adasquash/costing.py",
+      "line": 113,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'throughput' without visible zero-check",
+      "suggestion": "Add guard: 'throughput = max(throughput, 1e-8)' or check before division",
+      "code_context": "seconds = token_count / throughput + overhead"
+    },
+    {
+      "file": "adasquash/data_shift_fine.py",
+      "line": 114,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'total_b' without visible zero-check",
+      "suggestion": "Add guard: 'total_b = max(total_b, 1e-8)' or check before division",
+      "code_context": "return 0.5 * sum(abs(a.get(k, 0) / total_a - b.get(k, 0) / total_b) for k in keys)"
+    },
+    {
+      "file": "adasquash/decision.py",
+      "line": 202,
+      "severity": "info",
+      "category": "hardcoded_alpha",
+      "description": "Hardcoded alpha=0.05 - consider making configurable",
+      "suggestion": "Define alpha as a named constant or parameter",
+      "code_context": "if p_sup < 0.05:"
+    },
+    {
+      "file": "adasquash/decision.py",
+      "line": 384,
+      "severity": "info",
+      "category": "no_multiple_testing",
+      "description": "P-value computed without visible multiple testing correction",
+      "suggestion": "Consider Bonferroni, Holm, or FDR correction if multiple hypotheses tested",
+      "code_context": "\"p_one_sided\": _simulate_p_value(paired_deltas),"
+    },
+    {
+      "file": "adasquash/decision.py",
+      "line": 287,
+      "severity": "info",
+      "category": "no_multiple_testing",
+      "description": "P-value computed without visible multiple testing correction",
+      "suggestion": "Consider Bonferroni, Holm, or FDR correction if multiple hypotheses tested",
+      "code_context": "\"p_one_sided\": _simulate_p_value(combined_deltas, margin=0.0),"
+    },
+    {
+      "file": "adasquash/decontamination.py",
+      "line": 516,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'denominator' without visible zero-check",
+      "suggestion": "Add guard: 'denominator = max(denominator, 1e-8)' or check before division",
+      "code_context": "centre = (p + z * z * inv_n / 2.0) / denominator"
+    },
+    {
+      "file": "adasquash/design.py",
+      "line": 3123,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'reps' without visible zero-check",
+      "suggestion": "Add guard: 'reps = max(reps, 1e-8)' or check before division",
+      "code_context": "detection_rate = detection / reps"
+    },
+    {
+      "file": "adasquash/design.py",
+      "line": 3145,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'reps' without visible zero-check",
+      "suggestion": "Add guard: 'reps = max(reps, 1e-8)' or check before division",
+      "code_context": "\"undefined_p_rate\": undefined / reps,"
+    },
+    {
+      "file": "adasquash/design.py",
+      "line": 3085,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'n_pairs' without visible zero-check",
+      "suggestion": "Add guard: 'n_pairs = max(n_pairs, 1e-8)' or check before division",
+      "code_context": "means.append(sum(deltas) / n_pairs)"
+    },
+    {
+      "file": "adasquash/design.py",
+      "line": 3136,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'reps' without visible zero-check",
+      "suggestion": "Add guard: 'reps = max(reps, 1e-8)' or check before division",
+      "code_context": "\"empirical_equivalence_rate\": (equivalence / reps"
+    },
+    {
+      "file": "adasquash/design.py",
+      "line": 3138,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'reps' without visible zero-check",
+      "suggestion": "Add guard: 'reps = max(reps, 1e-8)' or check before division",
+      "code_context": "\"wrong_direction_rate\": (sum(1 for value in means if value > 0.0) / reps"
+    },
+    {
+      "file": "adasquash/design.py",
+      "line": 3144,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'reps' without visible zero-check",
+      "suggestion": "Add guard: 'reps = max(reps, 1e-8)' or check before division",
+      "code_context": "max(0.0, detection_rate * (1.0 - detection_rate)) / reps),"
+    },
+    {
+      "file": "adasquash/design.py",
+      "line": 3121,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'scale' without visible zero-check",
+      "suggestion": "Add guard: 'scale = max(scale, 1e-8)' or check before division",
+      "code_context": "mean_bias = ((mean_scaled - effect_value / scale) * scale"
+    },
+    {
+      "file": "adasquash/design.py",
+      "line": 202,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'survival' without visible zero-check",
+      "suggestion": "Add guard: 'survival = max(survival, 1e-8)' or check before division",
+      "code_context": "return int(math.ceil(required_pairs / survival - 1e-12))"
+    },
+    {
+      "file": "adasquash/design.py",
+      "line": 944,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'residual_scale' without visible zero-check",
+      "suggestion": "Add guard: 'residual_scale = max(residual_scale, 1e-8)' or check before division",
+      "code_context": "scaled = [record[\"value\"] / residual_scale for record in records]"
+    },
+    {
+      "file": "adasquash/filedrawer.py",
+      "line": 295,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'n' without visible zero-check",
+      "suggestion": "Add guard: 'n = max(n, 1e-8)' or check before division",
+      "code_context": "mean_eff = sum(effects) / n"
+    },
+    {
+      "file": "adasquash/filedrawer.py",
+      "line": 296,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'n' without visible zero-check",
+      "suggestion": "Add guard: 'n = max(n, 1e-8)' or check before division",
+      "code_context": "mean_prec = sum(precisions) / n"
+    },
+    {
+      "file": "adasquash/filedrawer.py",
+      "line": 298,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'n' without visible zero-check",
+      "suggestion": "Add guard: 'n = max(n, 1e-8)' or check before division",
+      "code_context": "cov = sum((e - mean_eff) * (p - mean_prec) for e, p in zip(effects, precisions)) / n"
+    },
+    {
+      "file": "adasquash/filedrawer.py",
+      "line": 299,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'n' without visible zero-check",
+      "suggestion": "Add guard: 'n = max(n, 1e-8)' or check before division",
+      "code_context": "var_eff = sum((e - mean_eff) ** 2 for e in effects) / n"
+    },
+    {
+      "file": "adasquash/filedrawer.py",
+      "line": 300,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'n' without visible zero-check",
+      "suggestion": "Add guard: 'n = max(n, 1e-8)' or check before division",
+      "code_context": "var_prec = sum((p - mean_prec) ** 2 for p in precisions) / n"
+    },
+    {
+      "file": "adasquash/filedrawer.py",
+      "line": 325,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'n' without visible zero-check",
+      "suggestion": "Add guard: 'n = max(n, 1e-8)' or check before division",
+      "code_context": "mean_eff = sum(effects) / n"
+    },
+    {
+      "file": "adasquash/filedrawer.py",
+      "line": 326,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'n' without visible zero-check",
+      "suggestion": "Add guard: 'n = max(n, 1e-8)' or check before division",
+      "code_context": "mean_prec = sum(precisions) / n"
+    },
+    {
+      "file": "adasquash/filedrawer.py",
+      "line": 469,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'n' without visible zero-check",
+      "suggestion": "Add guard: 'n = max(n, 1e-8)' or check before division",
+      "code_context": "mean_p = sum(p_values) / n"
+    },
+    {
+      "file": "adasquash/filedrawer.py",
+      "line": 356,
+      "severity": "info",
+      "category": "hardcoded_alpha",
+      "description": "Hardcoded alpha=0.05 - consider making configurable",
+      "suggestion": "Define alpha as a named constant or parameter",
+      "code_context": "\"significant\": p < 0.05,"
+    },
+    {
+      "file": "adasquash/filedrawer.py",
+      "line": 399,
+      "severity": "info",
+      "category": "hardcoded_alpha",
+      "description": "Hardcoded alpha=0.05 - consider making configurable",
+      "suggestion": "Define alpha as a named constant or parameter",
+      "code_context": "\"significant\": p < 0.05,"
+    },
+    {
+      "file": "adasquash/filedrawer.py",
+      "line": 459,
+      "severity": "info",
+      "category": "no_multiple_testing",
+      "description": "P-value computed without visible multiple testing correction",
+      "suggestion": "Consider Bonferroni, Holm, or FDR correction if multiple hypotheses tested",
+      "code_context": "p_values.append(p)"
+    },
+    {
+      "file": "adasquash/filedrawer.py",
+      "line": 497,
+      "severity": "info",
+      "category": "no_multiple_testing",
+      "description": "P-value computed without visible multiple testing correction",
+      "suggestion": "Consider Bonferroni, Holm, or FDR correction if multiple hypotheses tested",
+      "code_context": "p_values.append(p)"
+    },
+    {
+      "file": "adasquash/filedrawer.py",
+      "line": 340,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'ss_prec' without visible zero-check",
+      "suggestion": "Add guard: 'ss_prec = max(ss_prec, 1e-8)' or check before division",
+      "code_context": "se_intercept = math.sqrt(mse * (1 / n + mean_prec*mean_prec / ss_prec))"
+    },
+    {
+      "file": "adasquash/metaliving.py",
+      "line": 194,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'c' without visible zero-check",
+      "suggestion": "Add guard: 'c = max(c, 1e-8)' or check before division",
+      "code_context": "high = max(0.0, (high_q - df) / c)"
+    },
+    {
+      "file": "adasquash/metrics_classification.py",
+      "line": 187,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'minority' without visible zero-check",
+      "suggestion": "Add guard: 'minority = max(minority, 1e-8)' or check before division",
+      "code_context": "ratio = majority / minority"
+    },
+    {
+      "file": "adasquash/metrics_classification.py",
+      "line": 421,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'support_total' without visible zero-check",
+      "suggestion": "Add guard: 'support_total = max(support_total, 1e-8)' or check before division",
+      "code_context": "sum(r[\"average_precision\"] * r[\"positives\"] for r in records) / support_total"
+    },
+    {
+      "file": "adasquash/metrics_classification.py",
+      "line": 83,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'denom' without visible zero-check",
+      "suggestion": "Add guard: 'denom = max(denom, 1e-8)' or check before division",
+      "code_context": "f1_by_class[i] = (2 * tp[i]) / denom"
+    },
+    {
+      "file": "adasquash/metrics_meta.py",
+      "line": 250,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'n' without visible zero-check",
+      "suggestion": "Add guard: 'n = max(n, 1e-8)' or check before division",
+      "code_context": "mx = math.fsum(scaled_x) / n"
+    },
+    {
+      "file": "adasquash/metrics_meta.py",
+      "line": 251,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'n' without visible zero-check",
+      "suggestion": "Add guard: 'n = max(n, 1e-8)' or check before division",
+      "code_context": "my = math.fsum(scaled_y) / n"
+    },
+    {
+      "file": "adasquash/metrics_meta.py",
+      "line": 716,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'scale' without visible zero-check",
+      "suggestion": "Add guard: 'scale = max(scale, 1e-8)' or check before division",
+      "code_context": "margin_test = margin / scale"
+    },
+    {
+      "file": "adasquash/metrics_meta.py",
+      "line": 165,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'n' without visible zero-check",
+      "suggestion": "Add guard: 'n = max(n, 1e-8)' or check before division",
+      "code_context": "observed_work = math.fsum(working) / n"
+    },
+    {
+      "file": "adasquash/metrics_meta.py",
+      "line": 292,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'sxx' without visible zero-check",
+      "suggestion": "Add guard: 'sxx = max(sxx, 1e-8)' or check before division",
+      "code_context": "slope = sxy / sxx"
+    },
+    {
+      "file": "adasquash/metrics_meta.py",
+      "line": 712,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'nb' without visible zero-check",
+      "suggestion": "Add guard: 'nb = max(nb, 1e-8)' or check before division",
+      "code_context": "var_b = (sb / std_scale) ** 2 / nb"
+    },
+    {
+      "file": "adasquash/metrics_meta.py",
+      "line": 823,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'variance' without visible zero-check",
+      "suggestion": "Add guard: 'variance = max(variance, 1e-8)' or check before division",
+      "code_context": "weight = 1.0 / variance"
+    },
+    {
+      "file": "adasquash/metrics_meta.py",
+      "line": 200,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'n' without visible zero-check",
+      "suggestion": "Add guard: 'n = max(n, 1e-8)' or check before division",
+      "code_context": "permuted = total / n"
+    },
+    {
+      "file": "adasquash/metrics_meta.py",
+      "line": 960,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'max_fixed_weight' without visible zero-check",
+      "suggestion": "Add guard: 'max_fixed_weight = max(max_fixed_weight, 1e-8)' or check before division",
+      "code_context": "q_scaled = q / max_fixed_weight"
+    },
+    {
+      "file": "adasquash/metrics_meta.py",
+      "line": 956,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'effect_scale' without visible zero-check",
+      "suggestion": "Add guard: 'effect_scale = max(effect_scale, 1e-8)' or check before division",
+      "code_context": "weight * ((study[\"effect\"] - fixed_pooled) / effect_scale) ** 2"
+    },
+    {
+      "file": "adasquash/metrics_stats.py",
+      "line": 173,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'denom' without visible zero-check",
+      "suggestion": "Add guard: 'denom = max(denom, 1e-8)' or check before division",
+      "code_context": "centre = (p + z2 * inv_n / 2.0) / denom"
+    },
+    {
+      "file": "adasquash/metrics_stats.py",
+      "line": 298,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'n' without visible zero-check",
+      "suggestion": "Add guard: 'n = max(n, 1e-8)' or check before division",
+      "code_context": "mean_scaled = math.fsum(scaled) / n"
+    },
+    {
+      "file": "adasquash/metrics_stats.py",
+      "line": 619,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'd' without visible zero-check",
+      "suggestion": "Add guard: 'd = max(d, 1e-8)' or check before division",
+      "code_context": "d = 1.0 / d"
+    },
+    {
+      "file": "adasquash/metrics_stats.py",
+      "line": 714,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'tiny' without visible zero-check",
+      "suggestion": "Add guard: 'tiny = max(tiny, 1e-8)' or check before division",
+      "code_context": "c = 1.0 / tiny"
+    },
+    {
+      "file": "adasquash/metrics_stats.py",
+      "line": 715,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'b' without visible zero-check",
+      "suggestion": "Add guard: 'b = max(b, 1e-8)' or check before division",
+      "code_context": "d = 1.0 / b"
+    },
+    {
+      "file": "adasquash/metrics_stats.py",
+      "line": 775,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable '_SQRT_2PI' without visible zero-check",
+      "suggestion": "Add guard: '_SQRT_2PI = max(_SQRT_2PI, 1e-8)' or check before division",
+      "code_context": "phi = math.exp(-0.5 * w_squared) / _SQRT_2PI"
+    },
+    {
+      "file": "adasquash/metrics_stats.py",
+      "line": 1010,
+      "severity": "info",
+      "category": "no_multiple_testing",
+      "description": "P-value computed without visible multiple testing correction",
+      "suggestion": "Consider Bonferroni, Holm, or FDR correction if multiple hypotheses tested",
+      "code_context": "indexed = _valid_indexed_pvalues(pvalues)"
+    },
+    {
+      "file": "adasquash/metrics_stats.py",
+      "line": 1041,
+      "severity": "info",
+      "category": "no_multiple_testing",
+      "description": "P-value computed without visible multiple testing correction",
+      "suggestion": "Consider Bonferroni, Holm, or FDR correction if multiple hypotheses tested",
+      "code_context": "indexed = _valid_indexed_pvalues(pvalues)"
+    },
+    {
+      "file": "adasquash/metrics_stats.py",
+      "line": 692,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'a' without visible zero-check",
+      "suggestion": "Add guard: 'a = max(a, 1e-8)' or check before division",
+      "code_context": "return bt * _betacf(a, b, x) / a"
+    },
+    {
+      "file": "adasquash/metrics_stats.py",
+      "line": 693,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'b' without visible zero-check",
+      "suggestion": "Add guard: 'b = max(b, 1e-8)' or check before division",
+      "code_context": "return 1.0 - bt * _betacf(b, a, 1.0 - x) / b"
+    },
+    {
+      "file": "adasquash/metrics_stats.py",
+      "line": 726,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'd' without visible zero-check",
+      "suggestion": "Add guard: 'd = max(d, 1e-8)' or check before division",
+      "code_context": "d = 1.0 / d"
+    },
+    {
+      "file": "adasquash/metrics_stats.py",
+      "line": 1710,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'se' without visible zero-check",
+      "suggestion": "Add guard: 'se = max(se, 1e-8)' or check before division",
+      "code_context": "upper = (margin - true_delta) / se - critical"
+    },
+    {
+      "file": "adasquash/metrics_stats.py",
+      "line": 1711,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'se' without visible zero-check",
+      "suggestion": "Add guard: 'se = max(se, 1e-8)' or check before division",
+      "code_context": "lower = (-margin - true_delta) / se + critical"
+    },
+    {
+      "file": "adasquash/metrics_stats.py",
+      "line": 616,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'qap' without visible zero-check",
+      "suggestion": "Add guard: 'qap = max(qap, 1e-8)' or check before division",
+      "code_context": "c, d = 1.0, 1.0 - qab * x / qap"
+    },
+    {
+      "file": "adasquash/metrics_stats.py",
+      "line": 723,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'c' without visible zero-check",
+      "suggestion": "Add guard: 'c = max(c, 1e-8)' or check before division",
+      "code_context": "c = b + an / c"
+    },
+    {
+      "file": "adasquash/metrics_stats.py",
+      "line": 762,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'k' without visible zero-check",
+      "suggestion": "Add guard: 'k = max(k, 1e-8)' or check before division",
+      "code_context": "step = power / k"
+    },
+    {
+      "file": "adasquash/metrics_stats.py",
+      "line": 780,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'w' without visible zero-check",
+      "suggestion": "Add guard: 'w = max(w, 1e-8)' or check before division",
+      "code_context": "correction = 1.0 / w - 1.0 / u"
+    },
+    {
+      "file": "adasquash/metrics_stats.py",
+      "line": 780,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'u' without visible zero-check",
+      "suggestion": "Add guard: 'u = max(u, 1e-8)' or check before division",
+      "code_context": "correction = 1.0 / w - 1.0 / u"
+    },
+    {
+      "file": "adasquash/metrics_stats.py",
+      "line": 896,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable '_SQRT_2' without visible zero-check",
+      "suggestion": "Add guard: '_SQRT_2 = max(_SQRT_2, 1e-8)' or check before division",
+      "code_context": "normal = 0.5 * math.erfc(-t / _SQRT_2)"
+    },
+    {
+      "file": "adasquash/metrics_stats.py",
+      "line": 668,
+      "severity": "warning",
+      "category": "log_without_clip",
+      "description": "log() called on variable without visible clipping (risk of log(0) or log(negative))",
+      "suggestion": "Use np.log(np.clip(x, 1e-10, None)) or similar",
+      "code_context": "+ a * math.log(x) + b * math.log1p(-x)"
+    },
+    {
+      "file": "adasquash/metrics_stats.py",
+      "line": 782,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable '_SQRT_2' without visible zero-check",
+      "suggestion": "Add guard: '_SQRT_2 = max(_SQRT_2, 1e-8)' or check before division",
+      "code_context": "tail = 0.5 * math.erfc(w / _SQRT_2) - phi * correction"
+    },
+    {
+      "file": "adasquash/metrics_stats.py",
+      "line": 784,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable '_SQRT_2' without visible zero-check",
+      "suggestion": "Add guard: '_SQRT_2 = max(_SQRT_2, 1e-8)' or check before division",
+      "code_context": "cdf = 0.5 * math.erfc(-w / _SQRT_2) + phi * correction"
+    },
+    {
+      "file": "adasquash/metrics_stats.py",
+      "line": 898,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable '_SQRT_2PI' without visible zero-check",
+      "suggestion": "Add guard: '_SQRT_2PI = max(_SQRT_2PI, 1e-8)' or check before division",
+      "code_context": "correction = (math.exp(-0.5 * t * t) / _SQRT_2PI"
+    },
+    {
+      "file": "adasquash/metrics_stats.py",
+      "line": 761,
+      "severity": "info",
+      "category": "while_true",
+      "description": "Infinite loop detected - verify exit condition exists",
+      "suggestion": "Ensure break/return exists in loop body",
+      "code_context": "while True:"
+    },
+    {
+      "file": "adasquash/model.py",
+      "line": 206,
+      "severity": "info",
+      "category": "softmax_check",
+      "description": "Softmax call detected - verify temperature scaling is appropriate",
+      "suggestion": "",
+      "code_context": "torch.log_softmax(logits[start:end], dim=-1, out=log_probs)"
+    },
+    {
+      "file": "adasquash/model.py",
+      "line": 237,
+      "severity": "info",
+      "category": "softmax_check",
+      "description": "Softmax call detected - verify temperature scaling is appropriate",
+      "suggestion": "",
+      "code_context": "torch.softmax(logits[start:end], dim=-1, out=probs)"
+    },
+    {
+      "file": "adasquash/model.py",
+      "line": 347,
+      "severity": "info",
+      "category": "softmax_check",
+      "description": "Softmax call detected - verify temperature scaling is appropriate",
+      "suggestion": "",
+      "code_context": "torch.log_softmax(buf, -1, out=buf)"
+    },
+    {
+      "file": "adasquash/model.py",
+      "line": 351,
+      "severity": "info",
+      "category": "softmax_check",
+      "description": "Softmax call detected - verify temperature scaling is appropriate",
+      "suggestion": "",
+      "code_context": "torch.log_softmax(cast, -1, dtype=acc, out=buf)"
+    },
+    {
+      "file": "adasquash/model.py",
+      "line": 428,
+      "severity": "info",
+      "category": "softmax_check",
+      "description": "Softmax call detected - verify temperature scaling is appropriate",
+      "suggestion": "",
+      "code_context": "torch.softmax(buf, -1, out=buf)"
+    },
+    {
+      "file": "adasquash/model.py",
+      "line": 432,
+      "severity": "info",
+      "category": "softmax_check",
+      "description": "Softmax call detected - verify temperature scaling is appropriate",
+      "suggestion": "",
+      "code_context": "torch.softmax(cast, -1, dtype=acc, out=buf)"
+    },
+    {
+      "file": "adasquash/norms.py",
+      "line": 185,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'p' without visible zero-check",
+      "suggestion": "Add guard: 'p = max(p, 1e-8)' or check before division",
+      "code_context": "s = u.pow_(p).add_(1.0).pow_(-1.0 / p)"
+    },
+    {
+      "file": "adasquash/norms.py",
+      "line": 182,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'p' without visible zero-check",
+      "suggestion": "Add guard: 'p = max(p, 1e-8)' or check before division",
+      "code_context": "s = torch.pow(u, p).add_(1.0).pow_(-1.0 / p)"
+    },
+    {
+      "file": "adasquash/norms.py",
+      "line": 491,
+      "severity": "warning",
+      "category": "unseeded_random",
+      "description": "Torch random operation without nearby seed",
+      "suggestion": "Set torch.manual_seed() for reproducibility",
+      "code_context": "alpha = alpha + alpha_jitter * torch.randn(dim) * alpha_init"
+    },
+    {
+      "file": "adasquash/norms.py",
+      "line": 853,
+      "severity": "warning",
+      "category": "unseeded_random",
+      "description": "Torch random operation without nearby seed",
+      "suggestion": "Set torch.manual_seed() for reproducibility",
+      "code_context": "alpha = alpha + alpha_jitter * torch.randn(dim) * alpha_init"
+    },
+    {
+      "file": "adasquash/provenance.py",
+      "line": 100,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'raw_path' without visible zero-check",
+      "suggestion": "Add guard: 'raw_path = max(raw_path, 1e-8)' or check before division",
+      "code_context": "candidates.append(Path(base) / raw_path)"
+    },
+    {
+      "file": "adasquash/repro.py",
+      "line": 1092,
+      "severity": "warning",
+      "category": "unseeded_random",
+      "description": "Torch random operation without nearby seed",
+      "suggestion": "Set torch.manual_seed() for reproducibility",
+      "code_context": "first = (random.random(), float(torch.rand(1)))"
+    },
+    {
+      "file": "adasquash/repro.py",
+      "line": 1094,
+      "severity": "warning",
+      "category": "unseeded_random",
+      "description": "Torch random operation without nearby seed",
+      "suggestion": "Set torch.manual_seed() for reproducibility",
+      "code_context": "second = (random.random(), float(torch.rand(1)))"
+    },
+    {
+      "file": "adasquash/repro.py",
+      "line": 1101,
+      "severity": "warning",
+      "category": "unseeded_random",
+      "description": "Torch random operation without nearby seed",
+      "suggestion": "Set torch.manual_seed() for reproducibility",
+      "code_context": "third = (random.random(), float(torch.rand(1)))"
+    },
+    {
+      "file": "adasquash/repro.py",
+      "line": 1076,
+      "severity": "warning",
+      "category": "unseeded_random",
+      "description": "Torch random operation without nearby seed",
+      "suggestion": "Set torch.manual_seed() for reproducibility",
+      "code_context": "float(torch.rand(3).sum()),"
+    },
+    {
+      "file": "adasquash/repro.py",
+      "line": 1077,
+      "severity": "warning",
+      "category": "unseeded_random",
+      "description": "Torch random operation without nearby seed",
+      "suggestion": "Set torch.manual_seed() for reproducibility",
+      "code_context": "float(torch.randn(3).sum()),"
+    },
+    {
+      "file": "adasquash/repro.py",
+      "line": 1414,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[repro-self-test] {'ok' if ok else 'FAIL'}: {name}\")"
+    },
+    {
+      "file": "adasquash/repro.py",
+      "line": 1430,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[repro-self-test] {'PASS' if result['passed'] else 'FAIL'}\")"
+    },
+    {
+      "file": "adasquash/results_analysis.py",
+      "line": 809,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'n' without visible zero-check",
+      "suggestion": "Add guard: 'n = max(n, 1e-8)' or check before division",
+      "code_context": "mx = sum(sorted_diffs) / n"
+    },
+    {
+      "file": "adasquash/results_analysis.py",
+      "line": 810,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'n' without visible zero-check",
+      "suggestion": "Add guard: 'n = max(n, 1e-8)' or check before division",
+      "code_context": "my = sum(expected) / n"
+    },
+    {
+      "file": "adasquash/results_analysis.py",
+      "line": 689,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'loo_n' without visible zero-check",
+      "suggestion": "Add guard: 'loo_n = max(loo_n, 1e-8)' or check before division",
+      "code_context": "loo_mean = sum(loo_diffs) / loo_n"
+    },
+    {
+      "file": "adasquash/results_analysis.py",
+      "line": 1202,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'n' without visible zero-check",
+      "suggestion": "Add guard: 'n = max(n, 1e-8)' or check before division",
+      "code_context": "mean_te = sum(te) / n"
+    },
+    {
+      "file": "adasquash/results_analysis.py",
+      "line": 1203,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'n' without visible zero-check",
+      "suggestion": "Add guard: 'n = max(n, 1e-8)' or check before division",
+      "code_context": "mean_ie = sum(ie) / n"
+    },
+    {
+      "file": "adasquash/results_analysis.py",
+      "line": 1458,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'n' without visible zero-check",
+      "suggestion": "Add guard: 'n = max(n, 1e-8)' or check before division",
+      "code_context": "p = (i - 0.5) / n"
+    },
+    {
+      "file": "adasquash/results_analysis.py",
+      "line": 733,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'lpo_n' without visible zero-check",
+      "suggestion": "Add guard: 'lpo_n = max(lpo_n, 1e-8)' or check before division",
+      "code_context": "lpo_mean = sum(lpo_diffs) / lpo_n"
+    },
+    {
+      "file": "adasquash/results_analysis.py",
+      "line": 1204,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'mean_te' without visible zero-check",
+      "suggestion": "Add guard: 'mean_te = max(mean_te, 1e-8)' or check before division",
+      "code_context": "prop_point = mean_ie / mean_te if abs(mean_te) > _PROP_TOL else 0.0"
+    },
+    {
+      "file": "adasquash/results_analysis.py",
+      "line": 1227,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'n' without visible zero-check",
+      "suggestion": "Add guard: 'n = max(n, 1e-8)' or check before division",
+      "code_context": "mean_ie_s = sum(ie_s) / n"
+    },
+    {
+      "file": "adasquash/results_analysis.py",
+      "line": 1228,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'n' without visible zero-check",
+      "suggestion": "Add guard: 'n = max(n, 1e-8)' or check before division",
+      "code_context": "mean_te_s = sum(te_s) / n"
+    },
+    {
+      "file": "adasquash/results_analysis.py",
+      "line": 1230,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'n' without visible zero-check",
+      "suggestion": "Add guard: 'n = max(n, 1e-8)' or check before division",
+      "code_context": "boot_de.append(sum(de_s) / n)"
+    },
+    {
+      "file": "adasquash/results_analysis.py",
+      "line": 1234,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'mean_te_s' without visible zero-check",
+      "suggestion": "Add guard: 'mean_te_s = max(mean_te_s, 1e-8)' or check before division",
+      "code_context": "boot_prop.append(mean_ie_s / mean_te_s)"
+    },
+    {
+      "file": "adasquash/results_analysis.py",
+      "line": 1254,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'n' without visible zero-check",
+      "suggestion": "Add guard: 'n = max(n, 1e-8)' or check before division",
+      "code_context": "\"interpretation\": (\"mediator helps\" if sum(ie)/n < 0 else \"mediator hurts\"),"
+    },
+    {
+      "file": "adasquash/sensitivity.py",
+      "line": 168,
+      "severity": "info",
+      "category": "hardcoded_alpha",
+      "description": "Hardcoded alpha=0.05 - consider making configurable",
+      "suggestion": "Define alpha as a named constant or parameter",
+      "code_context": "if (base_p < 0.05 and alt_p < 0.05) or (base_p >= 0.05 and alt_p >= 0.05):"
+    },
+    {
+      "file": "adasquash/sensitivity.py",
+      "line": 168,
+      "severity": "info",
+      "category": "hardcoded_alpha",
+      "description": "Hardcoded alpha=0.05 - consider making configurable",
+      "suggestion": "Define alpha as a named constant or parameter",
+      "code_context": "if (base_p < 0.05 and alt_p < 0.05) or (base_p >= 0.05 and alt_p >= 0.05):"
+    },
+    {
+      "file": "adasquash/sensitivity.py",
+      "line": 168,
+      "severity": "info",
+      "category": "hardcoded_alpha",
+      "description": "Hardcoded alpha=0.05 - consider making configurable",
+      "suggestion": "Define alpha as a named constant or parameter",
+      "code_context": "if (base_p < 0.05 and alt_p < 0.05) or (base_p >= 0.05 and alt_p >= 0.05):"
+    },
+    {
+      "file": "adasquash/sensitivity.py",
+      "line": 168,
+      "severity": "info",
+      "category": "hardcoded_alpha",
+      "description": "Hardcoded alpha=0.05 - consider making configurable",
+      "suggestion": "Define alpha as a named constant or parameter",
+      "code_context": "if (base_p < 0.05 and alt_p < 0.05) or (base_p >= 0.05 and alt_p >= 0.05):"
+    },
+    {
+      "file": "adasquash/sequential.py",
+      "line": 176,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'tests' without visible zero-check",
+      "suggestion": "Add guard: 'tests = max(tests, 1e-8)' or check before division",
+      "code_context": "family_alpha = alpha_value / tests"
+    },
+    {
+      "file": "adasquash/sequential.py",
+      "line": 442,
+      "severity": "info",
+      "category": "no_multiple_testing",
+      "description": "P-value computed without visible multiple testing correction",
+      "suggestion": "Consider Bonferroni, Holm, or FDR correction if multiple hypotheses tested",
+      "code_context": "p_values.append(probability)"
+    },
+    {
+      "file": "adasquash/utils.py",
+      "line": 268,
+      "severity": "warning",
+      "category": "unseeded_random",
+      "description": "Torch random operation without nearby seed",
+      "suggestion": "Set torch.manual_seed() for reproducibility",
+      "code_context": "start = torch.randint(0, n_states, (batch_size, 1), generator=rng, device=device)"
+    },
+    {
+      "file": "adasquash/utils.py",
+      "line": 270,
+      "severity": "warning",
+      "category": "unseeded_random",
+      "description": "Torch random operation without nearby seed",
+      "suggestion": "Set torch.manual_seed() for reproducibility",
+      "code_context": "jumps = torch.randint(0, max_jump, (batch_size, seq_len - 1), generator=rng, device=device)"
+    },
+    {
+      "file": "adasquash/utils.py",
+      "line": 285,
+      "severity": "warning",
+      "category": "unseeded_random",
+      "description": "Torch random operation without nearby seed",
+      "suggestion": "Set torch.manual_seed() for reproducibility",
+      "code_context": "spike = torch.rand((batch_size, seq_len), generator=rng, device=device) < 0.03"
+    },
+    {
+      "file": "ci_gate.py",
+      "line": 61,
+      "severity": "warning",
+      "category": "potential_div_by_zero",
+      "description": "Division by variable 'rel' without visible zero-check",
+      "suggestion": "Add guard: 'rel = max(rel, 1e-8)' or check before division",
+      "code_context": "p = ROOT / rel"
+    },
+    {
+      "file": "ci_gate.py",
+      "line": 33,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[gate] FAIL: {msg}\")"
+    },
+    {
+      "file": "ci_gate.py",
+      "line": 37,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[gate] ok: {msg}\")"
+    },
+    {
+      "file": "ci_gate.py",
+      "line": 137,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"[gate] warn: torch/pytest unavailable ({e}); pytest layer skipped\")"
+    },
+    {
+      "file": "ci_gate.py",
+      "line": 148,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"    {line}\")"
+    },
+    {
+      "file": "ci_gate.py",
+      "line": 160,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(f\"\\n[gate] REJECTED — {len(FAILURES)} failure(s)\")"
+    },
+    {
+      "file": "ci_gate.py",
+      "line": 162,
+      "severity": "info",
+      "category": "debug_print",
+      "description": "Print statement - consider using logging module",
+      "suggestion": "Use logging.info/debug instead",
+      "code_context": "print(\"\\n[gate] PASS\")"
+    }
+  ],
+  "fixes_applied": []
+}
