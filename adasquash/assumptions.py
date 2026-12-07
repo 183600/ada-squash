@@ -279,6 +279,86 @@ def check_normality(
     )
 
 
+def _log_beta(a: float, b: float) -> float:
+    """Log of the beta function B(a, b) via Stirling / lgamma."""
+    return math.lgamma(a) + math.lgamma(b) - math.lgamma(a + b)
+
+
+def _betainc_cf(x: float, a: float, b: float, *, max_iter: int = 200,
+                eps: float = 3e-14) -> float:
+    """Regularized incomplete beta I_x(a, b) by modified Lentz continued fraction.
+
+    Uses the representation (Abramowitz & Stegun 26.5.8):
+        I_x(a,b) = x^a (1-x)^b / (a B(a,b)) * 1/(1 + d1/(1 + d2/(1 + ...)))
+    with coefficients for the even/odd terms of the CF.
+    """
+    if x <= 0.0:
+        return 0.0
+    if x >= 1.0:
+        return 1.0
+    # Use symmetry when x > (a+1)/(a+b+2) for faster convergence
+    if x > (a + 1.0) / (a + b + 2.0):
+        return 1.0 - _betainc_cf(1.0 - x, b, a, max_iter=max_iter, eps=eps)
+    # Prefactor: x^a * (1-x)^b / (a * B(a,b))
+    lbeta = _log_beta(a, b)
+    front = math.exp(a * math.log(x) + b * math.log(1.0 - x) - lbeta) / a
+    # Lentz's method for CF: f = c_n / d_n accumulated
+    TINY = 1e-30
+    # CF coefficients a_m, b_m (here b_m = 1 for all m)
+    # For m >= 1:
+    #   a_{2m}   = m*(b-m)*x / ((a+2m-1)*(a+2m))
+    #   a_{2m+1} = -(a+m)*(a+b+m)*x / ((a+2m)*(a+2m+1))
+    # We use the "d" formulation: d_{2m+1} = 1/(1 + a_{2m+1}*d_{2m}), etc.
+    c = 1.0
+    d = 1.0 - (a + b) * x / (a + 1.0)
+    if abs(d) < TINY:
+        d = TINY
+    d = 1.0 / d
+    h = d
+    for m in range(1, max_iter + 1):
+        # Even step: a_{2m}
+        a2m = m * (b - m) * x / ((a + 2 * m - 1.0) * (a + 2 * m))
+        d = 1.0 + a2m * d
+        if abs(d) < TINY:
+            d = TINY
+        c = 1.0 + a2m / c
+        if abs(c) < TINY:
+            c = TINY
+        d = 1.0 / d
+        h *= d * c
+        # Odd step: a_{2m+1}
+        a2m1 = -((a + m) * (a + b + m) * x) / ((a + 2 * m) * (a + 2 * m + 1.0))
+        d = 1.0 + a2m1 * d
+        if abs(d) < TINY:
+            d = TINY
+        c = 1.0 + a2m1 / c
+        if abs(c) < TINY:
+            c = TINY
+        d = 1.0 / d
+        delta = d * c
+        h *= delta
+        if abs(delta - 1.0) < eps:
+            break
+    return front * h
+
+
+def _f_survival(f_val: float, df1: int, df2: int) -> float:
+    """Survival function P(F > f_val) for F-distribution with df1, df2 d.f.
+
+    Uses the exact relationship:
+        P(F > f) = I_{df2/(df2 + df1*f)}(df2/2, df1/2)
+    computed via the regularized incomplete beta function.
+    """
+    if f_val <= 0.0:
+        return 1.0
+    if not math.isfinite(f_val):
+        return 0.0
+    a = df2 / 2.0
+    b = df1 / 2.0
+    x = df2 / (df2 + df1 * f_val)
+    return _betainc_cf(x, a, b)
+
+
 def check_variance_homogeneity(
     arm_data: Mapping[str, Sequence[float]],
     alpha: float = 0.05,
@@ -363,30 +443,14 @@ def check_variance_homogeneity(
     ms_within = ss_within / max(df_within, 1e-10)
     F = ms_between / ms_within if ms_within > 0 else float("inf")
 
-    # Approximate p-value from F-distribution
-    # Using the fact that F ~ Beta(df1/2, df2/2) transformed
-    # Simple approximation
-    if float("inf") == F:
-        p = 0.0
-    else:
-        # Approximate using chi-squared approximation
-        p = math.exp(-0.5 * F * df_between)  # Very rough
-
-    # Better approximation: use the relationship between F and Beta
-    # p = I_{df2/(df2+df1*F)}(df2/2, df1/2) where I is regularized incomplete beta
-    # We'll use a simple lookup or approximation
+    # Exact p-value from F-distribution via regularized incomplete beta function.
+    # P(F > f) = I_{df2/(df2+df1*f)}(df2/2, df1/2) computed using Lentz's
+    # continued fraction, which is accurate for all df combinations.
     try:
-        # Use the fact that for large df2, F * df1 ~ chi^2(df1)
-        # Survival function for chi-squared with even df:
-        # P(X > x) = exp(-x/2) * sum_{k=0}^{df/2-1} (x/2)^k / k!
-        if df_within > 30 and df_between >= 2 and df_between % 2 == 0:
-            chi2 = F * df_between
-            half_chi2 = chi2 / 2.0
-            p = math.exp(-half_chi2) * sum(half_chi2**j / math.factorial(j) for j in range(df_between // 2))
-        else:
-            # Rough approximation
-            p = 1.0 / (1.0 + F)
-    except (OverflowError, ZeroDivisionError):
+        p = _f_survival(F, df_between, df_within)
+        # Clamp to [0, 1] to guard against floating-point edge cases
+        p = max(0.0, min(1.0, p))
+    except (OverflowError, ZeroDivisionError, ValueError):
         p = 0.0 if F > 1 else 1.0
 
     test_name = "Levene" if center == "mean" else "Brown-Forsythe"
