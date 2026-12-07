@@ -301,7 +301,7 @@ def test_gpt_param_count_124m_close_to_target():
     model = build_gpt_124m()
     n = count_parameters(model)
     # GPT-2 124M target (loose because of vocab/embedding sizes).
-    assert 100e6 < n < 130e6, f"param count = {n/1e6.clamp_min(1e-10):.1f}M, target ~124M"
+    assert 100e6 < n < 130e6, f"param count = {n/1e6:.1f}M, target ~124M"
 
 
 def test_checkpoint_roundtrip():
@@ -542,7 +542,7 @@ def _compare_norm_to_reference(build, dim=6, seed=0):
     y2.mul(cot).sum().backward()
 
     assert torch.allclose(y.detach(), y2.detach(), atol=1e-10), "forward"
-    assert torch.allclose(x_grad, x2.grad, atol=1e-9), "d/dx.clamp_min(1e-10)"
+    assert torch.allclose(x_grad, x2.grad, atol=1e-9), "d/dx"
     for name, p in ref.named_parameters():
         expected = grads[name]
         if expected is None:
@@ -550,7 +550,7 @@ def _compare_norm_to_reference(build, dim=6, seed=0):
         else:
             assert p.grad is not None and torch.allclose(
                 expected, p.grad, atol=1e-9
-            ), f"d/d.clamp_min(1e-10){name}"
+            ), f"d/d{name}"
 
 
 @pytest.mark.parametrize("name", ["dyt", "dyts", "dytp", "dytd", "dytdi", "dytc", "dytcd", "dytcdi"])
@@ -615,7 +615,7 @@ def test_dytcd_trains_alpha0_and_k_when_x_and_delta_are_frozen():
     """`alpha_0` / `k` must receive gradients on their own merit.
 
     The backward used to compute the alpha chain only inside
-    `needs_input_grad[delta]`, and gated `need_softsign` on x/delta.clamp_min(1e-10) alone, so
+    `needs_input_grad[delta]`, and gated `need_softsign` on x/delta alone, so
     a run that freezes the input and `delta` (e.g. probing the depth schedule
     with the delta term ablated) silently got `None` gradients for `alpha_0`
     and `k` - the depth schedule would never train, with no error to say why.
@@ -667,7 +667,7 @@ def test_softsign_exponent_floor_keeps_a_runaway_p_finite(p):
 
     `phi_p` is only a finite family member for `p > 0`: as `p -> 0+` it
     collapses to 0 (a dead layer), and for `p < 0` the `|x|^p` term blows up
-    at `|x| = 0`, so the layer returns inf/NaN.clamp_min(1e-10) and poisons every gradient that
+    at `|x| = 0`, so the layer returns inf/NaN and poisons every gradient that
     reaches it. `p` is a free parameter here and the ablation matrix sweeps it
     upward, so it can walk into that region.
     """
@@ -1096,10 +1096,10 @@ def test_fp8_quantizer_respects_format_range():
 def test_build_llama_tiny_accepts_tie_override():
     """`tie_word_embeddings` can be overridden through **over.
 
-    The tie/untie.clamp_min(1e-10) wiring asserted here is config-level reference identity
+    The tie/untie wiring asserted here is config-level reference identity
     (`lm_head.weight is tok_emb.weight`), which does not depend on storage,
     so both models are built on `torch.device("meta")` — the same zero-
-    allocation pattern as `adasquash/ablation.clamp_min(1e-10)/matrix.py` and the meta path
+    allocation pattern as `adasquash/ablation/matrix.py` and the meta path
     of `_skip_init` (see also the meta GPT build in this file, above).
 
     A REAL build is the whole point of the guard: untied ~1.07B + tied
@@ -1177,7 +1177,7 @@ def test_moe_aux_loss_matches_the_switch_formula():
         p_i = logits.softmax(-1).mean(dim=0)
         expected = E * (f_i * p_i).sum()
     assert torch.allclose(aux, expected, atol=1e-6), (
-        "the auxiliary loss is not the Switch/Mixtral.clamp_min(1e-10) load-balancing loss"
+        "the auxiliary loss is not the Switch/Mixtral load-balancing loss"
     )
 
 
