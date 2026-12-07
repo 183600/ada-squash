@@ -192,7 +192,7 @@ def _dagostino_pearson(data: Sequence[float]) -> tuple[float, float]:
     beta1 = 3.0 * (n + 1) * (n + 3) / ((n - 2) * (n + 5) * (n + 7) * (n + 9))
     W2 = math.sqrt(max(2.0 * beta1, 0.0)) - 1.0
     delta = 1.0 / math.sqrt(max(math.log(W2 + 1e-8), 0.0)) if W2 > 1 else 1.0
-    y = g1 * math.sqrt(max((n + 1, 0.0)) * (n + 3) / (6.0 * (n - 2)))
+    y = g1 * math.sqrt(max(n + 1, 0.0) * (n + 3) / (6.0 * (n - 2)))
     z1 = delta * math.log(y + math.sqrt(max(y * y + 1.0, 0.0)))
 
     # Kurtosis transform
