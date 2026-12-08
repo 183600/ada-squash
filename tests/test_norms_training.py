@@ -861,7 +861,7 @@ def test_forward_smoke():
     model = build_gpt_124m(norm_name="dytcd")
     with torch.no_grad():
         model.eval()
-        model.train()
+        # [FIX] Removed model.train() that immediately undid eval mode
         x = torch.randint(0, model.cfg.vocab_size, (1, 32))
         with torch.no_grad():
             out, _ = model(x)

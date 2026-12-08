@@ -362,7 +362,7 @@ def test_gpt_forward_ignores_only_ignore_index():
                           max_seq_len=16))
     with torch.no_grad():
         model.eval()
-        model.train()
+        # [FIX] Removed model.train() that immediately undid eval mode
         x = torch.randint(0, 64, (1, 16))
         y = torch.randint(0, 64, (1, 16))
         y_masked = y.clone()
@@ -809,7 +809,7 @@ def test_w8a8_wrapper_quantizes_swiglu_weights():
     model = GPT(GPTConfig(vocab_size=256, dim=32, n_layers=1, n_heads=4, max_seq_len=32))
     with torch.no_grad():
         model.eval()
-        model.train()
+        # [FIX] Removed model.train() that immediately undid eval mode
         x = torch.randint(0, 256, (1, 8))
         with torch.no_grad():
             ref = model(x)[0]
@@ -1042,7 +1042,7 @@ def test_fp8_reports_overflow_depth_separately_from_nonfinite():
     with torch.no_grad():
         model.tok_emb.weight.mul_(1e4)
     model.eval()
-    model.train()
+    # [FIX] Removed model.train() that immediately undid eval mode
     r = measure_fp8_divergence(model, torch.randint(0, 128, (2, 32)), "dytcd")
     assert r["first_overflow_layer"] is not None
     assert r["first_overflow_layer"] < model.cfg.n_layers
@@ -1059,7 +1059,7 @@ def test_fp8_forward_simulation_perturbs_logits_and_restores():
     torch.manual_seed(0)
     model = GPT(GPTConfig(vocab_size=256, dim=32, n_layers=2, n_heads=4, max_seq_len=32))
     model.eval()
-    model.train()
+    # [FIX] Removed model.train() that immediately undid eval mode
     x = torch.randint(0, 256, (1, 8))
     with torch.no_grad():
         ref = model(x)[0]
