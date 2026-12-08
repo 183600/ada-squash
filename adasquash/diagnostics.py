@@ -1011,8 +1011,8 @@ def classify_nan_stage(evidence: dict) -> dict:
                          "return_logits=False) raised "
                          f"({evidence['fused_forward_error']})")
         elif evidence.get("fp32_fused_loss_finite") is False:
-            diagnosis = ("the fp32 training-path (fused cross-entropy) loss == "
-                         "non-finite while the logits path is finite: the bug == "
+            diagnosis = ("the fp32 training-path (fused cross-entropy) loss is "
+                         "non-finite while the logits path is finite: the bug is "
                          "in the fused CE path (log-sum-exp / max(denominator, 1)/ignore-index "
                          f"handling), not in the backbone; first bad module(s): {where}")
         else:

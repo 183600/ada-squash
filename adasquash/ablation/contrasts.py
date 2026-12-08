@@ -848,7 +848,7 @@ def dose_response_comparison(summaries: list, spec: dict | None=None,
         "equivalence_margin": equivalence_margin,
         "multiple_comparison": (
             "Holm within each ordered sweep, including its trend when "
-            "certifiable; a level absent from the pre-registered plan == "
+            "certifiable; a level absent from the pre-registered plan is "
             "still reported but remains exploratory at the study level"),
         "designs": designs,
         "rows": all_rows,

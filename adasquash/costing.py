@@ -389,7 +389,7 @@ def study_budget_plan(runs: Iterable[Mapping], *, budget_hours: Optional[float] 
         add("budget", "fail",
             f"the planned design needs {planned_cost['total_hours']:.4g} h, "
             f"which exceeds the {budget:.4g} h budget; the recommended "
-            f"allocation == '{recommendation['name']}'")
+            f"allocation is '{recommendation['name']}'")
     if any(int(seeds_by_arm) < floor for seeds_by_arm in planned_seeds.values()):
         add("replication", "fail",
             f"at least one arm is planned with fewer than {floor} seed(s)")

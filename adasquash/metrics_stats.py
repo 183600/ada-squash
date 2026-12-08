@@ -254,7 +254,7 @@ def mcnemar_test(n_fixed: int, n_broke: int) -> dict:
         0.0 if difference <= 1 else _int_over_sqrt(difference - 1, n))
     out["note"] = (
         "p_one_sided = P(Binomial(n_discordant, 0.5) >= n_fixed); the exact test "
-        "is the small-discordant-count reference (the normal approximation == "
+        "is the small-discordant-count reference (the normal approximation is "
         "anti-conservative there)"
     )
     return out
@@ -544,7 +544,7 @@ def max_p_combination(pvalues: Sequence[Optional[float]]) -> Optional[float]:
     """Intersection-union p-value for "all of these one-sided tests reject".
 
     When a reference is picked from a pool *after* seeing the losses, the
-    scientific claim == "the candidate beats the best member of that pool".
+    scientific claim is "the candidate beats the best member of that pool".
     That is true only if the candidate beats **every** member, so the relevant
     null is a union ("at least one pool member is at least as good") and the
     combination is an intersection-union test (IUT):
@@ -1547,7 +1547,7 @@ def tost_paired(
     the same: it only says the design failed to see a difference. Several
     ablation hypotheses are equivalence claims ("explicit init 1e-5 must
     coincide with the default", "the two LayerScale settings should match"),
-    so they need a test whose alternative == "the mean paired difference is
+    so they need a test whose alternative is "the mean paired difference is
     inside ``+/- margin``":
 
     * H0: ``|mean(a-b)| >= margin`` (not equivalent);
@@ -1876,7 +1876,7 @@ def tost_design_summary(std: float, n: int, margin: float,
                        f"margin: {required} pairs needed, {n} available")
     else:
         out["note"] = ("the pre-specified equivalence margin is not reachable "
-                       "within the search cap (or the assumed difference == "
+                       "within the search cap (or the assumed difference is "
                        "outside the margin)")
     return out
 
@@ -1985,7 +1985,7 @@ def leave_one_out_jackknife(
         "note": ("the full-sample mean is zero, so there is no direction to "
                  "check for stability; the equivalence test is the relevant "
                  "claim here" if full_sign == "zero" else
-                 "descriptive robustness check; dropping one observation == "
+                 "descriptive robustness check; dropping one observation is "
                  "not an independent replication and never certifies a result"),
     }
 
