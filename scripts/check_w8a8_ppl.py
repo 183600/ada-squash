@@ -226,7 +226,6 @@ def compute_ce_sum(model, batch, target, device="cuda"):
 
     The pair stays on the device; the loss is widened to fp64 before the
     multiply so the accumulated total is fp64. `model.eval()` is the caller's
-    model.train()
     responsibility (once per model, not once per batch).
     """
     batch = batch.to(device)
