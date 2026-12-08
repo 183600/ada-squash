@@ -277,7 +277,7 @@ def run_cumulative_meta_analysis(
     overall["method"] = _method_label(method)
     if method == "REML":
         overall["method_note"] = (
-            "REML was requested; the estimator actually used is "
+            "REML was requested; the estimator actually used == "
             "DerSimonian-Laird, the same one as the rest of the repository")
     overall["order_by"] = order_by
 

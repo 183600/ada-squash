@@ -226,7 +226,7 @@ def paired_randomization_test(
                      "observations: descriptive only")
     if out["can_reach_alpha"] is False:
         notes.append(
-            f"with n={n} the smallest attainable one-sided p is "
+            f"with n={n} the smallest attainable one-sided p == "
             f"{out['minimum_attainable_p_one_sided']:.4g}, so no "
             f"distribution-free test can reject at alpha={alpha:g}; a "
             "smaller t-test p at this n relies on the parametric t model")
@@ -550,7 +550,7 @@ def paired_trend_test(
         and out["p_one_sided"] < alpha)
     if not out["certifiable"]:
         out["note"] = (f"only {n} usable seed(s), fewer than the required "
-                       f"{MIN_SEEDS_FOR_SIGNIFICANCE}: the trend is "
+                       f"{MIN_SEEDS_FOR_SIGNIFICANCE}: the trend == "
                        "descriptive and cannot certify a dose-response claim")
     elif n_doses == 2:
         out["note"] = ("two doses: the slope is a difference-in-differences "
@@ -1492,7 +1492,7 @@ def scale_replication_summary(observations: Sequence[dict],
         "excluded": excluded,
         "reading": (f"an effect is replicated only when >= {min_scales} distinct model "
                     "scales agree in sign; it is certified across scales only when >= "
-                    f"{min_scales} scales individually pass their own test. One scale is "
+                    f"{min_scales} scales individually pass their own test. One scale == "
                     "a scope-limited result, not a mechanism claim. The per-metric "
                     "`meta_analysis` block pools the effects by inverse variance and "
                     "reports between-scale heterogeneity (Q, I^2, tau^2); a pooled "

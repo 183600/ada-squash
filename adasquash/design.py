@@ -369,7 +369,7 @@ def randomized_complete_block_schedule(units: Iterable[str], replicates: Iterabl
         "protocol": ("randomized complete block design: one time block per "
                      "replicate/seed, every treatment runs once in every block, "
                      "the seed-to-block assignment and the within-block order "
-                     "are keyed SHA-256 sorts, so a seed-paired contrast is "
+                     "are keyed SHA-256 sorts, so a seed-paired contrast == "
                      "always within-block"),
     }
 
@@ -1043,7 +1043,7 @@ def default_exclusion_policy() -> dict:
              "description": ("held-out loss is NaN/Inf, so no finite paired "
                              "contrast can be computed")},
             {"id": "diverged_curve", "action": "sensitivity", "outcome_blind": False,
-             "description": ("the training curve is already diverging; the run is "
+             "description": ("the training curve is already diverging; the run == "
                              "retained in the primary analysis and reported as a "
                              "sensitivity check instead of being dropped")},
         ],
@@ -2256,7 +2256,7 @@ def paired_sd_evidence_audit(evidence: Mapping,
             elif assumed > upper:
                 add("planning_sd", "pass",
                     f"assumed paired SD={assumed:g} is above the pilot upper "
-                    f"confidence bound {float(recommended):g}; the plan is "
+                    f"confidence bound {float(recommended):g}; the plan == "
                     "conservative")
             else:
                 add("planning_sd", "pass",

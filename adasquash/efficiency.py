@@ -572,7 +572,7 @@ def efficiency_verdict(
     # must not turn missing evidence into certification.
     if statistically_significant is False:
         verdict["component_failures"] = list(verdict["component_failures"]) + [
-            "gain is not statistically significant; a micro point estimate is "
+            "gain is not statistically significant; a micro point estimate == "
             "not convincing evidence of an improvement"]
     elif statistically_significant is None:
         verdict["component_failures"] = list(verdict["component_failures"]) + [
