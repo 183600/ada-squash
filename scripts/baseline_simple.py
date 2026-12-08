@@ -204,7 +204,7 @@ def unigram_probs(counts: dict, n_symbols: int, k: float) -> torch.Tensor:
     return (counts["uni"] + k) / (counts["uni"].sum() + k * n_symbols)
 
 def ce_unigram(counts: dict, split: dict, n_symbols: int, k: float) -> float:
-    return float(-unigram_probs(counts, n_symbols, k)[split["y"]].log().mean())
+    return float(-unigram_probs(counts, n_symbols, k)[split["y"]].clamp_min(1e-30).log().mean())
 
 def ce_bigram(counts: dict, split: dict, n_symbols: int, k: float) -> float:
     """Add-k bigram P(y|x), backing off to the unigram when x was unseen."""
@@ -215,7 +215,7 @@ def ce_bigram(counts: dict, split: dict, n_symbols: int, k: float) -> float:
     x, y = (split["x"], split["y"])
     seen = ctx.squeeze(-1)[x] > 0
     p = torch.where(seen, p_cond[x, y], p_uni[y])
-    return float(-p.log().mean())
+    return float(-p.clamp_min(1e-30).log().mean())
 
 def ce_trigram(counts: dict, split: dict, n_symbols: int, k: float) -> float:
     """Add-k trigram P(y|x2,x), backing off to the bigram then the unigram."""
@@ -228,7 +228,7 @@ def ce_trigram(counts: dict, split: dict, n_symbols: int, k: float) -> float:
     p = torch.where(seen1, p_bi[x, y], p_uni[y])
     tri = counts["tri"]
     if tri is None:
-        return float(-p.log().mean())
+        return float(-p.clamp_min(1e-30).log().mean())
     ctx2 = tri.sum(-1, keepdim=True)
     p_tri = (tri + k) / (ctx2 + k * n_symbols)
     x2 = split["x2"]
@@ -255,7 +255,7 @@ def walk_rule_stats(split: dict, n_states: int, max_jump: int, outlier_id) -> di
                     torch.full_like(jump_p[step], 1.0 / int(n_states)),
                     jump_p[step])
     mismatches = int((~is_outlier & (jump_p[step] == 0)).sum())
-    return {"ce_nats": float(-p.log().mean()),
+    return {"ce_nats": float(-p.clamp_min(1e-30).log().mean()),
             "rule_target_mismatches": mismatches,
             "outlier_input_fraction": float(is_outlier.to(torch.float64).mean())}
 
