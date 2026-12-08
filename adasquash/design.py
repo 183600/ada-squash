@@ -2796,7 +2796,7 @@ def design_readiness_audit(seeds: Sequence[int], rows: Iterable[str],
             controls = None
             malformed_controls.append(identity_controls)
     if controls is not None:
-        for pair in controls:
+        for pair in list(controls):
             if not pair:
                 continue
             # A string/dict/scalar is not a pair of row names. `tuple("ab")`

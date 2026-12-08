@@ -658,7 +658,7 @@ def compare_arms(arms: dict[str, dict], reference: str | None=None,
                     "to the pool it was selected from")
         elif default_selection_pool:
             selection_pool = [
-                name for name in default_selection_pool
+                name for name in list(default_selection_pool)
                 if signatures[name] == signatures[reference]]
             if reference not in selection_pool:
                 selection_pool.append(reference)

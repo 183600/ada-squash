@@ -1497,7 +1497,7 @@ def enhance_comparison_report(comparison_json_path: str, output_path: Optional[s
     rows = comp.get("rows", [])
     enhanced_rows = []
 
-    for row in rows:
+    for row in list(rows):
         name = row.get("name")
         per_seed = row.get("per_seed_delta")
         if not per_seed:

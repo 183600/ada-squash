@@ -1746,7 +1746,7 @@ def main():
             if not done:
                 time.sleep(0.5)
                 continue
-            for entry in done:
+            for entry in list(done):
                 running.remove(entry)
                 busy_gpus.discard(entry[4])
                 _reap(*entry[:4])

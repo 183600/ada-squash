@@ -990,7 +990,7 @@ class PackedStream(IterableDataset):
                         f"{len(batch)} document(s)")
             except Exception:
                 token_lists = []
-                for text in batch:
+                for text in list(batch):
                     try:
                         token_lists.append(self.tok(text, add_special_tokens=False)["input_ids"])
                     except Exception:
