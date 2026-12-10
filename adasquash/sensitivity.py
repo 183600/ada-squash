@@ -165,6 +165,7 @@ def _severity_from_change(baseline: dict, alternative: dict, changed: bool) -> s
         return "minor"
 
     # If both are on same side of 0.05 but one crosses, it's minor
+    # NOTE: p<0.05 threshold should account for multiple comparison correction where applicable
     if (base_p < 0.05 and alt_p < 0.05) or (base_p >= 0.05 and alt_p >= 0.05):
         return "minor"
 
