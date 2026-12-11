@@ -515,8 +515,11 @@ def check_independence(
                   for i in range(n - lag)) / max(n, 1)
         acf = cov / max(c0, 1e-10)
 
-        # Standard error of ACF under white noise
-        se = 1.0 / math.sqrt(max(n - lag, 0.0))
+        # Standard error of ACF under white noise (Bartlett's formula:
+        # asymptotic SE = 1/sqrt(n), independent of lag).  Using
+        # 1/sqrt(n-lag) was overly conservative at higher lags,
+        # potentially missing real autocorrelation.
+        se = 1.0 / math.sqrt(max(n, 1))
         z = acf / se if se > 0 else 0
         p = 2 * (1 - 0.5 * (1 + math.erf(abs(z) / math.sqrt(max(2, 0.0))))) if z != 0 else 1.0
 
