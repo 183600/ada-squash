@@ -99,10 +99,14 @@ def f1_from_counts(
         denom_r = tp[i] + fn[i]
         precision_by_class[i] = (tp[i] / denom_p) if denom_p else 0.0
         recall_by_class[i] = (tp[i] / denom_r) if denom_r else 0.0
-    macro_precision = ((sum(precision_by_class.values()) / max(len(precision_by_class), 1)) if precision_by_class else float("nan")
-                       if precision_by_class else 0.0)
-    macro_recall = ((sum(recall_by_class.values()) / max(len(recall_by_class), 1)) if recall_by_class else float("nan")
-                    if recall_by_class else 0.0)
+    macro_precision = (
+        (sum(precision_by_class.values()) / max(len(precision_by_class), 1))
+        if precision_by_class else 0.0
+    )
+    macro_recall = (
+        (sum(recall_by_class.values()) / max(len(recall_by_class), 1))
+        if recall_by_class else 0.0
+    )
     weighted_precision = _weighted_mean(
         [precision_by_class[i] for i in present],
         [tp[i] + fn[i] for i in present],
