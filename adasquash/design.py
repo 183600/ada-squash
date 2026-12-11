@@ -2895,15 +2895,12 @@ def design_analysis_alignment_report(
     warnings: list[str] = []
 
     # Extract design readiness components
-    dr_checks = design_readiness.get("checks", [])
     dr_exclusion_fp = design_readiness.get("exclusion_policy_fingerprint")
     dr_schedule = design_readiness.get("schedule_integrity")
     dr_balance = design_readiness.get("schedule_replicate_block_alignment")
-    dr_min_seeds = design_readiness.get("min_seeds", min_seeds)
 
     # Extract comparison components
     cmp_rows = comparison.get("rows", [])
-    cmp_protocol = comparison.get("protocol", {})
     cmp_reference = comparison.get("reference")
     cmp_reference_selection = comparison.get("reference_selection", {})
     cmp_metric = comparison.get("metric", "final_val_loss")
