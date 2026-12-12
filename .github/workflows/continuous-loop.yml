@@ -1175,6 +1175,13 @@ jobs:
           rm -f .opencode_issues.md
           find . -type f -name 'REPORT*.md'          -not -path './.git/*' -delete
           find . -type f -name 'autodl_budget*.json' -not -path './.git/*' -delete
+          # “描述进行了哪些修改”的评审/审查类 md 一律不入库（design_notes.md 这类设计说明除外）
+          find . -type f -name '*.md' \( \
+            -name 'DEEP_REVIEW*' -o -name 'REVIEW*' -o -name 'review_*' -o \
+            -name 'AUDIT*' -o -name '*_AUDIT*' -o -name '*_REVIEW*' -o \
+            -name 'BUGFIX*' -o -name 'CODE_AUDIT*' -o -name 'INDEPENDENT*' \
+          \) -not -path './.git/*' -delete
+          rm -rf review_2026* reviews
           if [ -d docs ]; then
             find docs -mindepth 1 -maxdepth 1 ! -name 'design_notes.md' -exec rm -rf {} +
             [ -f docs/design_notes.md ] || : > docs/design_notes.md
