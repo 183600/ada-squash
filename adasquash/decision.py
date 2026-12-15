@@ -192,25 +192,52 @@ class BayesDecisionRule(DecisionRule):
     loss_fn: LossFunction = field(default_factory=TypeITypeIILoss)
 
     def decide(self, evidence: Mapping[str, Any]) -> str:
-        # Compute posterior probabilities (simplified: use p-value as likelihood)
-        # In practice, use proper Bayesian updating with likelihood function
+        # Compute posterior probabilities via a normal-approximation Bayes
+        # factor.  Given a one-sided p-value p_sup, the corresponding z-score
+        # is used to form a Gaussian likelihood ratio against the three
+        # simple hypotheses (better / equivalent / worse).  When an
+        # equivalence test result is also available, its outcome tilts the
+        # equivalent vs non-equivalent odds.
         p_sup = evidence.get("p_one_sided", 1.0)
         equiv = evidence.get("equivalent", None)
 
-        # Rough mapping from p-value to posterior (very approximate)
-        # This is a placeholder; real implementation needs full Bayes
-        if p_sup < 0.05:
-            post_better = 0.8
-            post_equiv = 0.1
-            post_worse = 0.1
-        elif equiv is True:
-            post_better = 0.1
-            post_equiv = 0.8
-            post_worse = 0.1
+        # Convert one-sided p-value to z-score (capped to avoid inf)
+        try:
+            from .metrics_stats import normal_ppf
+            z = -normal_ppf(max(min(p_sup, 1.0 - 1e-15), 1e-15))
+        except Exception:
+            z = 0.0
+        if not math.isfinite(z):
+            z = 0.0
+
+        # Likelihood under each hypothesis (normal model, unit variance)
+        # H_better: z ~ N(delta_b, 1) with delta_b > 0 (use z itself as MLE)
+        # H_equiv:   z ~ N(0, 1)
+        # H_worse:   z ~ N(-|z|, 1) (symmetric to better in the other direction)
+        # The Bayes factor BF_better_vs_equiv = exp(z * delta_b - delta_b^2/2)
+        # Using delta_b = max(z, 0) (the MLE under the alternative):
+        delta_b = max(z, 0.0)
+        ll_better = math.exp(z * delta_b - 0.5 * delta_b * delta_b)
+        ll_equiv = 1.0  # reference
+        ll_worse = math.exp(z * (-delta_b) - 0.5 * delta_b * delta_b)
+
+        # Equivalence test tilts the odds between equiv and non-equiv
+        if equiv is True:
+            ll_equiv *= 3.0  # moderate evidence for equivalence
+        elif equiv is False:
+            ll_equiv *= 0.5  # moderate evidence against equivalence
+
+        # Posterior = prior * likelihood, normalised
+        raw_better = self.prior_better * ll_better
+        raw_equiv = self.prior_equiv * ll_equiv
+        raw_worse = self.prior_worse * ll_worse
+        total = raw_better + raw_equiv + raw_worse
+        if total <= 0:
+            post_better = post_equiv = post_worse = 1.0 / 3.0
         else:
-            post_better = 0.2
-            post_equiv = 0.3
-            post_worse = 0.5
+            post_better = raw_better / total
+            post_equiv = raw_equiv / total
+            post_worse = raw_worse / total
 
         # Expected loss for each decision
         losses = {}

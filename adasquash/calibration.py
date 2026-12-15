@@ -504,31 +504,37 @@ def calibrate_multiple_testing(
     fdr_count = 0
 
     for _ in range(n_sims):
-        # Generate correlated test statistics
+        # Generate test statistics with optional correlation.
+        # When test_correlation > 0, a shared latent factor induces positive
+        # dependence between the per-test delta vectors so FWER/FDR control
+        # is validated under realistic dependence, not only independence.
         p_values = []
+        shared_noise = None
+        if scenario.test_correlation > 0:
+            shared_noise = [
+                random.gauss(0, scenario.paired_sd * scenario.test_correlation)
+                for _ in range(scenario.n_pairs)
+            ]
         for t in range(scenario.n_tests):
-            # Generate correlated data
+            is_true_alt = (scenario.true_effect != 0
+                           and t < scenario.n_tests // 2)
+            eff = scenario.true_effect if is_true_alt else 0.0
             deltas = _generate_synthetic_data(
-                scenario.n_pairs, scenario.true_effect, scenario.paired_sd,
+                scenario.n_pairs, eff, scenario.paired_sd,
                 scenario.non_normal, scenario.heteroscedastic, scenario.autocorr,
                 scenario.outlier_prob, scenario.outlier_magnitude
             )
-            # Add correlation between tests via shared random seed
-            # (Simplified: just use same deltas for all tests under global null)
-            if scenario.true_effect == 0:
-                result = paired_t_one_sided(deltas, [0.0]*len(deltas), margin=margin, alpha=alpha)
-                p_values.append(result.get("p_one_sided", 1.0))
-            else:
-                # Under alternative, some tests are true alternatives
-                is_true_alt = t < scenario.n_tests // 2
-                eff = scenario.true_effect if is_true_alt else 0.0
-                deltas_alt = _generate_synthetic_data(
-                    scenario.n_pairs, eff, scenario.paired_sd,
-                    scenario.non_normal, scenario.heteroscedastic, scenario.autocorr,
-                    scenario.outlier_prob, scenario.outlier_magnitude
-                )
-                result = paired_t_one_sided(deltas_alt, [0.0]*len(deltas_alt), margin=margin, alpha=alpha)
-                p_values.append(result.get("p_one_sided", 1.0))
+            if shared_noise is not None:
+                # Mix shared latent with per-test noise.
+                independent_scale = math.sqrt(
+                    max(1.0 - scenario.test_correlation ** 2, 0.0))
+                deltas = [
+                    d * independent_scale + s
+                    for d, s in zip(deltas, shared_noise)
+                ]
+            result = paired_t_one_sided(
+                deltas, [0.0] * len(deltas), margin=margin, alpha=alpha)
+            p_values.append(result.get("p_one_sided", 1.0))
 
         # Apply correction
         if method == "holm":
