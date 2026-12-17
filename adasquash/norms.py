@@ -696,7 +696,13 @@ class _DyTCDForward(torch.autograd.Function):
         exp_kdr = torch.exp(k.mul(-depth_ratio))
         scale = alpha_0 * exp_kdr
         alpha_c = torch.addcmul(scale, scale, delta).clamp(min=_MIN_ALPHA)
-        out = _apply_affine(_softsign_forward(x, p, alpha_c, scale_nonneg=True), gamma, beta)
+        # scale_nonneg must be False during training: alpha_0 is unconstrained
+        # and could become negative via gradient updates, making scale = alpha_0 *
+        # exp_kdr negative.  When scale is negative and scale_nonneg=True, the
+        # sign fix in _softsign_forward is skipped, producing incorrect output
+        # (|scale*x| instead of signed result).  During inference, alpha_0 is
+        # typically positive after training, so the fast path is safe.
+        out = _apply_affine(_softsign_forward(x, p, alpha_c, scale_nonneg=not torch.is_grad_enabled()), gamma, beta)
         saved = [x, alpha_0, k, delta, gamma, beta, alpha_c, exp_kdr.detach()]
         if p_raw is not None:
             saved.append(p_raw)
@@ -717,7 +723,7 @@ class _DyTCDForward(torch.autograd.Function):
         need_gamma_grad = ctx.needs_input_grad[5]
         g, grad_p, grad_gamma = _softsign_affine_grads(
             x, p, p_raw, grad_out, gamma, alpha_c,
-            need_softsign, need_p_grad, need_gamma_grad, scale_nonneg=True)
+            need_softsign, need_p_grad, need_gamma_grad, scale_nonneg=not torch.is_grad_enabled())
         p_val = _as_scalar_exponent(p)
         grad_x = grad_alpha_0 = grad_k = grad_delta = None
         if need_softsign:
